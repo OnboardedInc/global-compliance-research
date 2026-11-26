@@ -1,0 +1,34 @@
+{
+  "name": "@onboarded/compliance-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Global Compliance Library research engine: sources, change detection, AI extraction and human verification (stages 1-4).",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "gcl": "node --no-warnings=ExperimentalWarning --import tsx src/cli/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "eval": "node --no-warnings=ExperimentalWarning --import tsx src/cli/main.ts eval run"
+  },
+  "dependencies": {
+    "@effect/platform": "0.97.3",
+    "domhandler": "^6.0.1",
+    "domutils": "^4.0.2",
+    "effect": "3.22.4",
+    "htmlparser2": "^10.1.0",
+    "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "@effect/vitest": "0.30.1",
+    "@types/node": "^22.20.7",
+    "oxlint": "1.77.0",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

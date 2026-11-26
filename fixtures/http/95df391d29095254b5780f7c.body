@@ -1,0 +1,1406 @@
+<!doctype html>
+
+<!--BEGIN include /ssi/inc_1.html-->
+
+<html lang="en">
+
+<!--END include /ssi/inc_1.html-->
+<head>
+<meta charset="utf-8">
+
+
+<!-- **************************************************************** -->
+    <!-- Begin Document Title - Customize to fit your needs -->
+
+    <title>California Department of Industrial Relations - Workplace Postings</title>
+
+    <!-- End Document Title -->
+
+
+    <!-- Begin Meta Information - Customize to fit your needs -->
+
+    <meta name="Author" content="Department of Industrial Relations" />
+    <meta name="Description" content="" />
+    <meta name="Keywords" content="" />
+    <!-- End Meta Information -->
+
+<!--BEGIN include /ssi/inc_2_css_js.html-->
+
+ <meta charset="utf-8">
+ <meta name="Author" content="State of California" />
+ <meta name="Description" content="State of California" />
+ <meta name="Keywords" content="California, government" />
+ <meta http-equiv="X-UA-Compatible" content="IE=edge">
+ <meta name="HandheldFriendly" content="True">
+ <meta name="MobileOptimized" content="320">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KQJ4QMBV');</script>
+<!-- End Google Tag Manager -->
+
+ <!-- <link href="https://fonts.googleapis.com/css?family=Asap+Condensed:400,600|Source+Sans+Pro:400,600,700" rel="stylesheet"> -->
+ <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700" rel="stylesheet">
+
+ <link href="https://cdn.cdt.ca.gov/cdt/statetemplate/6.1.0/css/cagov.core.css" rel="stylesheet">
+<!-- <link href="/css/ca.core.css" rel="stylesheet" /> -->
+ <link href="https://cdn.cdt.ca.gov/cdt/statetemplate/6.1.0/css/colortheme-oceanside.min.css"
+  rel="stylesheet">
+
+ <link href="/css/custom.css" rel="stylesheet">
+ <link rel="stylesheet" type="text/css" href="/css/print.css" media="print">
+
+<!-- Statewide Alert -->
+<script defer crossorigin="anonymous" src="https://alert.cdt.ca.gov"></script>
+
+<!-- begin CRAZY EGG Script -->
+<!-- UNCOMMENT for LIVE SITE ONLY -->
+
+<script type="text/javascript" src="//script.crazyegg.com/pages/scripts/0130/7693.js" async="async" ></script>
+
+<!-- end CRAZY EGG Script -->
+
+
+<!-- begin CHATBOT Script -->
+
+<script type="text/javascript" src="https://lwda-prod.ochat.osaas.app/embed/DIR-1655436669699"></script>
+<!-- end CHATBOT Script -->
+
+ <link rel="apple-touch-icon-precomposed" sizes="100x100" href="/images/apple-touch-icon-precomposed.png">
+ <link rel="icon" sizes="192x192" href="/images/apple-touch-icon-192x192.png">
+ <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/images/apple-touch-icon-180x180.png">
+ <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/images/apple-touch-icon-152x152.png">
+ <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/images/apple-touch-icon-144x144.png">
+ <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/images/apple-touch-icon-120x120.png">
+ <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/images/apple-touch-icon-114x114.png">
+ <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/images/apple-touch-icon-72x72.png">
+ <link rel="apple-touch-icon-precomposed" href="/images/apple-touch-icon-57x57.png">
+ <link rel="shortcut icon" href="/images/apple-touch-icon-57x57.png">
+ <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+ <link rel="shortcut icon" href="/favicon.ico">
+
+<!-- Include Google Analytics -->
+
+<!-- BEGIN Google Analytics -->
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<!-- Universal Analytics -->
+
+<!-- Generic From 6.1 Template -->
+<!--  <script async src="https://www.googletagmanager.com/gtag/js?id=G-69TD0KNT0F&l=dataLayer&cx=c"></script> -->
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-3419582-30"></script>
+
+<script>
+ window.dataLayer = window.dataLayer || [];
+ function gtag() { dataLayer.push(arguments); }
+ gtag('js', new Date());
+
+    gtag('config', 'UA-3419582-2');  //statewide GA property
+    gtag('config', 'UA-3419582-30');  //please update state department UA code in line below before deployment
+    gtag('config', 'UA-5092920-1');  //un-comment line and update UA code to add a third GA property
+
+
+ var getOutboundLink = function (url) {
+  gtag('event', 'click', {
+   'event_category': 'navigation',
+   'event_label': 'outbound link: ' + url,
+   'transport_type': 'beacon',
+   'event_callback': function () { document.location = url; }
+  });
+ }
+
+ var trackDownload = function (filename) {
+  gtag('event', 'click', {
+   'event_category': 'download',
+   'event_label': 'file: ' + filename,
+   'transport_type': 'beacon',
+   'event_callback': function () { document.location = url; }
+  });
+ }
+</script>
+
+<!-- Google Analytics 4 -->
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75V2BNQ3DR"></script>
+
+<script>
+ window.dataLayer = window.dataLayer || [];
+ function gtag() { dataLayer.push(arguments); }
+ gtag('js', new Date());
+ gtag('config', 'G-69TD0KNT0F'); // statewide GA4 Property ID
+ gtag('config', 'G-9C30LB4KFJ'); // update individual agency GA4 Property ID code before deployment
+</script>
+
+ <!-- END Google Analytics -->
+
+
+<!--END include /ssi/inc_2_css_js.html-->
+<style type="text/css">
+
+table.table tr td { border-top:solid #827c7c 1px; }
+table.table tr td:nth-of-type(1) {
+    width:25%;
+}
+table.table tr td:nth-of-type(2) {
+    width:55%;
+}
+table.table tr td:nth-of-type(3) {
+    width:20%
+}
+table.table { border:solid #827c7c 1px; }
+.regref {
+    color:#777;
+    font-size:90%;
+    font-style:italic;
+    margin-top:12px;
+    padding:0 0 7px 0;
+}
+span.alt_language {
+    display:block;
+    margin-top:10px;
+    margin-bottom:4px;
+    padding-left:0;
+    font-size:90%;
+    font-style:normal;
+}
+
+span.alt_language span {
+    font-size:100%;
+    font-style:normal;
+}
+</style>
+
+</head>
+<body class="two-column">
+<!--BEGIN include /ssi/inc_3_header.html-->
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQJ4QMBV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+ 
+<style>
+
+.utility-header .social-media-links .sm-icons {
+    padding: 6px 0 0 10px;
+}
+.utility-header .social-media-links .sm-icons a {
+    margin: 0 0 0 3px;
+}
+
+.utility-header .social-media-links .sm-icons a span[class^="ca-gov-icon-"] {
+    color:#fff !important;
+}
+/*
+.utility-header .social-media-links .sm-icons a:hover span[class^="ca-gov-icon-"] {
+    color:#fdeabf !important;
+}
+*/
+
+.header-cagov-logo {
+    border-radius: 30px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-bottom: 4px;
+}
+.utility-header .header-cagov-logo a { border:none; }
+.utility-header .header-cagov-logo a:hover { border:none; }
+
+.global-header#header { position:static; }
+
+</style>
+<header role="banner" id="header" class="global-header">
+<!-- <header role="banner" id="header" class="global-header fixed"> -->
+  <div id="skip-to-content">
+   <a href="#main-content">Skip to Main Content</a>
+  </div>
+  
+
+
+<div class="utility-header">
+    <div class="container">
+        <div class="flex-row">
+            <div class="social-media-links">
+                <div class="header-cagov-logo"><a href="https://ca.gov"><span class="sr-only">CA.gov</span>
+                    <img src="/images/logos/ca-gov-white.svg" class="pos-rel" alt="" aria-hidden="true" /></a>
+                </div>
+                <ul class="sm-icons">
+                    <li><a href="https://www.linkedin.com/company/californiadir"><span class="ca-gov-icon-share-linkedin" aria-hidden="true" title="LinkedIn"></span><span class="sr-only">LinkedIn</span></a></li>
+                    <li><a href="https://www.facebook.com/CaliforniaDIR"><span class="ca-gov-icon-share-facebook" aria-hidden="true" title="Facebook"></span><span class="sr-only">Flickr</span></a></li>
+                    <li><a href="https://x.com/CA_DIR"><img class="x-icon dark-bkg" style="margin-top:-3px;padding-bottom:4px;" src="/images/icons/x-logo-white.png" title="X (Twitter)" /><span class="sr-only">Twitter</span></a></li>
+                    <li><a href="http://www.youtube.com/CaliforniaDIR"><span class="ca-gov-icon-youtube" aria-hidden="true" title="YouTube"></span><span class="sr-only">YouTube</span></a></li>
+                    <li><a href="https://bsky.app/profile/californiadir.bsky.social"><img class="dark-bkg" style="width:16px;color:#fff;margin-top:-3px;padding-bottom:4px;opacity:.95" src="/images/icons/bluesky-w.svg" title="bluesky" /><span class="sr-only">Bluesky</span></a></li>
+                    <li><a href="https://www.instagram.com/ca_dir/"><span class="ca-gov-icon-instagram" aria-hidden="true" title="Instagram"></span><span class="sr-only">Instagram</span></a></li>
+
+                </ul>
+            </div>
+            <div class="settings-links">
+                <a class="nowrap" class="crowded-link" href="/mediaroom.html" style="padding-top:3px;">Press room</a>
+                <span class="careers"><a class="nowrap" href="/dirjobs/dirjobs.htm">Careers at DIR</a></span>
+                <a class="nowrap" href="/Multilingual/Spanish/index.html">&Iacute;ndice en espa&ntilde;ol</a>
+                <button class="btn btn-sm" style="box-shadow:none;" data-bs-toggle="collapse" data-bs-target="#siteSettings" aria-expanded="false" aria-controls="siteSettings"><span class="ca-gov-icon-gear" aria-hidden="true"></span>Settings</button>
+                <a class="nowrap" style="margin-left:35px;" href="#"  data-bs-toggle="modal" data-bs-target="#gt-translate-modal"><span class="ca-gov-icon-globe white"></span>  Translate</a>
+            </div>
+        </div>
+    </div>
+ </div>
+
+<!-- BEGIN Settings Bar -->
+  <div class="site-settings section collapse collapsed" id="siteSettings">
+   <div class="container p-y">
+
+    <div class="settings-bar-buttons">
+
+     <div class="btn-group" aria-label="contrastMode">
+      <button type="button"
+       class="btn btn-default btn-lg bg-transparent bg-s1-hover disableHighContrastMode">Reset</button>
+     </div>
+
+     <div class="btn-group"><button type="button" class="btn btn-s1 btn-lg brd-s1 enableHighContrastMode">High
+       contrast</button>
+     </div>
+
+     <div class="btn-group">
+      <button type="button" class="btn btn-s1 btn-lg brd-s1 increaseTextSize">
+       <span class="hidden-xs">Increase font size</span>
+       <span class="visible-xs">Font
+        <span class="sr-only">increase</span>
+        <span class="ca-gov-icon-plus-line small" aria-hidden="true"></span>
+       </span>
+      </button>
+     </div>
+
+     <div class="btn-group">
+      <button type="button" class="btn btn-s1 btn-lg brd-s1 decreaseTextSize">
+       <span class="hidden-xs">Decrease font size</span>
+       <span class="visible-xs">Font <span class="sr-only">decrease</span>
+        <span class="ca-gov-icon-minus-line small" aria-hidden="true"></span>
+       </span>
+      </button>
+     </div>
+
+     <div class="btn-group">
+      <button type="button" class="btn btn-s1 btn-lg brd-s1 dyslexicFont">Dyslexic font</button>
+     </div>
+
+     <button type="button" class="close ms-auto" data-bs-toggle="collapse" data-bs-target="#siteSettings"
+      aria-label="Close">
+      <span aria-hidden="true" class=" ca-gov-icon-close-mark"></span>
+     </button>
+
+    </div>
+   </div>
+  </div>
+<!-- END Settings Bar -->
+
+<!-- BEGIN Branding -->
+  <!-- header branding with light gray background -->
+    <div class="section-default">
+        <div class="branding">
+            <div class="header-organization-banner" style="position:relative;">
+                <!-- <div class="test-site-marker">TEST&nbsp;SITE</div> -->
+                <a href="/" style="border:none;">
+                    <div class="logo-assets">
+                        <img src="/images/template-logo.png" class="logo-img" alt="Calfornia Department of Industrial Relations" />
+                        <div class="logo-text">
+                            <span class="logo-state"></span>
+                            <span class="logo-dept"></span>
+                        </div>
+                    </div>
+                 </a>
+            </div>
+        </div>
+    </div>
+<!-- END Branding -->
+
+<!-- BEGIN Mobile navigation controls -->
+  <div class="mobile-controls">
+   <span class="mobile-control-group mobile-header-icons">
+    <!-- Add more mobile controls here. These will be on the right side of the mobile page header section -->
+   </span>
+   <div class="mobile-control-group main-nav-icons">
+    <button class="mobile-control toggle-search">
+     <span class="ca-gov-icon-search hidden-print" aria-hidden="true"></span><span class="sr-only">Search</span>
+    </button>
+    <button id="nav-icon3" class="mobile-control toggle-menu" aria-expanded="false" aria-controls="navigation"
+     data-bs-toggle="collapse" data-bs-target="#navigation">
+     <span></span>
+     <span></span>
+     <span></span>
+     <span></span>
+     <span class="sr-only">Menu</span>
+    </button>
+   </div>
+  </div>
+<!-- END Mobile navigation controls -->
+
+
+<div class="navigation-search full-width-nav container">
+    <!-- Search Bar -->
+    <!-- BEGIN include /ssi/search.html -->
+
+<!-- Google Custom Search - /ssi/search.html-->
+<!--Uncomment if you prefer to use original google search box.
+    (be advided that original custom search box is not meeting WCAG accessibility standards)-->
+<!--<script type="text/javascript">
+    var cx = '001779225245372747843:9s-idxui5pk';// Step 7: Update this value with your search engine unique ID. Submit a request to the CDT Service Desk if you don't already know your unique search engine ID.
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script');
+    s[s.length - 1].parentNode.insertBefore(gcse, s[s.length - 1]);
+</script>
+<gcse:searchbox-only resultsUrl="/serp.html" enableAutoComplete="true"></gcse:searchbox-only>-->
+<!--Custom Google Search ID Script can be found inside of serp.html file -->
+
+
+
+   <div id="head-search" class="search-container featured-search">
+    <div class="container">
+     <form id="Search" class="pos-rel" action="/serp.html">
+      <span class="sr-only" id="SearchInput">Custom Google Search</span>
+      <input type="text" name="q" aria-labelledby="SearchInput" placeholder="Search" class="search-textfield" />
+      <button type="submit" class="gsc-search-button"><span class="ca-gov-icon-search" aria-hidden="true"></span><span
+        class="sr-only">Submit</span></button>
+      <div class="close-search-btn"><button class="close-search gsc-clear-button border-0 bg-transparent pos-rel"
+        type="reset"><span class="sr-only">Close</span></button></div>
+     </form>
+    </div>
+   </div>
+
+<!-- END include /ssi/search.html -->
+
+
+    <!-- top menu navigation -->
+    <!-- BEGIN include /ssi/naviation.html -->
+
+<!-- Select Navigation Type: Options are: megadropdown dropdown singlelevel -->
+
+    <!-- navigation type determined here -->
+
+
+<!-- Dropdown Navigation  -->
+<nav id="navigation" class="main-navigation dropdown" lang="en">
+    <ul id="nav_list" class="top-level-nav">
+
+        <li class="nav-item">
+            <a href="/dlse/" class="first-level-link"><br class="show-large-up" />Labor <br class="hide-1280-up hide-small-and-medium" />Law</a>
+            <div class="sub-nav">
+
+                    <ul class="second-level-nav">
+                        <li class="unit1">
+                            <a href="/dlse/" class="second-level-link">Labor Commissioner's Office</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/Judgment-Enforcement-Unit.html" class="second-level-link">Judgment Enforcement Unit</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/dlseWagesAndHours.html" class="second-level-link">Wages</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/DistrictOffices.htm" class="second-level-link" aria-label="District Offices for DLSE">Offices</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/dlse-bofe.html" class="second-level-link">BOFE</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/DLSE-CL.htm" class="second-level-link">Minors</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/outreach.html" class="second-level-link">Outreach</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/Manual-Instructions.htm" class="second-level-link">Policy</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/DLSE-Databases.htm" class="second-level-link" aria-label="Labor Law Databases">Databases</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/DLSE_OpinionLetters.htm" class="second-level-link">Opinions</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/dlseRetaliation.html" class="second-level-link">Retaliation</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/Training.htm" class="second-level-link" aria-label="DLSE Training">Training</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/wpnodb.html" class="second-level-link">Postings</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/Registration_Services.html" class="second-level-link">Registration Services</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/Public-Works/PublicWorks.html" class="second-level-link" aria-label="Public Works home page">Public Works</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dlse/ECU/ElectricalTrade.html" class="second-level-link">Electrician Certification</a>
+                        </li>
+                    </ul>
+                 </div>
+            </li>
+        <li class="nav-item">
+            <a href="/dosh/" class="first-level-link">Cal/OSHA - <br class="hide-small-and-medium" />Safety &amp; Health</a>
+            <div class="sub-nav">
+
+                    <ul class="second-level-nav">
+                        <li class="unit1">
+                            <a href="/dosh/" class="second-level-link">Cal/OSHA Home</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dosh/consultation.html" class="second-level-link">Consultation</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dosh/Enforcementpage.htm" class="second-level-link">Enforcement</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dosh/HeatIllnessInfo.html" class="second-level-link">Heat Illness Prevention</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/dosh/puborder.asp#IIPP" class="second-level-link">Injury &amp; Illness Prevention Program</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dosh/cal_vpp/vpp_index.html" class="second-level-link">Partnership Programs</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dosh/Payment_options.html" class="second-level-link">Payment Options</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/permits-licenses-certifications.html" class="second-level-link">Permits, Registrations, Certifications, &amp; Licenses</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dosh/PublicSafety.html" class="second-level-link">Public Safety</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dosh/Required-Notifications.html" class="second-level-link">Required Notifications</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/dosh/Worker-Health-and-Safety-in-Wildfire-Regions.html" class="second-level-link">Worker Safety &amp; Health in Wildfire Regions</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/wpnodb.html" class="second-level-link">Workplace Postings</a>
+                        </li>
+                    </ul>
+                 </div>
+            </li>
+        <li class="nav-item">
+            <a href="/dwc/" class="first-level-link"><br class="show-large-up" />Workers' <br class="hide-1280-up hide-small-and-medium" />Comp</a>
+            <div class="sub-nav">
+
+                    <ul class="second-level-nav">
+                        <li class="unit1">
+                            <a href="/dwc/" class="second-level-link">Workers' Comp Home</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dwc/a_z_index.htm" class="second-level-link">A - Z Index</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="https://www.dir.ca.gov/DWC/CourtCalendar/CourtCal.asp" class="second-level-link">Court calendar</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dwc/DEU.html" class="second-level-link">Disability Evaluation Unit</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dwc/dir2.htm" class="second-level-link" aria-label="District Offices for Division of Workers' Compensation">District Offices</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/dwc/eams/eams.htm" class="second-level-link">Electronic Adjudication Management System</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dwc/employer.htm" class="second-level-link">Employer Information</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dwc/IMR.htm" class="second-level-link">Independent Medical Review</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/dwc/IandA.html" class="second-level-link">Information and Assistance Unit</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dwc/injuredworker.htm" class="second-level-link">Injured Worker</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dwc/MedicalUnit/imchp.html" class="second-level-link">Medical Unit</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/RTWSP/RTWSP.html" class="second-level-link">The Return-to-Work Supplement Program</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/dwc/claims.html" class="second-level-link">UEBTF &amp; SIBTF</a>
+                        </li>
+                    </ul>
+                 </div>
+            </li>
+
+        <li class="nav-item">
+            <a href="/osip/" class="first-level-link"><br class="show-large-up" />Self <br class="hide-1280-up hide-small-and-medium" />Insurance</a>
+            <div class="sub-nav">
+
+                    <ul class="second-level-nav">
+                        <li class="unit1">
+                            <a href="/osip/" class="second-level-link" aria-label="About Self Insurance">Self Insurance Home</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/osip/AppRequirements.htm" class="second-level-link" aria-label="About Self Insurance">About</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/osip/SelfInsuredEmployers.htm" class="second-level-link" aria-label="Self-insurance information for Employers.">Employers</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/osip/SI-groups/index.html" class="second-level-link">Groups</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/osip/examination.htm" class="second-level-link">Third Party Administrators</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/osip/PublicEntitiesAndJPA.htm" class="second-level-link">Joint Power Authorities</a>
+                        </li>
+                        <li class="unit1"> <a href="/osip/OSIP-AuditUnit.html" class="second-level-link" aria-label="Self Insurance Audit Unit">Audits</a>
+                        </li>
+                        <li class="unit1"><a href="/osip/pubandforms.htm" class="second-level-link" aria-label="Forms related to Self-Insurance">Forms</a>
+                        </li>
+                        <li class="unit1">
+                        <a href="/osip/lawsandregs.htm" class="second-level-link" aria-label="Regulations related to OSIP">Regulations</a></li>
+                        <li class="unit1">
+                            <a href="/osip/generalinfo.htm" class="second-level-link" aria-label="Contact Office of Self Insurance">Contact</a>
+                        </li>
+                    </ul>
+                 </div>
+            </li>
+
+
+        <li class="nav-item">
+            <a href="/das/" class="first-level-link"><br class="hide-small-and-medium" />Apprenticeship</a>
+            <div class="sub-nav">
+
+                    <ul class="second-level-nav">
+                        <li class="unit1">
+                            <a href="/das/" class="second-level-link">Apprenticeship Home</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/databases/das/aigstart.asp" class="second-level-link">Apprenticeship Search</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/das/publicworks.html" class="second-level-link" aria-label="Public Works apprenticeship requirements">Public Works</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/das/ProgramSponsor.htm" class="second-level-link">Sponsors</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/databases/das/descOfAppr.html" class="second-level-link">Overview</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/das/educators.htm" class="second-level-link">Educators</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/das/employers.htm" class="second-level-link" aria-label="Apprenticeship information for employers">Employers</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/das/veterans.html" class="second-level-link">Veterans</a>
+                        </li>
+                    </ul>
+                 </div>
+            </li>
+        <li class="nav-item">
+            <a href="/directors_office.html" class="first-level-link"><br class="show-large-up" />Director's <br class="hide-1280-up hide-small-and-medium" />Office</a>
+            <div class="sub-nav">
+
+                    <ul class="second-level-nav">
+                        <li class="unit1">
+                            <a href="/directors_office.html" class="second-level-link">Director's Office Home</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/OLA/default.html" class="second-level-link">Office of Legislative and Regulatory Affairs</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/OPRL/Statistics_Research.html" class="second-level-link">Office of the Director - Research</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/Division/Decisions-and-Determinations.html" class="second-level-link">Office of the Director - Decisions and Determinations</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/mediaroom.html" class="second-level-link">Press Room</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/Public-Works/PublicWorks.html" class="second-level-link" aria-label="Public Works home page">Public Works</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/osip/sip.html" class="second-level-link">Self Insurance Plans</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/LETF/LETF.html" class="second-level-link">Labor Enforcement</a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/aboutdir.html" class="second-level-link">About DIR</a>
+                        </li>
+                    </ul>
+                 </div>
+            </li>
+        <li class="nav-item">
+            <a href="/BoardsAndCommissions.html" class="first-level-link"><br class="hide-small-and-medium" />Boards</a>
+            <div class="sub-nav">
+
+                    <ul class="second-level-nav">
+                        <li class="unit1 linex2">
+                            <a href="/BoardsAndCommissions.html" class="second-level-link">Boards and Commissions Home</a>
+                        </li>
+                        <li class="unit1 linex3">
+                            <a href="/chswc/chswc.html" class="second-level-link">Commission on Health and Safety and Workers' Compensation (CHSWC)</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/oshsb/oshsb.html" class="second-level-link"><span style="font-weight:normal">Occupational Safety &amp; Health </span><span style="font-weight:bold; opacity:.85;">Standards Board</span> (OSHSB)</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/oshab/oshab.html" class="second-level-link">Occupational Safety &amp; Health <span style="font-weight:bold;opacity:.85;">Appeals Board</span> (OSHAB)</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/wcab/wcab.htm" class="second-level-link">Workers' Compensation <span style="font-weight:bold;opacity:.85;">Appeals&nbsp;Board (WCAB)</span></a>
+                        </li>
+                        <li class="unit1">
+                            <a href="/AB1228/AB1228.html" class="second-level-link">Fast Food Council</a>
+                        </li>
+                        <li class="unit1 linex2">
+                            <a href="/iwc/iwc.html" class="second-level-link">Industrial Welfare Commission (IWC)</a>
+                        </li>
+                    </ul>
+                 </div>
+            </li>
+    </ul>
+</nav>
+<!-- end dropdown -->
+
+    <!-- END include /ssi/naviation.html -->
+
+</div>
+ </header>
+
+<!--END include /ssi/inc_3_header.html-->
+
+
+
+<!--BEGIN include /ssi/inc_4_begin_main_content.html-->
+
+    <div id="main-content" class="main-content">
+        <div class="container-lg p-t-md">
+            <main class="main-primary" id="main">
+
+<!--END include /ssi/inc_4_begin_main_content.html-->
+
+<!-- BEGIN include /ssi/osip/inc_5_osip_breadcrumbs.html -->
+
+    <ol class="breadcrumb">
+        <li><a href="/">Department of Industrial Relations</a></li>
+    </ol>
+
+<!-- END include /ssi/osip/inc_5_osip_breadcrumbs.html -->
+
+
+
+
+<h1>Workplace Postings</h1>
+
+<p>
+In California, all employers must meet workplace posting obligations. Workplace postings
+are usually available at no cost from the requiring agency. The Department of Industrial
+Relations requires employers to post information related to wages, hours and working
+conditions in an area frequented by employees where it may be easily read during the
+workday. Additional posting requirements apply to some workplaces. For a list of
+available safety and health postings, visit the <a class="acc" href="/dosh/puborder.asp">Cal/OSHA publications page</a>.<br /><br />
+For more information , see answers to <a class="acc" href="FAQworkplacepostings3.htm">frequently asked questions</a> about workplace postings.<br /><br />
+
+Downloaded posters meet an employer's legal obligation.</p>
+	
+ 
+
+<!--Begin include to wpnodb.html
+ -->
+
+<table class="table table-striped" style="border:solid 1px #333;">
+    <tr class="column_labels">
+        <th class="center" style="vertical-align:middle;border-top:solid #333 1px;"><p>Posting</p></th>
+        <th class="center" style="vertical-align:middle;border-top:solid #333 1px;"><p>Additional  Information</p></th>
+        <th class="center" style="vertical-align:middle;border-top:solid #333 1px;"><p>Who Must Post</p></th>
+    </tr>
+
+<tr>
+        <td><p><a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-English.pdf">California Workplace - Know Your Rights</a></p>
+         </td>
+        <td><p>On or before February 1, 2026, and each year after that, an employer must provide employees a required workplace rights notice. The Labor Commissioner provides these templates that can be used and meet the requirements of the law. The notice will be updated annually. The notice currently is available in <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-English.pdf" aria-label="Know-Your-Rights-Notice-English">English</a>, <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Spanish.pdf" aria-label="Know-Your-Rights-Notice-Spanish">Spanish</a>, <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Chinese-simple.pdf">Chinese (simplified)</a>, <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Chinese-Trad.pdf">Chinese (traditional)</a>, <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Vietnamese.pdf">Vietnamese</a>, <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Korean.pdf">Korean</a>, <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Tagalog.pdf">Tagalog</a>, <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Hindi.pdf">Hindi</a>, <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Punjabi.pdf">Punjabi</a>, <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Arabic.pdf">Arabic</a>, and <a href="/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-Urdu.pdf">Urdu</a>. </p>
+			<p>The Labor Commissioner must also provide a video for employers advising them of their responsibilities and for workers advising them of their rights: </p>
+			<ul>
+			<li><a class="new_item_before" href="https://youtu.be/DibbzPwoqpE">SB294 Employer Video - English</a></li> 
+	<li><a class="new_item_before" href="https://youtu.be/GAp6SROL7LA">SB294 Employer Video - Spanish</a></li>
+	<li><a class="new_item_before" href="https://youtu.be/mK8gcTDCJLk">SB294 Worker Video - English</a></li>
+	<li><a class="new_item_before" href="https://youtu.be/5hDkz3H3488">SB294 Worker Video - Spanish</a></li>
+			</ul>
+  </td>
+        <td class="center">All employers  </td>
+</tr>
+	
+<tr>
+        <td><p><a class="acc" href="/DLSE/LC_90.2_EE_Notice.pdf">Notice of Inspection by Immigration Agencies</a></p>
+        Also available in: <a class="acc" href="/DLSE/LC_90.2_EE_Notice_Spanish.pdf">Spanish</a></td>
+        <td>Pursuant to <a class="acc" href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=90.2&amp;lawCode=LAB">Labor  Code section 90.2(a)</a>, employers are required to provide notice to employees  of any inspection of I-9 Employment Eligibility Verification forms or other  employment records by an immigration agency by posting a notice within 72 hours  of receiving the notification of inspection. 
+
+See also <a href="/dlse/AB_450_QA.pdf">Frequently Asked Questions on AB 450</a>, which prohibits unfair immigration-related practices against a person exercising specified rights.<a href="https://www.cdss.ca.gov/benefits-services/more-services/immigration-services/immigration-services-contractors"> View Employee Resources for Immigration Services from the Department of Social Services.</a>
+  </td>
+        <td class="center"> </td>
+</tr>
+	
+	<tr>
+        <td>Industrial Welfare Commission (IWC) <a class="acc" href="http://www.dir.ca.gov/IWC/WageOrderIndustries.htm">wage orders</a></td>
+        <td>
+            IWC wage orders regulate wages, hours and working conditions and are numbered by industry or occupation group.
+            Not sure which order you need? Use the <a class="acc" href="IndexOfBusinessAndOccupations.pdf">alphabetical index of businesses and occupations</a> to make that determination.
+
+            <div class="regref">Labor Code section 1183(d)</div>
+        </td>
+        <td class="center">All employers</td>
+    </tr>
+
+    <tr>
+        <td>
+            <a class="acc" href="/iwc/MW-2026.pdf">Minimum wage</a> (state)
+        </td>
+        <td>Sets forth California's minimum wage.
+            <span class="alt_language">
+                Also available in: <span>Spanish</span> (Spanish Coming Soon)
+            </span>
+        </td>
+        <td class="center">All employers</td>
+    </tr>
+    <tr>
+        <td><a class="acc" href="/DLSE/Publications/Paid_Sick_Days_Poster_Template_(11_2014).pdf">Paid  sick leave</a></td>
+        <td>Provides information about paid sick leave entitlement and usage.
+			<p>Available in: <a href="/dlse/publications/Spanish-Paid-Sick-Leave-poster.pdf">Spanish</a>, <a href="/dlse/publications/Korean-Paid-Sick-Leave-poster.pdf">Korean</a>, <a href="/dlse/publications/Tagalog-Paid-Sick-Leave-poster.pdf">Tagalog</a>, <a href="/dlse/publications/Chinese-Simplified-Paid-Sick-Leave-poster.pdf">Chinese Simplified</a>, <a href="/dlse/publications/Vietnamese_Paid_Sick_Leave poster.pdf">Vietnamese</a> </p>
+            <div class="regref">Labor Code section 247</div>
+        </td>
+        <td class="center">&nbsp;</td>
+    </tr>
+    <tr>
+      <td>&nbsp;
+      </td>
+       
+    </tr>
+	
+    <tr>
+        <td><a class="acc" href="http://www.dir.ca.gov/dlse/PaydayNotice.pdf">Payday notice</a></td>
+        <td>Must specify the regular paydays and the time and place of payment. An employer-developed notice is permitted.
+            <div class="regref">Labor Code section 207</div>
+        </td>
+        <td class="center">All employers</td>
+    </tr>
+    <tr>
+        <td><a class="acc" href="/dosh/dosh_publications/shpstreng012000.pdf">Safety and health protection on the job</a>
+        </td>
+        <td>Contains pertinent information regarding safety rules and regulations.
+            <span class="alt_language">
+                Also available in: <span><a class="acc" href="/dosh/dosh_publications/Spanish/shpstrspanish012000.pdf">Spanish</a></span>
+            </span>
+            <div class="regref">Labor Code section 6328; Poster print date: October 2017</div>
+        </td>
+        <td class="center">All employers</td>
+    </tr>
+    <tr>
+        <td>
+            <a class="acc" href="http://www.dir.ca.gov/dosh/dosh_publications/s500pstr.pdf">Emergency phone numbers</a></td>
+        <td>Lists emergency responders' phone numbers.
+            <div class="regref">Title 8, California Code of Regulations, Construction Safety Orders section 1512 (e)</div>
+        </td>
+        <td class="center">All employers</td>
+    </tr>
+    <tr>
+        <td>
+            <a class="acc" href="http://www.dir.ca.gov/dosh/dosh_publications/Access_En.pdf">Access to medical and exposure records</a></td>
+        <td>Provides information about rights of employees working with hazardous/toxic substances.
+            <span class="alt_language">
+                Also available in: <span><a class="acc" href="/dosh/dosh_publications/Access_Sp.pdf">Spanish</a></span>
+            </span>
+
+            <div class="regref">Title 8, California Code of Regulations, General Industry Safety Order section 3204</div>
+        </td>
+        <td class="center">All employers using <a class="acc" href="/glossary.asp?letter=H#H41">hazardous</a> or <a class="acc" href="/glossary.asp?letter=T#T80">toxic substances</a></td>
+    </tr>
+    <tr>
+        <td>
+            <a class="acc" href="/dosh/dosh_publications/IndTrucks_Eng.pdf">Operating Rules for Industrial Trucks</a></td>
+        <td>Employers using industrial trucks shall post and enforce a set of operating rules.
+           <span class="alt_language">
+                Also available in: <span><a class="acc" href="/dosh/dosh_publications/IndTrucks_Spa.pdf">Spanish</a></span>
+            </span>
+            <div class="regref">Title 8, California Code of Regulations, General Industry Safety Order section 3664; Poster print date: August 2011</div>
+        </td>
+        <td class="center">Employers operating forklifts and other types of industrial trucks or tow tractors</td>
+    </tr>
+
+<!--End include to wpnodb.html
+ -->
+
+﻿<!--Begin include to wpnodb.html -->
+
+
+    <tr>
+        <td>
+            <a class="acc" href="/dwc/NoticePoster.pdf">Notice to employees -- injuries caused by work</a></td>
+        <td>Advises employees of workers' compensation benefits. Claims administrators and employers need to revise the notice they are currently using and send it to the <a class="acc" href="/dwc/dir2.htm">DWC administrative director</a> for review and approval or they may download and use this version. NOTE: Employers may obtain professionally printed copies of the poster and workers' comp claim form from their claims administrator.
+            <div class="regref">Title 8, California Code of Regulations, Division of Workers' Compensation section 9881</div>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+    <tr>
+        <td>Notice of workers' compensation carrier and coverage</td>
+        <td>States the name of the employer's current compensation insurance carrier, or the fact that the employer is self-insured.
+            Obtained from the employer's workers' compensation insurance carrier.
+            <div class="regref">Labor Code section 3550</div>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+    <tr>
+        <td><a class="acc" href="/dlse/WhistleblowersNotice.pdf">Whistleblower protections</a> 
+			
+		</td>
+        <td>
+			
+			Must be prominently displayed in lettering larger than size 14 type and include a list of employee rights and responsibilities under
+            the whistleblower laws, including the telephone number of the whistleblower hotline maintained by the office of the
+            <a class="acc" href="http://www.ag.ca.gov/">California Attorney General</a>.
+            <div class="spacer very_small"></div>
+            The Division of Labor Standards Enforcement has prepared a sample posting that meets the requirements of
+               <a class="acc" href="http://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&amp;sectionNum=1102.8.">Labor Code Section 1102.8(a)</a>.(<a class="acc" href="/dlse/WhistleblowersNotice.pdf">Pdf</a>)
+			
+			<span class="alt_language">
+				Also available in:
+			<span><a class="acc" href="/dlse/whistleblowersnotice-Spanish.pdf">Spanish</a></span> 
+			</span>
+
+            <div class="regref">Labor Code section 1102.8</div>
+			 
+			
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+
+    <tr>
+        <td>No smoking signage</td>
+        <td>Signage must be posted designating where smoking is prohibited/permitted in a place of employment. This law is enforced by local law enforcement agencies.
+            <div class="regref">Labor Code section 6404.5(c)(1)</div>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+
+    <tr>
+        <td>Log and summary of occupational injuries and illnesses</td>
+        <td><a class="acc" href="/dosh/DoshReg/ApndxA300Final.pdf">Form 300</a> is for logging recordable injuries, <a class="acc" href="/dosh/DoshReg/ApndxC301Final.pdf">form 301</a>
+            is for collecting details and <a class="acc" href="/dosh/DoshReg/ApndxB300AFinal.pdf">form 300A</a> is the annual summary form. All three forms are available in
+            various downloadable formats with instructions on the <a class="acc" href="/dosh/PubOrder.asp">Cal/OSHA publications page</a>.
+            <div class="regref">Title 8, California Code of Regulations, Division of Labor Statistics and Research sections 14300 et seq.</div>
+        </td>
+        <td align="center">Employers with 11 or more employees in the previous year</td>
+    </tr>
+    <tr>
+        <td><a class="acc" href="/dlse/DLSE-445.pdf">Farm labor contractor statement of pay rates</a></td>
+        <td>Reference DLSE poster 445. Must be displayed prominently where work is to be performed and on all vehicles used by the licensee for
+            transportation of employees. Must be at least 12 inches high and 10 inches wide.
+            <br/>
+            <strong>The downloaded version of this posting may not comply with the law as it may not be at least 12 inches high and 10 inches wide.</strong>
+
+            <div class="regref">Labor Code section 1695(7)</div>
+        </td>
+        <td align="center">Farm labor contractors licensed by the Division of Labor Standards Enforcement (DLSE)</td>
+    </tr>
+    <tr>
+        <td><a class="acc" href="/dlse/publications/LCO_Required-Workplace-Posting-Board-of-Barbering-and-Cosmetology.pdf">Required Workplace Posting for All California Barbering and  Cosmetology Licensees</a></td>
+        <td>
+            <span class="alt_language">
+                Also available in:
+                <span><a class="acc" href="/dlse/publications/LCO_Required-Workplace-Posting-Board-of-Barbering-and-Cosmetology_Spanish.pdf">Spanish</a></span>
+                <span><a class="acc" href="/dlse/publications/LCO_Required-Workplace-Posting-Board-of-Barbering-and-Cosmetology_Vietnamese.pdf">Vietnamese</a></span>
+                <span><a class="acc" href="/dlse/publications/LCO_Required-Workplace-Posting-Board-of-Barbering-and-Cosmetology_Korean.pdf">Korean</a></span>
+				<span><a class="acc" href="/dlse/publications/LCO_Required-Workplace-Posting-Board-of-Barbering-and-Cosmetology_Mandarin.pdf">Mandarin</a></span>
+				<span><a class="acc" href="/dlse/publications/LCO_Required-Workplace-Posting-Board-of-Barbering-and-Cosmetology_Cantonese.pdf">Cantonese</a></span>
+            </span>
+
+            <div class="regref">Labor  Code Section 98.10</div>
+        </td>
+        <td align="center">All  licensed barbers and&nbsp; cosmetologists</td>
+    </tr>
+    <tr>
+        <td><a class="acc" href="/DLSR/statistics_research.html#PWD">Prevailing wage rate determinations</a></td>
+        <td>The body awarding any contract for public work or otherwise undertaking any public work shall cause a copy of the
+            prevailing wage determination for each craft, classification or type of worker needed to execute the contract to be
+            posted at each job site.
+            <div class="regref">Labor Code section 1773.2</div>
+        </td>
+        <td align="center">Public works awarding bodies and contractors</td>
+    </tr>
+</table>
+
+<p>In addition to postings required by the Department of Industrial Relations, other
+   state and federal agencies have posting obligations. Additional requirements include
+   (this list is not all inclusive):</p>
+<br /><br />
+
+<table class="table table-striped">
+    <tr class="column_labels">
+        <th class="center" style="vertical-align:middle;border-top:solid #333 1px;"><p>Posting</p></th>
+        <th class="center" style="vertical-align:middle;border-top:solid #333 1px;"><p>Additional information</p></th>
+        <th class="center" style="vertical-align:middle;border-top:solid #333 1px;"><p>Who Must Post</p></th>
+    </tr>
+
+    <tr>
+        <td><a href="https://www.dfeh.ca.gov/publications/">California law prohibits workplace discrimination and harassment</a></td>
+        <td>The latest information can be obtained from the <a class="acc" href="https://calcivilrights.ca.gov/">California Civil Rights Department (CRD)</a>,
+        <br />
+        1 (800) 884-1684, Reference notice CRD-E07P-ENG.
+        <div class="regref">Fair Employment and Housing Act, Government Code section 12900 et seq.</div>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+
+    <tr>
+        <td><a class="acc" href="https://calcivilrights.ca.gov/wp-content/uploads/sites/32/2022/11/The-Rights-of-Employees-who-are-Transgender-or-Gender-Nonconforming-Poster_ENG.pdf">Transgender Rights in the Workplace</a> (mandatory January 1, 2018)</td>
+        <td>The latest information can be obtained from the <a class="acc" href="https://calcivilrights.ca.gov/">California Civil Rights Department (CRD)</a>,
+            <br />
+            1 (800) 884-1684, Reference notice CRD-E04P-ENG.
+            <span class="alt_language">
+                Also available in:<br />
+                <span>Spanish <a class="acc" href="https://calcivilrights.ca.gov/wp-content/uploads/sites/32/2023/02/The-Rights-of-Employees-who-are-Transgender-or-Gender-Nonconforming-Poster_SP.pdf">Derechos de las personas transgénero en el lugar de trabajo</a></span>
+            </span>
+
+            <div class="regref">Fair Employment and Housing Act, Government Code section 12935(a), 12920, 12921, 12926, 12940, 12943 and 12945.</div>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+
+    <tr>
+        <td><a href="https://www.dfeh.ca.gov/family-medical-pregnancy-leave/">Pregnancy disability leave</a></td>
+        <td>The  latest information can be obtained from the <a class="acc" href="https://calcivilrights.ca.gov/">California Civil Rights Department (CRD)</a>,
+            <br />
+            1 (800) 884-1684, Reference notice CRD-E09P-ENG.
+            <div class="regref">Title 2, California Code of Regulations section 7291.16(d)</div>
+        </td>
+        <td align="center">Employers of five to 49 employees</td>
+    </tr>
+
+    <tr>
+        <td><a class="acc" href="https://www.dfeh.ca.gov/family-medical-pregnancy-leave/">Family care and medical leave (CFRA leave) and pregnancy disability leave</a></td>
+        <td>The latest information can be obtained from the <a class="acc" href="https://calcivilrights.ca.gov/">California Civil Rights Department (CRD)</a>,
+           <br />
+           1 (800) 884-1684, Reference notice CRD-100-21ENG.<span class="alt_language"><br />
+            </span>
+
+           <div class="regref">Title 2, California Code of Regulations sections 7297.9 and 7291.16(e)</div>
+        </td>
+        <td align="center">All employers with 50 or more employees and all public agencies</td>
+    </tr>
+    <tr>
+        <td><a class="acc" href="http://www.edd.ca.gov/pdf_pub_ctr/de1857a.pdf">Notice to employees</a></td>
+        <td>Advises  employees of potential unemployment insurance, disability insurance and paid  family leave insurance benefits. The latest information can be obtained from the
+           <a class="acc" href="http://www.edd.ca.gov/Unemployment/Forms_and_Publications.htm">Employment  Development Department</a>, reference number DE 1857A.
+            <br />(916) 322-2835.
+
+            <span class="alt_language">
+                Also available in:
+                <span><a class="acc" href="http://www.edd.ca.gov/pdf_pub_ctr/de1857as.pdf">Spanish</a></span>
+                <span><a class="acc" href="http://www.edd.ca.gov/pdf_pub_ctr/de1857av.pdf">Vietnamese</a></span>
+                <span><a class="acc" href="http://www.edd.ca.gov/pdf_pub_ctr/de1857ac.pdf">Chinese</a></span>
+            </span>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+    <tr>
+        <td><a class="acc" href="http://www.edd.ca.gov/pdf_pub_ctr/de1857d.pdf">Notice to employees: unemployment insurance benefits</a></td>
+        <td>The  latest information can be obtained from the <a class="acc" href="http://www.edd.ca.gov/Unemployment/Forms_and_Publications.htm">Employment  Development Department</a>,
+            reference number DE 1857D.
+            <br />(916) 322-2835.
+            <span class="alt_language">
+                Also available in:
+                <span><a class="acc" href="http://www.edd.ca.gov/pdf_pub_ctr/de1857ds.pdf">Spanish</a></span>
+                <span><a class="acc" href="http://www.edd.ca.gov/pdf_pub_ctr/de1857dv.pdf">Vietnamese</a></span>
+                <span><a class="acc" href="http://www.edd.ca.gov/pdf_pub_ctr/de1857dc.pdf">Chinese</a></span>
+            </span>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+    <tr>
+        <td>Notice to employees: time off to vote</td>
+        <td>Not less than 10 days before every statewide election, every employer shall keep  posted conspicuously at the place of work, if practicable, or elsewhere where
+            it can be seen as employees come or go to their place of work, a notice setting  forth the provisions of
+            <a class="acc" href="http://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&amp;sectionNum=14000.">section 14000</a>.
+            <div class="regref">Elections Code section 14001 et seq.</div>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+
+    <tr>
+        <td><a href="https://www.eeoc.gov/employers/eeo-law-poster">Equal employment opportunity is the law</a></td>
+        <td>Includes  Americans with Disabilities Act (ADA) poster. The latest information can be  obtained from the
+            <a class="acc" href="http://www1.eeoc.gov/employers/poster.cfm">U.S.  Equal Employment Opportunity Commission</a>.
+            <br />1 (800) 669-3362</td>
+        <td align="center">All employers</td>
+    </tr>
+<tr>
+        <td><a class="acc" href="http://www.dol.gov/whd/regs/compliance/posters/flsa.htm">Minimum wage</a> (federal Fair Labor Standards Act)</td>
+        <td>The latest information can be obtained  from the <a class="acc" href="http://www.dol.gov/elaws/posters.htm">U.S. Department of Labor</a>,
+            reference number WH 1088.
+            
+    1-866-487-9243<span class="alt_language">
+                Also available in:
+                <span><a class="acc" href="http://www.dol.gov/whd/regs/compliance/posters/flsaspan.htm">Spanish</a></span>
+                <span><a class="acc" href="http://www.dol.gov/whd/regs/compliance/posters/minwagecn.pdf">Chinese</a></span>
+            </span>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+    <tr>
+        <td ><a class="acc" href="http://www.dol.gov/whd/regs/compliance/posters/eppabw.pdf">Notice: Employee Polygraph Protection Act</a></td>
+        <td>The latest information can be obtained from the <a class="acc" href="http://www.dol.gov/elaws/posters.htm">U.S. Department of Labor</a>,  reference number WH 1462.
+            <br />
+            1-866-487-9243<span class="alt_language">
+                Also available in:
+                <span><a class="acc" href="http://www.dol.gov/whd/regs/compliance/posters/eppaspan.htm">Spanish</a></span>
+            </span>
+        </td>
+        <td align="center">All employers</td>
+    </tr>
+    <tr>
+        <td><a class="acc" href="http://www.dol.gov/whd/regs/compliance/posters/fmlaen.pdf">
+            Family and Medical Leave Act</a> (Federal FMLA)</td>
+        <td>The  latest information can be obtained from the <a class="acc" href="http://www.dol.gov/elaws/posters.htm">U.S. Department of Labor</a>,  reference number WH 1420.
+            <br />
+            1-866-487-9243<span class="alt_language">
+                Also available in:
+                <span><a class="acc" href="http://www.dol.gov/whd/regs/compliance/posters/fmlasp.pdf">Spanish</a></span>
+            </span>
+        </td>
+
+        <td align="center">All employers with 50 or more employees and all public agencies</td>
+    </tr>
+
+    <tr>
+        <td ><a href="https://oag.ca.gov/human-trafficking/model-notice">Human Trafficking</a></td>
+        <td >Requires Farm Labor Contractors post a <a class="acc" href="https://oag.ca.gov/human-trafficking/sb1193/counties">public notice</a> regarding Human Trafficking at their workplaces in a conspicuous place which is visible to the public and workers.</td>
+        <td align="center">Farm Labor Contractors</td>
+    </tr>
+</table>
+
+<p class="page_datestamp">March 2025</p>
+
+<!--End include to wpnodb.html
+ -->
+
+
+
+            </main>
+<!-- BEGIN include /ssi/dir/inc_6_dir_second_column_content.html" -->
+
+      <div class="main-secondary" role="navigation" aria-label="Common links for DIR">
+        <!--#DONTinclude virtual="/sample/modules/profile-banners.html" -->
+        <!--#DONTinclude virtual="/sample/modules/panels-sidebar.html" -->
+
+        <!-- BEGIN include /ssi/dir/inc_dir_sidebar_links.html" -->
+<style>
+    .main-secondary .panel-body li.spec-align a {
+        padding-left:39px;
+        text-indent:-14px;
+    }
+    .main-secondary .panel-body li.spec-align a::before {
+        margin-left: 6px;
+        margin-right: -8px;  
+    }
+</style>
+
+            <div class="panel-heading sidebar-title">
+                <h2>Department of Industrial Relations</h2>
+            </div>
+
+            <div class="panel panel-default">
+				
+			
+                <div class="panel-heading">
+                    <h3>Quick Links</h3>
+                 </div>
+                 <div class="panel-body">
+                    <ul>
+                        <li><a href="/meetingnotice.html">Public Meetings</a></li> 
+						<li><a href="/letf/letf.html">LETF Home</a></li>
+                        <li><a href="/letf/LETF-Public-Works-Enforcement.html">LETF Public Works Enforcement</a></li>
+                        <li><a href="/dlse/HowToReportViolationtoBOFE.htm">Report a labor law violation</a></li>
+                        <li><a href="/dosh/Complaint.htm">Report a workplace hazard to Cal/OSHA</a></li>
+                        <li><a href="/dlse/HowToFileWageClaim.htm">File a wage claim</a></li>
+                        <li><a href="/dlse/DLSE-FAQs.htm">Know my employment rights</a></li>
+                        <li><a href="/dwc/Workshop/Workshop_English.htm">Know my rights as an injured worker</a></li>
+                        <li><a href="/wpnodb.html">Get workplace postings</a></li>
+                        <li><a href="/oprl/DPreWageDetermination.htm">Find prevailing wage determinations</a></li>
+                    </ul>
+                </div>
+
+                <div class="panel-heading">
+                    <h3>Also of Interest</h3>
+              </div>
+                 <div class="panel-body">
+                    <ul>
+                        <li><a href="/dirdatabases.html">Industrial Relations databases</a></li>
+                        <li><a href="/DirectorsOffice/Strategic-Plan.pdf">Departmental Strategic Plan </a></li>
+                        <li><a href="/email/listsub.asp?choice=1">Subscribe to a distribution list</a></li>
+                        <li><a href="/dirjobs/">Work for DIR</a>
+                        </li>
+                        <li><a href="/How2DoBusiness.htm">Do business with DIR</a></li>
+                    </ul>
+                </div>
+
+                <div class="panel-heading">
+                    <h3>Other Resources</h3>
+                 </div>
+                 <div class="panel-body">
+                    <ul>
+                        <li><a href="http://www.labor.ca.gov">California Labor &amp; Workforce Development Agency</a></li>
+                        <li><a href="http://www.edd.ca.gov">Employment Development Department</a></li>
+                        <li><a href="http://www.dol.gov">U.S. Dept. of Labor</a></li>
+                    </ul>
+                </div>
+            </div><!-- .panel.panel-default -->
+
+
+<!-- END include /ssi/dir/inc_dir_sidebar_links.html" -->
+
+
+
+      </div>
+
+<!-- END include /ssi/dir/inc_6_dir_second_column_content.html" -->
+
+
+        </div><!-- .section -->
+    </div><!-- .main-content -->
+
+  <!--BEGIN include /ssi/global-footer-TEST-with-include.html-->
+
+ <!-- Global Footer -->
+ <footer id="footer" class="global-footer" lang="en">
+  <button class="return-top"><span class="sr-only">Back to top</span></button>
+
+<!--
+  <div class="container">
+   <div class="d-flex">
+    <a href="https://ca.gov" class="cagov-logo" target="_blank">
+     <img src="/images/Ca-Gov-Logo-Gold.svg" alt="CA.gov logo">
+    </a>
+
+    <ul class="footer-links">
+     <li><a href="https://www.ca.gov/use/">Conditions of use</a></li>
+     <li><a href="https://www.ca.gov/privacy-policy/">Privacy policy</a></li>
+     <li><a href="https://www.ca.gov/accessibility/">Accessibility</a></li>
+
+
+    </ul>
+
+    <ul class="socialsharer-container">
+     <li><a href="https://github.com/Office-of-Digital-Services/California-State-Web-Template-HTML"><span
+        class="ca-gov-icon-github" aria-hidden="true"></span><span class="sr-only">GitHub</span></a></li>
+    </ul>
+   </div>
+  </div>
+-->
+
+    <div class="section" style="background-color:#444;">
+
+        <div class="container">
+            <div class="upper_footer">
+                <div class="row">
+                <div class="col-md-4 footer_links">
+                    <h2>About DIR</h2>
+                    <ul>
+                        <li><a href="/aboutdir.html">Who we are</a></li>
+                        <li><a href="/divisions_and_programs.html">DIR Divisions, Boards &amp; Commissions</a></li>
+                        <li><a href="/Tribal-Consultation.html">Tribal Consultation</a>
+                        <li><a href="/Contactus.html">Contact DIR</a></li>
+                    </ul>
+                </div><!-- .footer_links -->
+
+                <div class="col-md-4 footer_links">
+                    <h2>Work with Us</h2>
+                    <ul>
+                        <li><a href="/dirjobs/dirjobs.htm">Career Opportunities</a></li>
+                        <li><a href="/permits-licenses-certifications.html">Licensing, registrations, certifications &amp; permits</a></li>
+                        <li><a href="/dosh/Required-Notifications.html">Required Notifications</a></li>
+                        <li><a href="/pra_request.html">Public Records Requests</a></li>
+                    </ul>
+                </div><!-- .footer_links -->
+
+                <div class="col-md-4 footer_links">
+                    <h2>Learn More</h2>
+                    <ul>
+                        <li><a href="/Bilingual-Services-Act/default.html">Acceso al idioma</a></li>
+                        <li><a href="/faqslist.html" aria-label="Index of frequently asked questions at DIR">Frequently Asked Questions</a></li>
+                        <li><a href="/federal-funding-disclosure.html">Federal Funding Disclosure</a></li>
+                        <li><a href="/sitemap/sitemap.html" aria-label="Site map for the DIR website">Site Map</a></li>
+                    </ul>
+
+                </div><!-- .footer_links -->
+
+                <div class="clear_left"></div>
+
+            </div><!-- upper_footer -->
+
+        </div><!-- .container -->
+    </div><!-- .section -->
+
+    <div class="container lower_footer" style="max-width:100%;font-size:93%;padding-top:15px;padding-bottom:15px;background:#292929;">
+
+        <a href="/RaI/ReportAnIssue.aspx" class="btn btn-app footer-issue-button">Report a website issue</a>
+
+        <div class="row">
+            <div class="three-quarters center" style="padding-top:4px;width:80%;margin-left:10%;">
+                <ul class="footer-links">
+                    <li><a href="#skip-to-content">Back to Top</a></li>
+                    <li><a href="/od_pub/conditions.html">Conditions of Use</a></li>
+                    <li><a href="/od_pub/disclaimer.html" aria-label="Disclaimer for DIR website.">Disclaimer</a></li>
+                    <li><a href="/od_pub/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/Nondiscrimination-Notice.html">Nondiscrimination Notice</a></li>
+                    <li><a href="/accessibility.html">Accessibility</a></li>
+                    <li><a href="/od_pub/help.html">Site Help</a></li>
+                    <li><a href="/ContactUs.html">Contact DIR</a></li>
+                </ul>
+            </div>
+            <div class="quarter text-right" style="width:10%;">
+                <ul class="socialsharer-container" style="padding-top:6px;">
+                    <li><a href="https://www.facebook.com/CaliforniaDIR"><span class="ca-gov-icon-share-facebook dark-bkg" aria-hidden="true" title="Facebook"></span><span class="sr-only">Flickr</span></a></li>
+                    <li><a href="https://twitter.com/#!/CA_DIR"><img class="x-icon" style="margin-top:3px;vertical-align:top;" src="/images/icons/x-logo-white.png" title="X (Twitter)" /></span><span class="sr-only">Twitter</span></a></li>
+                    <li><a href="http://www.youtube.com/CaliforniaDIR"><span class="ca-gov-icon-youtube" aria-hidden="true" title="YouTube"></span><span class="sr-only">YouTube</span></a></li>
+                </ul>
+            </div>
+        </div><!-- .row -->
+
+    </div><!-- .container -->
+
+
+  <!-- Copyright Statement -->
+  <div class="copyright">
+   <div class="container text-right">
+    Copyright &copy;
+    <span id="thisyear">
+     <script>document.getElementById('thisyear').appendChild(document.createTextNode(new Date().getFullYear()))</script>
+    </span> State of California
+   </div>
+  </div>
+ </footer>
+
+ <!-- Extra Decorative Content -->
+ <div class="decoration-last">&nbsp;</div>
+
+ <!-- Google Translate Modal -->
+ <div class="modal fade" id="gt-translate-modal" role="dialog" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="like-h1 modal-title"><img src="/images/icons/icon_globe_large.png" style="vertical-align:bottom;" alt="" /> Language Services at DIR</h1>
+                <button type="button" class="close btn btn-secondary" data-bs-dismiss="modal"><span class="sr-only">Close
+                    modal</span><span class="ca-gov-icon-close-mark" aria-hidden="true"></span></button>
+            </div>
+            <div class="modal-body">
+
+                <!-- BEGIN include /translate/include/inc_language_services.html -->
+
+<p>The Department of Industrial Relations (DIR) recognizes the importance of communicating effectively with individuals, including those with limited English proficiency. DIR is making an effort to provide 
+    meaningful services for individuals that speak languages other than English.</p>
+ 
+ <h2 class="like-h3">If you need to access information in a language other than English:</h2>
+ 
+ <ul class="spaced large">
+     <li style="margin-bottom:30px;"><h3 class="like-h4">Use the Google Translate function below:</h3>
+         <div class="displaybox box-8" style="max-width:600px; padding-top:15px;background:#f0f0f0;">
+             <!-- <div id="google_translate_element"></div> -->
+
+            <div class="gtranslate_wrapper"></div>
+            <script>window.gtranslateSettings = {"default_language":"en","wrapper_selector":".gtranslate_wrapper"}</script>
+            <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>            
+            
+            <p style="margin-top:20px; padding-left:48px;text-indent:-45px;font-size:96%;"><strong>Note:</strong>  This is a service provided by Google. Google Translate cannot translate all types of documents, and may not provide an exact translation.</p>
+         </div>
+         
+     </li>
+     <li><h3 class="like-h4">Contact DIR to request an interpreter over the phone:</h3>
+ 
+         <table class="table offices vertical_lines">
+             <tr>
+                 <th>Office Name</th>
+                 <th>Topic</th>
+                 <th>Phone Numbers</th>
+             </tr>
+             <tr>
+                 <td>Cal/OSHA</td>
+                 <td>Workplace Safety and Health</td>
+                 <td>833-579-0927</td>
+             </tr>
+             <tr>
+                 <td>Labor Commissioner's Office</td>
+                 <td>Wages, breaks, retaliation and labor laws</td>
+                 <td>833-526-4636</td>
+             </tr>
+             <tr>
+                 <td>Division of Workers' Compensation</td>
+                 <td>Benefits for work-related injuries and illnesses</td>
+                 <td>1-800-736-7401</td>
+             </tr>
+             <tr>
+                 <td>Office of the Director</td>
+                 <td>Any other topic related to the Department of Industrial Relations</td>
+                 <td>844-522-6734</td>
+             </tr>
+         </table>
+     </li>
+ </ul>
+
+<h2>Bilingual Services Complaint Process </h2>
+<p>DIR is committed to providing equal access to all our programs and services for persons with limited English-speaking skills. If you are not satisfied with the bilingual services you have received with DIR, you may file a complaint by sending an email to <a href="mailto:DIO@dir.ca.gov">DIO@dir.ca.gov</a>.</p>
+
+ 
+<!-- END include /translate/include/inc_language_services.html -->
+
+                
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--END include /ssi/global-footer-TEST-with-include.html-->
+
+  <!-- BEGIN scripts.html -->
+
+ <script src="https://cdn.cdt.ca.gov/cdt/statetemplate/6.1.0/js/cagov.core.min.js"></script>
+
+<!-- **** BEGIN Google Translate **** -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+//                {pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE},
+                {pageLanguage: 'en'},
+                'google_translate_element'
+            );
+        }
+    </script>
+
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<!-- **** END Google Translate **** -->
+
+
+ <script src="/js/libs/jquery.js"></script>
+
+<script type="text/javascript" src="/js/libs/jquery.js"></script>
+<script type="text/javascript" src="/javascript/custom_scripts.js"></script>
+
+
+<!-- END scripts.html -->
+
+</body>
+</html>

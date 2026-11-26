@@ -1,0 +1,2169 @@
+[
+ {
+  "alpha2": "AD",
+  "name": "Andorra",
+  "time_zones": [
+   "Europe/Andorra"
+  ],
+  "likely_language": "ca"
+ },
+ {
+  "alpha2": "AE",
+  "name": "United Arab Emirates",
+  "time_zones": [
+   "Asia/Dubai"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "AF",
+  "name": "Afghanistan",
+  "time_zones": [
+   "Asia/Kabul"
+  ],
+  "likely_language": "fa"
+ },
+ {
+  "alpha2": "AG",
+  "name": "Antigua & Barbuda",
+  "time_zones": [
+   "America/Antigua"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "AI",
+  "name": "Anguilla",
+  "time_zones": [
+   "America/Anguilla"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "AL",
+  "name": "Albania",
+  "time_zones": [
+   "Europe/Tirane"
+  ],
+  "likely_language": "sq"
+ },
+ {
+  "alpha2": "AM",
+  "name": "Armenia",
+  "time_zones": [
+   "Asia/Yerevan"
+  ],
+  "likely_language": "hy"
+ },
+ {
+  "alpha2": "AO",
+  "name": "Angola",
+  "time_zones": [
+   "Africa/Luanda"
+  ],
+  "likely_language": "pt"
+ },
+ {
+  "alpha2": "AQ",
+  "name": "Antarctica",
+  "time_zones": [
+   "Antarctica/McMurdo",
+   "Antarctica/Casey",
+   "Antarctica/Davis",
+   "Antarctica/DumontDUrville",
+   "Antarctica/Mawson",
+   "Antarctica/Palmer",
+   "Antarctica/Rothera",
+   "Antarctica/Syowa",
+   "Antarctica/Troll",
+   "Antarctica/Vostok"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "AR",
+  "name": "Argentina",
+  "time_zones": [
+   "America/Argentina/Buenos_Aires",
+   "America/Argentina/Cordoba",
+   "America/Argentina/Salta",
+   "America/Argentina/Jujuy",
+   "America/Argentina/Tucuman",
+   "America/Argentina/Catamarca",
+   "America/Argentina/La_Rioja",
+   "America/Argentina/San_Juan",
+   "America/Argentina/Mendoza",
+   "America/Argentina/San_Luis",
+   "America/Argentina/Rio_Gallegos",
+   "America/Argentina/Ushuaia"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "AS",
+  "name": "American Samoa",
+  "time_zones": [
+   "Pacific/Pago_Pago"
+  ],
+  "likely_language": "sm"
+ },
+ {
+  "alpha2": "AT",
+  "name": "Austria",
+  "time_zones": [
+   "Europe/Vienna"
+  ],
+  "likely_language": "de"
+ },
+ {
+  "alpha2": "AU",
+  "name": "Australia",
+  "time_zones": [
+   "Australia/Lord_Howe",
+   "Antarctica/Macquarie",
+   "Australia/Hobart",
+   "Australia/Melbourne",
+   "Australia/Sydney",
+   "Australia/Broken_Hill",
+   "Australia/Brisbane",
+   "Australia/Lindeman",
+   "Australia/Adelaide",
+   "Australia/Darwin",
+   "Australia/Perth",
+   "Australia/Eucla"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "AW",
+  "name": "Aruba",
+  "time_zones": [
+   "America/Aruba"
+  ],
+  "likely_language": "nl"
+ },
+ {
+  "alpha2": "AX",
+  "name": "Åland Islands",
+  "time_zones": [
+   "Europe/Mariehamn"
+  ],
+  "likely_language": "sv"
+ },
+ {
+  "alpha2": "AZ",
+  "name": "Azerbaijan",
+  "time_zones": [
+   "Asia/Baku"
+  ],
+  "likely_language": "az"
+ },
+ {
+  "alpha2": "BA",
+  "name": "Bosnia & Herzegovina",
+  "time_zones": [
+   "Europe/Sarajevo"
+  ],
+  "likely_language": "bs"
+ },
+ {
+  "alpha2": "BB",
+  "name": "Barbados",
+  "time_zones": [
+   "America/Barbados"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "BD",
+  "name": "Bangladesh",
+  "time_zones": [
+   "Asia/Dhaka"
+  ],
+  "likely_language": "bn"
+ },
+ {
+  "alpha2": "BE",
+  "name": "Belgium",
+  "time_zones": [
+   "Europe/Brussels"
+  ],
+  "likely_language": "nl"
+ },
+ {
+  "alpha2": "BF",
+  "name": "Burkina Faso",
+  "time_zones": [
+   "Africa/Ouagadougou"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "BG",
+  "name": "Bulgaria",
+  "time_zones": [
+   "Europe/Sofia"
+  ],
+  "likely_language": "bg"
+ },
+ {
+  "alpha2": "BH",
+  "name": "Bahrain",
+  "time_zones": [
+   "Asia/Bahrain"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "BI",
+  "name": "Burundi",
+  "time_zones": [
+   "Africa/Bujumbura"
+  ],
+  "likely_language": "rn"
+ },
+ {
+  "alpha2": "BJ",
+  "name": "Benin",
+  "time_zones": [
+   "Africa/Porto-Novo"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "BL",
+  "name": "St. Barthélemy",
+  "time_zones": [
+   "America/St_Barthelemy"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "BM",
+  "name": "Bermuda",
+  "time_zones": [
+   "Atlantic/Bermuda"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "BN",
+  "name": "Brunei",
+  "time_zones": [
+   "Asia/Brunei"
+  ],
+  "likely_language": "ms"
+ },
+ {
+  "alpha2": "BO",
+  "name": "Bolivia",
+  "time_zones": [
+   "America/La_Paz"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "BQ",
+  "name": "Caribbean Netherlands",
+  "time_zones": [
+   "America/Kralendijk"
+  ],
+  "likely_language": "pap"
+ },
+ {
+  "alpha2": "BR",
+  "name": "Brazil",
+  "time_zones": [
+   "America/Noronha",
+   "America/Belem",
+   "America/Fortaleza",
+   "America/Recife",
+   "America/Araguaina",
+   "America/Maceio",
+   "America/Bahia",
+   "America/Sao_Paulo",
+   "America/Campo_Grande",
+   "America/Cuiaba",
+   "America/Santarem",
+   "America/Porto_Velho",
+   "America/Boa_Vista",
+   "America/Manaus",
+   "America/Eirunepe",
+   "America/Rio_Branco"
+  ],
+  "likely_language": "pt"
+ },
+ {
+  "alpha2": "BS",
+  "name": "Bahamas",
+  "time_zones": [
+   "America/Nassau"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "BT",
+  "name": "Bhutan",
+  "time_zones": [
+   "Asia/Thimphu"
+  ],
+  "likely_language": "dz"
+ },
+ {
+  "alpha2": "BV",
+  "name": "Bouvet Island",
+  "time_zones": [],
+  "likely_language": "no"
+ },
+ {
+  "alpha2": "BW",
+  "name": "Botswana",
+  "time_zones": [
+   "Africa/Gaborone"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "BY",
+  "name": "Belarus",
+  "time_zones": [
+   "Europe/Minsk"
+  ],
+  "likely_language": "ru"
+ },
+ {
+  "alpha2": "BZ",
+  "name": "Belize",
+  "time_zones": [
+   "America/Belize"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "CA",
+  "name": "Canada",
+  "time_zones": [
+   "America/St_Johns",
+   "America/Halifax",
+   "America/Glace_Bay",
+   "America/Moncton",
+   "America/Goose_Bay",
+   "America/Blanc-Sablon",
+   "America/Toronto",
+   "America/Iqaluit",
+   "America/Atikokan",
+   "America/Winnipeg",
+   "America/Resolute",
+   "America/Rankin_Inlet",
+   "America/Regina",
+   "America/Swift_Current",
+   "America/Edmonton",
+   "America/Cambridge_Bay",
+   "America/Inuvik",
+   "America/Vancouver",
+   "America/Creston",
+   "America/Dawson_Creek",
+   "America/Fort_Nelson",
+   "America/Whitehorse",
+   "America/Dawson"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "CC",
+  "name": "Cocos (Keeling) Islands",
+  "time_zones": [
+   "Indian/Cocos"
+  ],
+  "likely_language": "ms"
+ },
+ {
+  "alpha2": "CD",
+  "name": "Congo - Kinshasa",
+  "time_zones": [
+   "Africa/Kinshasa",
+   "Africa/Lubumbashi"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "CF",
+  "name": "Central African Republic",
+  "time_zones": [
+   "Africa/Bangui"
+  ],
+  "likely_language": "sg"
+ },
+ {
+  "alpha2": "CG",
+  "name": "Congo - Brazzaville",
+  "time_zones": [
+   "Africa/Brazzaville"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "CH",
+  "name": "Switzerland",
+  "time_zones": [
+   "Europe/Zurich"
+  ],
+  "likely_language": "de"
+ },
+ {
+  "alpha2": "CI",
+  "name": "Côte d’Ivoire",
+  "time_zones": [
+   "Africa/Abidjan"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "CK",
+  "name": "Cook Islands",
+  "time_zones": [
+   "Pacific/Rarotonga"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "CL",
+  "name": "Chile",
+  "time_zones": [
+   "America/Santiago",
+   "America/Coyhaique",
+   "America/Punta_Arenas",
+   "Pacific/Easter"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "CM",
+  "name": "Cameroon",
+  "time_zones": [
+   "Africa/Douala"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "CN",
+  "name": "China",
+  "time_zones": [
+   "Asia/Shanghai",
+   "Asia/Urumqi"
+  ],
+  "likely_language": "zh"
+ },
+ {
+  "alpha2": "CO",
+  "name": "Colombia",
+  "time_zones": [
+   "America/Bogota"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "CR",
+  "name": "Costa Rica",
+  "time_zones": [
+   "America/Costa_Rica"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "CU",
+  "name": "Cuba",
+  "time_zones": [
+   "America/Havana"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "CV",
+  "name": "Cape Verde",
+  "time_zones": [
+   "Atlantic/Cape_Verde"
+  ],
+  "likely_language": "pt"
+ },
+ {
+  "alpha2": "CW",
+  "name": "Curaçao",
+  "time_zones": [
+   "America/Curacao"
+  ],
+  "likely_language": "pap"
+ },
+ {
+  "alpha2": "CX",
+  "name": "Christmas Island",
+  "time_zones": [
+   "Indian/Christmas"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "CY",
+  "name": "Cyprus",
+  "time_zones": [
+   "Asia/Nicosia",
+   "Asia/Famagusta"
+  ],
+  "likely_language": "el"
+ },
+ {
+  "alpha2": "CZ",
+  "name": "Czechia",
+  "time_zones": [
+   "Europe/Prague"
+  ],
+  "likely_language": "cs"
+ },
+ {
+  "alpha2": "DE",
+  "name": "Germany",
+  "time_zones": [
+   "Europe/Berlin",
+   "Europe/Busingen"
+  ],
+  "likely_language": "de"
+ },
+ {
+  "alpha2": "DJ",
+  "name": "Djibouti",
+  "time_zones": [
+   "Africa/Djibouti"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "DK",
+  "name": "Denmark",
+  "time_zones": [
+   "Europe/Copenhagen"
+  ],
+  "likely_language": "da"
+ },
+ {
+  "alpha2": "DM",
+  "name": "Dominica",
+  "time_zones": [
+   "America/Dominica"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "DO",
+  "name": "Dominican Republic",
+  "time_zones": [
+   "America/Santo_Domingo"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "DZ",
+  "name": "Algeria",
+  "time_zones": [
+   "Africa/Algiers"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "EC",
+  "name": "Ecuador",
+  "time_zones": [
+   "America/Guayaquil",
+   "Pacific/Galapagos"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "EE",
+  "name": "Estonia",
+  "time_zones": [
+   "Europe/Tallinn"
+  ],
+  "likely_language": "et"
+ },
+ {
+  "alpha2": "EG",
+  "name": "Egypt",
+  "time_zones": [
+   "Africa/Cairo"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "EH",
+  "name": "Western Sahara",
+  "time_zones": [
+   "Africa/El_Aaiun"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "ER",
+  "name": "Eritrea",
+  "time_zones": [
+   "Africa/Asmara"
+  ],
+  "likely_language": "ti"
+ },
+ {
+  "alpha2": "ES",
+  "name": "Spain",
+  "time_zones": [
+   "Europe/Madrid",
+   "Africa/Ceuta",
+   "Atlantic/Canary"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "ET",
+  "name": "Ethiopia",
+  "time_zones": [
+   "Africa/Addis_Ababa"
+  ],
+  "likely_language": "am"
+ },
+ {
+  "alpha2": "FI",
+  "name": "Finland",
+  "time_zones": [
+   "Europe/Helsinki"
+  ],
+  "likely_language": "fi"
+ },
+ {
+  "alpha2": "FJ",
+  "name": "Fiji",
+  "time_zones": [
+   "Pacific/Fiji"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "FK",
+  "name": "Falkland Islands",
+  "time_zones": [
+   "Atlantic/Stanley"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "FM",
+  "name": "Micronesia",
+  "time_zones": [
+   "Pacific/Chuuk",
+   "Pacific/Pohnpei",
+   "Pacific/Kosrae"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "FO",
+  "name": "Faroe Islands",
+  "time_zones": [
+   "Atlantic/Faroe"
+  ],
+  "likely_language": "fo"
+ },
+ {
+  "alpha2": "FR",
+  "name": "France",
+  "time_zones": [
+   "Europe/Paris"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "GA",
+  "name": "Gabon",
+  "time_zones": [
+   "Africa/Libreville"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "GB",
+  "name": "United Kingdom",
+  "time_zones": [
+   "Europe/London"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "GD",
+  "name": "Grenada",
+  "time_zones": [
+   "America/Grenada"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "GE",
+  "name": "Georgia",
+  "time_zones": [
+   "Asia/Tbilisi"
+  ],
+  "likely_language": "ka"
+ },
+ {
+  "alpha2": "GF",
+  "name": "French Guiana",
+  "time_zones": [
+   "America/Cayenne"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "GG",
+  "name": "Guernsey",
+  "time_zones": [
+   "Europe/Guernsey"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "GH",
+  "name": "Ghana",
+  "time_zones": [
+   "Africa/Accra"
+  ],
+  "likely_language": "ak"
+ },
+ {
+  "alpha2": "GI",
+  "name": "Gibraltar",
+  "time_zones": [
+   "Europe/Gibraltar"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "GL",
+  "name": "Greenland",
+  "time_zones": [
+   "America/Nuuk",
+   "America/Danmarkshavn",
+   "America/Scoresbysund",
+   "America/Thule"
+  ],
+  "likely_language": "kl"
+ },
+ {
+  "alpha2": "GM",
+  "name": "Gambia",
+  "time_zones": [
+   "Africa/Banjul"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "GN",
+  "name": "Guinea",
+  "time_zones": [
+   "Africa/Conakry"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "GP",
+  "name": "Guadeloupe",
+  "time_zones": [
+   "America/Guadeloupe"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "GQ",
+  "name": "Equatorial Guinea",
+  "time_zones": [
+   "Africa/Malabo"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "GR",
+  "name": "Greece",
+  "time_zones": [
+   "Europe/Athens"
+  ],
+  "likely_language": "el"
+ },
+ {
+  "alpha2": "GS",
+  "name": "South Georgia & South Sandwich Islands",
+  "time_zones": [
+   "Atlantic/South_Georgia"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "GT",
+  "name": "Guatemala",
+  "time_zones": [
+   "America/Guatemala"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "GU",
+  "name": "Guam",
+  "time_zones": [
+   "Pacific/Guam"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "GW",
+  "name": "Guinea-Bissau",
+  "time_zones": [
+   "Africa/Bissau"
+  ],
+  "likely_language": "pt"
+ },
+ {
+  "alpha2": "GY",
+  "name": "Guyana",
+  "time_zones": [
+   "America/Guyana"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "HK",
+  "name": "Hong Kong SAR China",
+  "time_zones": [
+   "Asia/Hong_Kong"
+  ],
+  "likely_language": "zh"
+ },
+ {
+  "alpha2": "HM",
+  "name": "Heard & McDonald Islands",
+  "time_zones": [],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "HN",
+  "name": "Honduras",
+  "time_zones": [
+   "America/Tegucigalpa"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "HR",
+  "name": "Croatia",
+  "time_zones": [
+   "Europe/Zagreb"
+  ],
+  "likely_language": "hr"
+ },
+ {
+  "alpha2": "HT",
+  "name": "Haiti",
+  "time_zones": [
+   "America/Port-au-Prince"
+  ],
+  "likely_language": "ht"
+ },
+ {
+  "alpha2": "HU",
+  "name": "Hungary",
+  "time_zones": [
+   "Europe/Budapest"
+  ],
+  "likely_language": "hu"
+ },
+ {
+  "alpha2": "ID",
+  "name": "Indonesia",
+  "time_zones": [
+   "Asia/Jakarta",
+   "Asia/Pontianak",
+   "Asia/Makassar",
+   "Asia/Jayapura"
+  ],
+  "likely_language": "id"
+ },
+ {
+  "alpha2": "IE",
+  "name": "Ireland",
+  "time_zones": [
+   "Europe/Dublin"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "IL",
+  "name": "Israel",
+  "time_zones": [
+   "Asia/Jerusalem"
+  ],
+  "likely_language": "he"
+ },
+ {
+  "alpha2": "IM",
+  "name": "Isle of Man",
+  "time_zones": [
+   "Europe/Isle_of_Man"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "IN",
+  "name": "India",
+  "time_zones": [
+   "Asia/Kolkata"
+  ],
+  "likely_language": "hi"
+ },
+ {
+  "alpha2": "IO",
+  "name": "British Indian Ocean Territory",
+  "time_zones": [
+   "Indian/Chagos"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "IQ",
+  "name": "Iraq",
+  "time_zones": [
+   "Asia/Baghdad"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "IR",
+  "name": "Iran",
+  "time_zones": [
+   "Asia/Tehran"
+  ],
+  "likely_language": "fa"
+ },
+ {
+  "alpha2": "IS",
+  "name": "Iceland",
+  "time_zones": [
+   "Atlantic/Reykjavik"
+  ],
+  "likely_language": "is"
+ },
+ {
+  "alpha2": "IT",
+  "name": "Italy",
+  "time_zones": [
+   "Europe/Rome"
+  ],
+  "likely_language": "it"
+ },
+ {
+  "alpha2": "JE",
+  "name": "Jersey",
+  "time_zones": [
+   "Europe/Jersey"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "JM",
+  "name": "Jamaica",
+  "time_zones": [
+   "America/Jamaica"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "JO",
+  "name": "Jordan",
+  "time_zones": [
+   "Asia/Amman"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "JP",
+  "name": "Japan",
+  "time_zones": [
+   "Asia/Tokyo"
+  ],
+  "likely_language": "ja"
+ },
+ {
+  "alpha2": "KE",
+  "name": "Kenya",
+  "time_zones": [
+   "Africa/Nairobi"
+  ],
+  "likely_language": "sw"
+ },
+ {
+  "alpha2": "KG",
+  "name": "Kyrgyzstan",
+  "time_zones": [
+   "Asia/Bishkek"
+  ],
+  "likely_language": "ky"
+ },
+ {
+  "alpha2": "KH",
+  "name": "Cambodia",
+  "time_zones": [
+   "Asia/Phnom_Penh"
+  ],
+  "likely_language": "km"
+ },
+ {
+  "alpha2": "KI",
+  "name": "Kiribati",
+  "time_zones": [
+   "Pacific/Tarawa",
+   "Pacific/Kanton",
+   "Pacific/Kiritimati"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "KM",
+  "name": "Comoros",
+  "time_zones": [
+   "Indian/Comoro"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "KN",
+  "name": "St. Kitts & Nevis",
+  "time_zones": [
+   "America/St_Kitts"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "KP",
+  "name": "North Korea",
+  "time_zones": [
+   "Asia/Pyongyang"
+  ],
+  "likely_language": "ko"
+ },
+ {
+  "alpha2": "KR",
+  "name": "South Korea",
+  "time_zones": [
+   "Asia/Seoul"
+  ],
+  "likely_language": "ko"
+ },
+ {
+  "alpha2": "KW",
+  "name": "Kuwait",
+  "time_zones": [
+   "Asia/Kuwait"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "KY",
+  "name": "Cayman Islands",
+  "time_zones": [
+   "America/Cayman"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "KZ",
+  "name": "Kazakhstan",
+  "time_zones": [
+   "Asia/Almaty",
+   "Asia/Qyzylorda",
+   "Asia/Qostanay",
+   "Asia/Aqtobe",
+   "Asia/Aqtau",
+   "Asia/Atyrau",
+   "Asia/Oral"
+  ],
+  "likely_language": "ru"
+ },
+ {
+  "alpha2": "LA",
+  "name": "Laos",
+  "time_zones": [
+   "Asia/Vientiane"
+  ],
+  "likely_language": "lo"
+ },
+ {
+  "alpha2": "LB",
+  "name": "Lebanon",
+  "time_zones": [
+   "Asia/Beirut"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "LC",
+  "name": "St. Lucia",
+  "time_zones": [
+   "America/St_Lucia"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "LI",
+  "name": "Liechtenstein",
+  "time_zones": [
+   "Europe/Vaduz"
+  ],
+  "likely_language": "de"
+ },
+ {
+  "alpha2": "LK",
+  "name": "Sri Lanka",
+  "time_zones": [
+   "Asia/Colombo"
+  ],
+  "likely_language": "si"
+ },
+ {
+  "alpha2": "LR",
+  "name": "Liberia",
+  "time_zones": [
+   "Africa/Monrovia"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "LS",
+  "name": "Lesotho",
+  "time_zones": [
+   "Africa/Maseru"
+  ],
+  "likely_language": "st"
+ },
+ {
+  "alpha2": "LT",
+  "name": "Lithuania",
+  "time_zones": [
+   "Europe/Vilnius"
+  ],
+  "likely_language": "lt"
+ },
+ {
+  "alpha2": "LU",
+  "name": "Luxembourg",
+  "time_zones": [
+   "Europe/Luxembourg"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "LV",
+  "name": "Latvia",
+  "time_zones": [
+   "Europe/Riga"
+  ],
+  "likely_language": "lv"
+ },
+ {
+  "alpha2": "LY",
+  "name": "Libya",
+  "time_zones": [
+   "Africa/Tripoli"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "MA",
+  "name": "Morocco",
+  "time_zones": [
+   "Africa/Casablanca"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "MC",
+  "name": "Monaco",
+  "time_zones": [
+   "Europe/Monaco"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "MD",
+  "name": "Moldova",
+  "time_zones": [
+   "Europe/Chisinau"
+  ],
+  "likely_language": "ro"
+ },
+ {
+  "alpha2": "ME",
+  "name": "Montenegro",
+  "time_zones": [
+   "Europe/Podgorica"
+  ],
+  "likely_language": "sr"
+ },
+ {
+  "alpha2": "MF",
+  "name": "St. Martin",
+  "time_zones": [
+   "America/Marigot"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "MG",
+  "name": "Madagascar",
+  "time_zones": [
+   "Indian/Antananarivo"
+  ],
+  "likely_language": "mg"
+ },
+ {
+  "alpha2": "MH",
+  "name": "Marshall Islands",
+  "time_zones": [
+   "Pacific/Majuro",
+   "Pacific/Kwajalein"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "MK",
+  "name": "North Macedonia",
+  "time_zones": [
+   "Europe/Skopje"
+  ],
+  "likely_language": "mk"
+ },
+ {
+  "alpha2": "ML",
+  "name": "Mali",
+  "time_zones": [
+   "Africa/Bamako"
+  ],
+  "likely_language": "bm"
+ },
+ {
+  "alpha2": "MM",
+  "name": "Myanmar (Burma)",
+  "time_zones": [
+   "Asia/Yangon"
+  ],
+  "likely_language": "my"
+ },
+ {
+  "alpha2": "MN",
+  "name": "Mongolia",
+  "time_zones": [
+   "Asia/Ulaanbaatar",
+   "Asia/Hovd"
+  ],
+  "likely_language": "mn"
+ },
+ {
+  "alpha2": "MO",
+  "name": "Macao SAR China",
+  "time_zones": [
+   "Asia/Macau"
+  ],
+  "likely_language": "zh"
+ },
+ {
+  "alpha2": "MP",
+  "name": "Northern Mariana Islands",
+  "time_zones": [
+   "Pacific/Saipan"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "MQ",
+  "name": "Martinique",
+  "time_zones": [
+   "America/Martinique"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "MR",
+  "name": "Mauritania",
+  "time_zones": [
+   "Africa/Nouakchott"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "MS",
+  "name": "Montserrat",
+  "time_zones": [
+   "America/Montserrat"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "MT",
+  "name": "Malta",
+  "time_zones": [
+   "Europe/Malta"
+  ],
+  "likely_language": "mt"
+ },
+ {
+  "alpha2": "MU",
+  "name": "Mauritius",
+  "time_zones": [
+   "Indian/Mauritius"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "MV",
+  "name": "Maldives",
+  "time_zones": [
+   "Indian/Maldives"
+  ],
+  "likely_language": "dv"
+ },
+ {
+  "alpha2": "MW",
+  "name": "Malawi",
+  "time_zones": [
+   "Africa/Blantyre"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "MX",
+  "name": "Mexico",
+  "time_zones": [
+   "America/Mexico_City",
+   "America/Cancun",
+   "America/Merida",
+   "America/Monterrey",
+   "America/Matamoros",
+   "America/Chihuahua",
+   "America/Ciudad_Juarez",
+   "America/Ojinaga",
+   "America/Mazatlan",
+   "America/Bahia_Banderas",
+   "America/Hermosillo",
+   "America/Tijuana"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "MY",
+  "name": "Malaysia",
+  "time_zones": [
+   "Asia/Kuala_Lumpur",
+   "Asia/Kuching"
+  ],
+  "likely_language": "ms"
+ },
+ {
+  "alpha2": "MZ",
+  "name": "Mozambique",
+  "time_zones": [
+   "Africa/Maputo"
+  ],
+  "likely_language": "pt"
+ },
+ {
+  "alpha2": "NA",
+  "name": "Namibia",
+  "time_zones": [
+   "Africa/Windhoek"
+  ],
+  "likely_language": "af"
+ },
+ {
+  "alpha2": "NC",
+  "name": "New Caledonia",
+  "time_zones": [
+   "Pacific/Noumea"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "NE",
+  "name": "Niger",
+  "time_zones": [
+   "Africa/Niamey"
+  ],
+  "likely_language": "ha"
+ },
+ {
+  "alpha2": "NF",
+  "name": "Norfolk Island",
+  "time_zones": [
+   "Pacific/Norfolk"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "NG",
+  "name": "Nigeria",
+  "time_zones": [
+   "Africa/Lagos"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "NI",
+  "name": "Nicaragua",
+  "time_zones": [
+   "America/Managua"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "NL",
+  "name": "Netherlands",
+  "time_zones": [
+   "Europe/Amsterdam"
+  ],
+  "likely_language": "nl"
+ },
+ {
+  "alpha2": "NO",
+  "name": "Norway",
+  "time_zones": [
+   "Europe/Oslo"
+  ],
+  "likely_language": "nb"
+ },
+ {
+  "alpha2": "NP",
+  "name": "Nepal",
+  "time_zones": [
+   "Asia/Kathmandu"
+  ],
+  "likely_language": "ne"
+ },
+ {
+  "alpha2": "NR",
+  "name": "Nauru",
+  "time_zones": [
+   "Pacific/Nauru"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "NU",
+  "name": "Niue",
+  "time_zones": [
+   "Pacific/Niue"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "NZ",
+  "name": "New Zealand",
+  "time_zones": [
+   "Pacific/Auckland",
+   "Pacific/Chatham"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "OM",
+  "name": "Oman",
+  "time_zones": [
+   "Asia/Muscat"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "PA",
+  "name": "Panama",
+  "time_zones": [
+   "America/Panama"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "PE",
+  "name": "Peru",
+  "time_zones": [
+   "America/Lima"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "PF",
+  "name": "French Polynesia",
+  "time_zones": [
+   "Pacific/Tahiti",
+   "Pacific/Marquesas",
+   "Pacific/Gambier"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "PG",
+  "name": "Papua New Guinea",
+  "time_zones": [
+   "Pacific/Port_Moresby",
+   "Pacific/Bougainville"
+  ],
+  "likely_language": "tpi"
+ },
+ {
+  "alpha2": "PH",
+  "name": "Philippines",
+  "time_zones": [
+   "Asia/Manila"
+  ],
+  "likely_language": "fil"
+ },
+ {
+  "alpha2": "PK",
+  "name": "Pakistan",
+  "time_zones": [
+   "Asia/Karachi"
+  ],
+  "likely_language": "ur"
+ },
+ {
+  "alpha2": "PL",
+  "name": "Poland",
+  "time_zones": [
+   "Europe/Warsaw"
+  ],
+  "likely_language": "pl"
+ },
+ {
+  "alpha2": "PM",
+  "name": "St. Pierre & Miquelon",
+  "time_zones": [
+   "America/Miquelon"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "PN",
+  "name": "Pitcairn Islands",
+  "time_zones": [
+   "Pacific/Pitcairn"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "PR",
+  "name": "Puerto Rico",
+  "time_zones": [
+   "America/Puerto_Rico"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "PS",
+  "name": "Palestinian Territories",
+  "time_zones": [
+   "Asia/Gaza",
+   "Asia/Hebron"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "PT",
+  "name": "Portugal",
+  "time_zones": [
+   "Europe/Lisbon",
+   "Atlantic/Madeira",
+   "Atlantic/Azores"
+  ],
+  "likely_language": "pt"
+ },
+ {
+  "alpha2": "PW",
+  "name": "Palau",
+  "time_zones": [
+   "Pacific/Palau"
+  ],
+  "likely_language": "pau"
+ },
+ {
+  "alpha2": "PY",
+  "name": "Paraguay",
+  "time_zones": [
+   "America/Asuncion"
+  ],
+  "likely_language": "gn"
+ },
+ {
+  "alpha2": "QA",
+  "name": "Qatar",
+  "time_zones": [
+   "Asia/Qatar"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "RE",
+  "name": "Réunion",
+  "time_zones": [
+   "Indian/Reunion"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "RO",
+  "name": "Romania",
+  "time_zones": [
+   "Europe/Bucharest"
+  ],
+  "likely_language": "ro"
+ },
+ {
+  "alpha2": "RS",
+  "name": "Serbia",
+  "time_zones": [
+   "Europe/Belgrade"
+  ],
+  "likely_language": "sr"
+ },
+ {
+  "alpha2": "RU",
+  "name": "Russia",
+  "time_zones": [
+   "Europe/Kaliningrad",
+   "Europe/Moscow",
+   "Europe/Kirov",
+   "Europe/Volgograd",
+   "Europe/Astrakhan",
+   "Europe/Saratov",
+   "Europe/Ulyanovsk",
+   "Europe/Samara",
+   "Asia/Yekaterinburg",
+   "Asia/Omsk",
+   "Asia/Novosibirsk",
+   "Asia/Barnaul",
+   "Asia/Tomsk",
+   "Asia/Novokuznetsk",
+   "Asia/Krasnoyarsk",
+   "Asia/Irkutsk",
+   "Asia/Chita",
+   "Asia/Yakutsk",
+   "Asia/Khandyga",
+   "Asia/Vladivostok",
+   "Asia/Ust-Nera",
+   "Asia/Magadan",
+   "Asia/Sakhalin",
+   "Asia/Srednekolymsk",
+   "Asia/Kamchatka",
+   "Asia/Anadyr"
+  ],
+  "likely_language": "ru"
+ },
+ {
+  "alpha2": "RW",
+  "name": "Rwanda",
+  "time_zones": [
+   "Africa/Kigali"
+  ],
+  "likely_language": "rw"
+ },
+ {
+  "alpha2": "SA",
+  "name": "Saudi Arabia",
+  "time_zones": [
+   "Asia/Riyadh"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "SB",
+  "name": "Solomon Islands",
+  "time_zones": [
+   "Pacific/Guadalcanal"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "SC",
+  "name": "Seychelles",
+  "time_zones": [
+   "Indian/Mahe"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "SD",
+  "name": "Sudan",
+  "time_zones": [
+   "Africa/Khartoum"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "SE",
+  "name": "Sweden",
+  "time_zones": [
+   "Europe/Stockholm"
+  ],
+  "likely_language": "sv"
+ },
+ {
+  "alpha2": "SG",
+  "name": "Singapore",
+  "time_zones": [
+   "Asia/Singapore"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "SH",
+  "name": "St. Helena",
+  "time_zones": [
+   "Atlantic/St_Helena"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "SI",
+  "name": "Slovenia",
+  "time_zones": [
+   "Europe/Ljubljana"
+  ],
+  "likely_language": "sl"
+ },
+ {
+  "alpha2": "SJ",
+  "name": "Svalbard & Jan Mayen",
+  "time_zones": [
+   "Arctic/Longyearbyen"
+  ],
+  "likely_language": "nb"
+ },
+ {
+  "alpha2": "SK",
+  "name": "Slovakia",
+  "time_zones": [
+   "Europe/Bratislava"
+  ],
+  "likely_language": "sk"
+ },
+ {
+  "alpha2": "SL",
+  "name": "Sierra Leone",
+  "time_zones": [
+   "Africa/Freetown"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "SM",
+  "name": "San Marino",
+  "time_zones": [
+   "Europe/San_Marino"
+  ],
+  "likely_language": "it"
+ },
+ {
+  "alpha2": "SN",
+  "name": "Senegal",
+  "time_zones": [
+   "Africa/Dakar"
+  ],
+  "likely_language": "wo"
+ },
+ {
+  "alpha2": "SO",
+  "name": "Somalia",
+  "time_zones": [
+   "Africa/Mogadishu"
+  ],
+  "likely_language": "so"
+ },
+ {
+  "alpha2": "SR",
+  "name": "Suriname",
+  "time_zones": [
+   "America/Paramaribo"
+  ],
+  "likely_language": "nl"
+ },
+ {
+  "alpha2": "SS",
+  "name": "South Sudan",
+  "time_zones": [
+   "Africa/Juba"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "ST",
+  "name": "São Tomé & Príncipe",
+  "time_zones": [
+   "Africa/Sao_Tome"
+  ],
+  "likely_language": "pt"
+ },
+ {
+  "alpha2": "SV",
+  "name": "El Salvador",
+  "time_zones": [
+   "America/El_Salvador"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "SX",
+  "name": "Sint Maarten",
+  "time_zones": [
+   "America/Lower_Princes"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "SY",
+  "name": "Syria",
+  "time_zones": [
+   "Asia/Damascus"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "SZ",
+  "name": "Eswatini",
+  "time_zones": [
+   "Africa/Mbabane"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "TC",
+  "name": "Turks & Caicos Islands",
+  "time_zones": [
+   "America/Grand_Turk"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "TD",
+  "name": "Chad",
+  "time_zones": [
+   "Africa/Ndjamena"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "TF",
+  "name": "French Southern Territories",
+  "time_zones": [
+   "Indian/Kerguelen"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "TG",
+  "name": "Togo",
+  "time_zones": [
+   "Africa/Lome"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "TH",
+  "name": "Thailand",
+  "time_zones": [
+   "Asia/Bangkok"
+  ],
+  "likely_language": "th"
+ },
+ {
+  "alpha2": "TJ",
+  "name": "Tajikistan",
+  "time_zones": [
+   "Asia/Dushanbe"
+  ],
+  "likely_language": "tg"
+ },
+ {
+  "alpha2": "TK",
+  "name": "Tokelau",
+  "time_zones": [
+   "Pacific/Fakaofo"
+  ],
+  "likely_language": "tkl"
+ },
+ {
+  "alpha2": "TL",
+  "name": "Timor-Leste",
+  "time_zones": [
+   "Asia/Dili"
+  ],
+  "likely_language": "pt"
+ },
+ {
+  "alpha2": "TM",
+  "name": "Turkmenistan",
+  "time_zones": [
+   "Asia/Ashgabat"
+  ],
+  "likely_language": "tk"
+ },
+ {
+  "alpha2": "TN",
+  "name": "Tunisia",
+  "time_zones": [
+   "Africa/Tunis"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "TO",
+  "name": "Tonga",
+  "time_zones": [
+   "Pacific/Tongatapu"
+  ],
+  "likely_language": "to"
+ },
+ {
+  "alpha2": "TR",
+  "name": "Türkiye",
+  "time_zones": [
+   "Europe/Istanbul"
+  ],
+  "likely_language": "tr"
+ },
+ {
+  "alpha2": "TT",
+  "name": "Trinidad & Tobago",
+  "time_zones": [
+   "America/Port_of_Spain"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "TV",
+  "name": "Tuvalu",
+  "time_zones": [
+   "Pacific/Funafuti"
+  ],
+  "likely_language": "tvl"
+ },
+ {
+  "alpha2": "TW",
+  "name": "Taiwan",
+  "time_zones": [
+   "Asia/Taipei"
+  ],
+  "likely_language": "zh"
+ },
+ {
+  "alpha2": "TZ",
+  "name": "Tanzania",
+  "time_zones": [
+   "Africa/Dar_es_Salaam"
+  ],
+  "likely_language": "sw"
+ },
+ {
+  "alpha2": "UA",
+  "name": "Ukraine",
+  "time_zones": [
+   "Europe/Simferopol",
+   "Europe/Kyiv"
+  ],
+  "likely_language": "uk"
+ },
+ {
+  "alpha2": "UG",
+  "name": "Uganda",
+  "time_zones": [
+   "Africa/Kampala"
+  ],
+  "likely_language": "sw"
+ },
+ {
+  "alpha2": "UM",
+  "name": "U.S. Outlying Islands",
+  "time_zones": [
+   "Pacific/Midway",
+   "Pacific/Wake"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "US",
+  "name": "United States",
+  "time_zones": [
+   "America/New_York",
+   "America/Detroit",
+   "America/Kentucky/Louisville",
+   "America/Kentucky/Monticello",
+   "America/Indiana/Indianapolis",
+   "America/Indiana/Vincennes",
+   "America/Indiana/Winamac",
+   "America/Indiana/Marengo",
+   "America/Indiana/Petersburg",
+   "America/Indiana/Vevay",
+   "America/Chicago",
+   "America/Indiana/Tell_City",
+   "America/Indiana/Knox",
+   "America/Menominee",
+   "America/North_Dakota/Center",
+   "America/North_Dakota/New_Salem",
+   "America/North_Dakota/Beulah",
+   "America/Denver",
+   "America/Boise",
+   "America/Phoenix",
+   "America/Los_Angeles",
+   "America/Anchorage",
+   "America/Juneau",
+   "America/Sitka",
+   "America/Metlakatla",
+   "America/Yakutat",
+   "America/Nome",
+   "America/Adak",
+   "Pacific/Honolulu"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "UY",
+  "name": "Uruguay",
+  "time_zones": [
+   "America/Montevideo"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "UZ",
+  "name": "Uzbekistan",
+  "time_zones": [
+   "Asia/Samarkand",
+   "Asia/Tashkent"
+  ],
+  "likely_language": "uz"
+ },
+ {
+  "alpha2": "VA",
+  "name": "Vatican City",
+  "time_zones": [
+   "Europe/Vatican"
+  ],
+  "likely_language": "it"
+ },
+ {
+  "alpha2": "VC",
+  "name": "St. Vincent & Grenadines",
+  "time_zones": [
+   "America/St_Vincent"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "VE",
+  "name": "Venezuela",
+  "time_zones": [
+   "America/Caracas"
+  ],
+  "likely_language": "es"
+ },
+ {
+  "alpha2": "VG",
+  "name": "British Virgin Islands",
+  "time_zones": [
+   "America/Tortola"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "VI",
+  "name": "U.S. Virgin Islands",
+  "time_zones": [
+   "America/St_Thomas"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "VN",
+  "name": "Vietnam",
+  "time_zones": [
+   "Asia/Ho_Chi_Minh"
+  ],
+  "likely_language": "vi"
+ },
+ {
+  "alpha2": "VU",
+  "name": "Vanuatu",
+  "time_zones": [
+   "Pacific/Efate"
+  ],
+  "likely_language": "bi"
+ },
+ {
+  "alpha2": "WF",
+  "name": "Wallis & Futuna",
+  "time_zones": [
+   "Pacific/Wallis"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "WS",
+  "name": "Samoa",
+  "time_zones": [
+   "Pacific/Apia"
+  ],
+  "likely_language": "sm"
+ },
+ {
+  "alpha2": "XK",
+  "name": "Kosovo",
+  "time_zones": [
+   "Europe/Belgrade"
+  ],
+  "likely_language": "sq"
+ },
+ {
+  "alpha2": "YE",
+  "name": "Yemen",
+  "time_zones": [
+   "Asia/Aden"
+  ],
+  "likely_language": "ar"
+ },
+ {
+  "alpha2": "YT",
+  "name": "Mayotte",
+  "time_zones": [
+   "Indian/Mayotte"
+  ],
+  "likely_language": "fr"
+ },
+ {
+  "alpha2": "ZA",
+  "name": "South Africa",
+  "time_zones": [
+   "Africa/Johannesburg"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "ZM",
+  "name": "Zambia",
+  "time_zones": [
+   "Africa/Lusaka"
+  ],
+  "likely_language": "en"
+ },
+ {
+  "alpha2": "ZW",
+  "name": "Zimbabwe",
+  "time_zones": [
+   "Africa/Harare"
+  ],
+  "likely_language": "sn"
+ }
+]

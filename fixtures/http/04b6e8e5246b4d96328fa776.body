@@ -1,0 +1,141 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="cfr.xsl"?>
+<CFRGRANULE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="CFRMergedXML.xsd">
+    <FDSYS>
+        <CFRTITLE>48</CFRTITLE>
+        <CFRTITLETEXT>Federal Acquisition Regulations System</CFRTITLETEXT>
+        <VOL>2</VOL>
+        <DATE>2025-10-01</DATE>
+        <COVERONLY>false</COVERONLY>
+        <ORIGINALDATE>2025-10-01</ORIGINALDATE>
+        <ANCESTORS>
+            <PARENT HEADING="Title 48" SEQ="4">Federal Acquisition Regulations System</PARENT>
+            <PARENT HEADING="CHAPTER 1" SEQ="3">FEDERAL ACQUISITION REGULATION (CONTINUED)</PARENT>
+            <PARENT HEADING="SUBCHAPTER H" SEQ="2">CLAUSES AND FORMS</PARENT>
+            <PARENT HEADING="PART 52" SEQ="1">SOLICITATION PROVISIONS AND CONTRACT CLAUSES</PARENT>
+            <PARENT HEADING="Subpart 52.2" SEQ="0">Text of Provisions and Clauses</PARENT>
+        </ANCESTORS>
+    </FDSYS>
+    <SECTION>
+        <SECTNO>52.222-54</SECTNO>
+        <SUBJECT>Employment Eligibility Verification.</SUBJECT>
+        <P>As prescribed in 22.1803, insert the following clause:</P>
+        <EXTRACT>
+            <HD SOURCE="HD1">Employment Eligibility Verification (JAN 2025)</HD>
+            <P>
+                (a) 
+                <E T="03">Definitions.</E>
+                 As used in this clause—
+            </P>
+            <P>
+                <E T="03">Commercially available off-the-shelf (COTS) item</E>
+                —
+            </P>
+            <P>(1) Means any item of supply that is—</P>
+            <P>(i) A commercial product (as defined in paragraph (1) of the definition of “commercial product” at Federal Acquisition Regulation (FAR) 2.101;</P>
+            <P>(ii) Sold in substantial quantities in the commercial marketplace; and</P>
+            <P>(iii) Offered to the Government, without modification, in the same form in which it is sold in the commercial marketplace; and</P>
+            <P>(2) Does not include bulk cargo, as defined in 46 U.S.C. 40102(4), such as agricultural products and petroleum products. Per 46 CFR 525.1(c)(2), “bulk cargo” means cargo that is loaded and carried in bulk onboard ship without mark or count, in a loose unpackaged form, having homogenous characteristics. Bulk cargo loaded into intermodal equipment, except LASH or Seabee barges, is subject to mark and count and, therefore, ceases to be bulk cargo.</P>
+            <P>
+                <E T="03">Employee assigned to the contract</E>
+                 means an employee who was hired after November 6, 1986 (after November 27, 2009, in the Commonwealth of the Northern Mariana Islands), who is directly performing work, in the 
+                <PRTPAGE P="223"/>
+                United States, under a contract that is required to include the clause prescribed at 22.1803. An employee is not considered to be directly performing work under a contract if the employee—
+            </P>
+            <P>(1) Normally performs support work, such as indirect or overhead functions; and</P>
+            <P>(2) Does not perform any substantial duties applicable to the contract.</P>
+            <P>
+                <E T="03">Subcontract</E>
+                 means any contract, as defined in 2.101, entered into by a subcontractor to furnish supplies or services for performance of a prime contract or a subcontract. It includes but is not limited to purchase orders, and changes and modifications to purchase orders.
+            </P>
+            <P>
+                <E T="03">Subcontractor</E>
+                 means any supplier, distributor, vendor, or firm that furnishes supplies or services to or for a prime Contractor or another subcontractor.
+            </P>
+            <P>
+                <E T="03">United States,</E>
+                 as defined in 8 U.S.C. 1101(a)(38), means the 50 States, the District of Columbia, Puerto Rico, Guam, the Commonwealth of the Northern Mariana Islands and the U.S. Virgin Islands.
+            </P>
+            <P>
+                (b) 
+                <E T="03">Enrollment and verification requirements.</E>
+                 (1) If the Contractor is not enrolled as a Federal Contractor in E-Verify at time of contract award, the Contractor shall—
+            </P>
+            <P>
+                (i) 
+                <E T="03">Enroll.</E>
+                 Enroll as a Federal Contractor in the E-Verify program within 30 calendar days of contract award;
+            </P>
+            <P>
+                (ii) 
+                <E T="03">Verify all new employees.</E>
+                 Within 90 calendar days of enrollment in the E-Verify program, begin to use E-Verify to initiate verification of employment eligibility of all new hires of the Contractor, who are working in the United States, whether or not assigned to the contract, within 3 business days after the date of hire (but see paragraph (b)(3) of this section); and
+            </P>
+            <P>
+                (iii) 
+                <E T="03">Verify employees assigned to the contract.</E>
+                 For each employee assigned to the contract, initiate verification within 90 calendar days after date of enrollment or within 30 calendar days of the employee's assignment to the contract, whichever date is later (but see paragraph (b)(4) of this section).
+            </P>
+            <P>(2) If the Contractor is enrolled as a Federal Contractor in E-Verify at time of contract award, the Contractor shall use E-Verify to initiate verification of employment eligibility of—</P>
+            <P>
+                (i) 
+                <E T="03">All new employees.</E>
+                 (A) 
+                <E T="03">Enrolled 90 calendar days or more.</E>
+                 The Contractor shall initiate verification of all new hires of the Contractor, who are working in the United States, whether or not assigned to the contract, within 3 business days after the date of hire (but see paragraph (b)(3) of this section); or
+            </P>
+            <P>
+                (B) 
+                <E T="03">Enrolled less than 90 calendar days.</E>
+                 Within 90 calendar days after enrollment as a Federal Contractor in E-Verify, the Contractor shall initiate verification of all new hires of the Contractor, who are working in the United States, whether or not assigned to the contract, within 3 business days after the date of hire (but see paragraph (b)(3) of this section); or
+            </P>
+            <P>
+                (ii) 
+                <E T="03">Employees assigned to the contract.</E>
+                 For each employee assigned to the contract, the Contractor shall initiate verification within 90 calendar days after date of contract award or within 30 days after assignment to the contract, whichever date is later (but see paragraph (b)(4) of this section).
+            </P>
+            <P>(3) If the Contractor is an institution of higher education (as defined at 20 U.S.C. 1001(a)); a State or local government or the government of a Federally recognized Indian tribe; or a surety performing under a takeover agreement entered into with a Federal agency pursuant to a performance bond, the Contractor may choose to verify only employees assigned to the contract, whether existing employees or new hires. The Contractor shall follow the applicable verification requirements at (b)(1) or (b)(2), respectively, except that any requirement for verification of new employees applies only to new employees assigned to the contract.</P>
+            <P>
+                (4) 
+                <E T="03">Option to verify employment eligibility of all employees.</E>
+                 The Contractor may elect to verify all existing employees hired after November 6, 1986 (after November 27, 2009, in the Commonwealth of the Northern Mariana Islands), rather than just those employees assigned to the contract. The Contractor shall initiate verification for each existing employee working in the United States who was hired after November 6, 1986 (after November 27, 2009, in the Commonwealth of the Northern Mariana Islands), within 180 calendar days of—
+            </P>
+            <P>(i) Enrollment in the E-Verify program; or</P>
+            <P>(ii) Notification to E-Verify Operations of the Contractor's decision to exercise this option, using the contact information provided in the E-Verify program Memorandum of Understanding (MOU).</P>
+            <P>(5) The Contractor shall comply, for the period of performance of this contract, with the requirements of the E-Verify program MOU.</P>
+            <P>(i) The Department of Homeland Security (DHS) or the Social Security Administration (SSA) may terminate the Contractor's MOU and deny access to the E-Verify system in accordance with the terms of the MOU. In such case, the Contractor will be referred to a suspending and debarring official.</P>
+            <P>(ii) During the period between termination of the MOU and a decision by the suspending and debarring official whether to suspend or debar, the Contractor is excused from its obligations under paragraph (b) of this clause. If the Contractor is not suspended, debarred, or subject to a voluntary exclusion, then the Contractor must reenroll in E-Verify.</P>
+            <P>
+                (c) 
+                <E T="03">Web site.</E>
+                 Information on registration for and use of the E-Verify program can be obtained via the Internet at the Department of 
+                <PRTPAGE P="224"/>
+                Homeland Security Web site: 
+                <E T="03">https://www.e-Verify.gov</E>
+            </P>
+            <P>
+                (d) 
+                <E T="03">Individuals previously verified.</E>
+                 The Contractor is not required by this clause to perform additional employment verification using E-Verify for any employee—
+            </P>
+            <P>(1) Whose employment eligibility was previously verified by the Contractor through the E-Verify program;</P>
+            <P>(2) Who has been granted and holds an active U.S. Government security clearance for access to confidential, secret, or top secret information in accordance with the National Industrial Security Program Operating Manual; or</P>
+            <P>(3) Who has undergone a completed background investigation and been issued credentials pursuant to Homeland Security Presidential Directive (HSPD)-12, Policy for a Common Identification Standard for Federal Employees and Contractors.</P>
+            <P>
+                (e) 
+                <E T="03">Subcontracts.</E>
+                 The Contractor shall include the requirements of this clause, including this paragraph (e) (appropriately modified for identification of the parties), in each subcontract that—
+            </P>
+            <P>
+                (1) 
+                <E T="03">Is for</E>
+                —(i) Services (except for commercial services that are part of the purchase of a COTS item (or an item that would be a COTS item, but for minor modifications), performed by the COTS provider, and are normally provided for that COTS item); or
+            </P>
+            <P>(ii) Construction;</P>
+            <P>(2) Has a value of more than $3,500; and</P>
+            <P>(3) Includes work performed in the United States.</P>
+        </EXTRACT>
+        <HD SOURCE="HD3">(End of clause)</HD>
+        <CITA>[73 FR 67704, Nov. 14, 2008, as amended at 73 FR 72242, Nov. 26, 2008; 77 FR 44066, July 26, 2012; 78 FR 46795, Aug. 1, 2013; 80 FR 38300, July 2, 2015; 86 FR 61035, Nov. 4, 2021; 87 FR 24844, Apr. 26, 2022; 90 FR 517, Jan. 3, 2025]</CITA>
+    </SECTION>
+</CFRGRANULE>
