@@ -406,6 +406,17 @@ export const ExtractionMeta = Schema.Struct({
       disagreed_fields: Strs,
       only_in_a: Strs,
       only_in_b: Strs,
+      origin: opt(Schema.Literal("both", "only_a", "only_b")),
+      /** The other run's value for each disagreed field, shown side by side in review. */
+      alternatives: opt(Schema.Record({ key: Str, value: Schema.Unknown })),
+    }),
+  ),
+  citation_check: opt(
+    Schema.Struct({
+      verified: Schema.Number,
+      relocated: Schema.Number,
+      failed: Schema.Array(Schema.Struct({ field: Str, source_id: Str, node_path: Str, quote: Str, reason: Str })),
+      uncited_fields: Strs,
     }),
   ),
   open_questions: opt(Strs),

@@ -8,11 +8,13 @@ import { join } from "node:path";
 import { Effect, Layer } from "effect";
 
 import { Engine, EngineLive } from "../store/Engine.ts";
+import { ModelClientLive } from "../extract/ModelClient.ts";
 import { FetcherLive, type FetchMode } from "../ingest/Fetcher.ts";
 import { COMMANDS } from "./commands.ts";
 
 const DATA_DIR = process.env.GCL_DATA_DIR ?? join(process.cwd(), ".data");
 export const FIXTURE_DIR = process.env.GCL_FIXTURE_DIR ?? join(process.cwd(), "fixtures", "http");
+export const MODEL_FIXTURE_DIR = process.env.GCL_MODEL_FIXTURE_DIR ?? join(process.cwd(), "fixtures", "model");
 
 export interface Args {
   readonly positional: ReadonlyArray<string>;
@@ -47,7 +49,7 @@ const main = async () => {
   if (!cmd) return usage();
   const args = parseArgs(argv.slice(cmd.split(" ").length));
   const mode = (args.flags.mode as FetchMode | undefined) ?? "fallback";
-  const layer = Layer.mergeAll(EngineLive(DATA_DIR), FetcherLive(mode, FIXTURE_DIR));
+  const layer = Layer.mergeAll(EngineLive(DATA_DIR), FetcherLive(mode, FIXTURE_DIR), ModelClientLive(MODEL_FIXTURE_DIR));
   const program = Effect.gen(function* () {
     yield* Engine;
     return yield* COMMANDS[cmd]!.run(args);

@@ -9,7 +9,7 @@ import { parseDocument } from "htmlparser2";
 
 import type { DocNode, NormalizedDoc } from "../../domain/Source.ts";
 
-export const NORMALIZER_VERSION = "1";
+export const NORMALIZER_VERSION = "2";
 
 const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
@@ -75,22 +75,59 @@ export const findEditions = (text: string): NormalizedDoc["editions"] => {
 // ---------------------------------------------------------------------------
 
 type MarkerLevel = 1 | 2 | 3 | 4 | 5 | 6;
+type Stack = ReadonlyArray<{ level: MarkerLevel; marker: string }>;
 const ROMAN = /^(?=[ivxl]+$)l?x{0,3}(ix|iv|v?i{0,3})$/;
+const ITALIC_OPEN = "\u0001";
+const ITALIC_CLOSE = "\u0002";
 
-const markerLevel = (marker: string, stack: ReadonlyArray<{ level: MarkerLevel; marker: string }>): MarkerLevel => {
+/**
+ * CFR paragraph levels: (a) (1) (i) (A) then italic (1) and italic (i).
+ * Italics come from the markup. Single letters that are also roman numerals
+ * ("i", "v", "x") are decided by the next paragraph's marker, then by context.
+ */
+const markerLevel = (marker: string, italic: boolean, stack: Stack, next: string | undefined, italicDoc: boolean): MarkerLevel => {
   const has = (l: number) => stack.some((s) => s.level === l);
   const deepest = stack[stack.length - 1]?.level ?? 0;
-  if (/^\d+$/.test(marker)) return has(4) && deepest >= 4 ? 5 : 2;
-  if (/^[A-Z]+$/.test(marker)) return 4;
-  if (/^[a-z]+$/.test(marker)) {
-    if (ROMAN.test(marker)) {
-      if (has(5) && deepest >= 5) return 6;
-      // Roman when we are inside a numbered paragraph; "(i)" after "(h)" at the top level is a letter.
-      if (deepest >= 2) return 3;
-    }
-    return 1;
+  if (/^\d+$/.test(marker)) {
+    if (italic) return 5;
+    // Without italics in the document, a number below an uppercase letter is the fifth level.
+    return !italicDoc && has(4) && deepest >= 4 ? 5 : 2;
   }
-  return 1;
+  if (/^[A-Z]+$/.test(marker)) return 4;
+  if (!/^[a-z]+$/.test(marker) || !ROMAN.test(marker)) return 1;
+  if (italic) return 6;
+  if (marker.length > 1) return has(5) && deepest >= 5 && !italicDoc ? 6 : 3;
+  const romanNext: Record<string, string> = { i: "ii", v: "vi", x: "xi", l: "li" };
+  const alphaNext = String.fromCharCode(marker.charCodeAt(0) + 1);
+  if (next === romanNext[marker]) return has(5) && deepest >= 5 && !italicDoc ? 6 : 3;
+  if (next === alphaNext) return 1;
+  const alphaPrev = String.fromCharCode(marker.charCodeAt(0) - 1);
+  if (stack.find((s) => s.level === 1)?.marker === alphaPrev) return 1;
+  return deepest >= 2 ? 3 : 1;
+};
+
+/** Text of an element with italic runs wrapped in sentinels, so leading markers can be read with their style. */
+const markedText = (node: ChildNode): string => {
+  if (isText(node)) return node.data;
+  if (!isTag(node)) return "";
+  const inner = node.children.map(markedText).join("");
+  const italic = node.name === "I" || (node.name === "E" && ["03", "04", "05"].includes(node.attribs.T ?? ""));
+  return italic ? `${ITALIC_OPEN}${inner}${ITALIC_CLOSE}` : inner;
+};
+
+// The italic run may wrap the whole marker, "<I>(1)</I>", or only its body, "(<E T="03">1</E>)".
+const LEADING = new RegExp(
+  `^\\s*(${ITALIC_OPEN}\\s*)?\\(\\s*(${ITALIC_OPEN}\\s*)?([0-9]{1,3}|[a-z]{1,4}|[A-Z]{1,3})\\s*(${ITALIC_CLOSE}\\s*)?\\)(\\s*${ITALIC_CLOSE})?\\s*`,
+);
+
+const leadingMarkers = (marked: string): { markers: Array<{ marker: string; italic: boolean }>; rest: string } => {
+  const markers: Array<{ marker: string; italic: boolean }> = [];
+  let rest = marked;
+  for (let m = LEADING.exec(rest); m && markers.length < 6; m = LEADING.exec(rest)) {
+    markers.push({ marker: m[3]!, italic: (!!m[1] && !!m[5]) || (!!m[2] && !!m[4]) });
+    rest = rest.slice(m[0].length);
+  }
+  return { markers, rest };
 };
 
 /** Normalize an eCFR versioner XML response (one section, or a part with many). */
@@ -127,21 +164,24 @@ export const normalizeEcfrXml = (xml: string): NormalizedDoc => {
       else if (!["HEAD", "CITA", "SECTNO", "SUBJECT", "AUTH", "SOURCE"].includes(n.name)) n.children.forEach(collect);
     };
     sec.children.forEach(collect);
-    for (const p of paragraphs) {
-      const text = collapse(decodeEntities(textOf(p)));
-      if (!text) continue;
-      const markers: string[] = [];
-      const re = /^\(([0-9]{1,3}|[a-z]{1,4}|[A-Z]{1,3})\)\s*/;
-      let rest = text;
-      for (let m = re.exec(rest); m && markers.length < 6; m = re.exec(rest)) {
-        markers.push(m[1]!);
-        rest = rest.slice(m[0].length);
-      }
-      for (const marker of markers) {
-        const level = markerLevel(marker, stack);
+    const parsed = paragraphs
+      .map((p) => {
+        const marked = decodeEntities(markedText(p));
+        const text = collapse(marked.replace(/[\u0001\u0002]/g, ""));
+        return { text, ...leadingMarkers(marked) };
+      })
+      .filter((p) => p.text);
+    const italicDoc = parsed.some((p) => p.markers.some((m) => m.italic));
+    for (const [i, p] of parsed.entries()) {
+      const text = p.text;
+      const markers = p.markers;
+      const rest = collapse(p.rest.replace(/[\u0001\u0002]/g, ""));
+      markers.forEach((m, j) => {
+        const next = j + 1 < markers.length ? markers[j + 1]!.marker : parsed[i + 1]?.markers[0]?.marker;
+        const level = markerLevel(m.marker, m.italic, stack, next, italicDoc);
         stack = stack.filter((s) => s.level < level);
-        stack.push({ level, marker });
-      }
+        stack.push({ level, marker: m.marker });
+      });
       // eCFR runs child paragraphs into their parent's text: "(b) Heading—(1) Heading. (i) Text".
       // Only a marker after an em dash or a sentence end, one level deeper, counts; cross-references
       // like "paragraph (b)(1)(v)" are never preceded by either.
@@ -150,7 +190,7 @@ export const normalizeEcfrXml = (xml: string): NormalizedDoc => {
         for (const m of rest.matchAll(inline)) {
           const marker = m[1]!;
           const deepest = stack[stack.length - 1]?.level ?? 0;
-          const level = markerLevel(marker, stack);
+          const level = markerLevel(marker, false, stack, undefined, italicDoc);
           if (level <= deepest || level > deepest + 1) break;
           stack.push({ level, marker });
         }

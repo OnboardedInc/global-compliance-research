@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Workbench</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e3e2dd;
+    --accent: #1f6f4a; --accent-soft: #e3f1ea; --warn: #9a5b00; --warn-soft: #fdf1dc;
+    --bad: #a8321f; --bad-soft: #fbe6e1; --hl: #fff2a8; --code: #f1f0ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #9b9a93; --line: #34332f;
+      --accent: #6fcf9f; --accent-soft: #1d3329; --warn: #e8b25c; --warn-soft: #3a2e17;
+      --bad: #f08a77; --bad-soft: #3d2420; --hl: #5a4f12; --code: #2a2a27; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; gap: 16px; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; }
+  nav button { background: none; border: 0; padding: 6px 10px; color: var(--muted); cursor: pointer; border-radius: 6px; font: inherit; }
+  nav button.on { color: var(--ink); background: var(--code); }
+  select, input, textarea, button.btn { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  button.btn { cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--bad); border-color: var(--bad); }
+  main { padding: 16px 18px; }
+  table { border-collapse: collapse; width: 100%; background: var(--panel); }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12px; }
+  tr.click { cursor: pointer; } tr.click:hover { background: var(--code); }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 12px; background: var(--code); color: var(--muted); white-space: nowrap; }
+  .pill.good { background: var(--accent-soft); color: var(--accent); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: start; }
+  @media (max-width: 1000px) { .split { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  .panel h2 { font-size: 13px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .src { position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow: auto; }
+  .cite { border-left: 3px solid var(--line); padding: 6px 10px; margin: 8px 0; }
+  .cite.on { border-color: var(--accent); }
+  .cite .meta { font-size: 12px; color: var(--muted); }
+  mark { background: var(--hl); color: inherit; padding: 0 1px; }
+  pre { background: var(--code); padding: 6px 8px; border-radius: 6px; margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 12px; max-height: 220px; overflow: auto; }
+  .alt pre { border: 1px dashed var(--warn); }
+  .muted { color: var(--muted); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .decide label { margin-right: 8px; white-space: nowrap; }
+  .err { color: var(--bad); }
+  .blockers li { color: var(--warn); }
+  .grid-cov td { text-align: center; font-size: 12px; }
+  .cell-not_started { background: var(--code); color: var(--muted); }
+  .cell-researched { background: var(--warn-soft); color: var(--warn); }
+  .cell-verified { background: var(--accent-soft); color: var(--accent); }
+  textarea { width: 100%; min-height: 80px; font-family: ui-monospace, monospace; font-size: 12px; }
+  .toast { position: fixed; bottom: 18px; right: 18px; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 8px; max-width: 520px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Compliance Library · Review Workbench</h1>
+  <nav id="tabs"></nav>
+  <span style="flex:1"></span>
+  <label class="muted">Reviewer <select id="reviewer"></select></label>
+</header>
+<main id="main"></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const api = async (path, body) => {
+  const res = await fetch(`/api/${path}`, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error || res.statusText);
+  return json;
+};
+const toast = (msg) => { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 6000); };
+const pill = (text, kind = "") => `<span class="pill ${kind}">${esc(text)}</span>`;
+const trustPill = (t) => pill(t, t === "attested" || t === "verified" ? "good" : t === "researched" ? "warn" : t === "draft" ? "bad" : "");
+const me = () => $("#reviewer").value;
+
+const TABS = { queue: "Review queue", changes: "Change triage", coverage: "Coverage", sources: "Sources", proposals: "Proposals", ledger: "Audit ledger" };
+let tab = "queue";
+const renderTabs = () => { $("#tabs").innerHTML = Object.entries(TABS).map(([k, v]) => `<button class="${k === tab ? "on" : ""}" data-tab="${k}">${v}</button>`).join(""); };
+$("#tabs").addEventListener("click", (e) => { const k = e.target.dataset?.tab; if (k) { tab = k; location.hash = k; route(); } });
+
+const REASONS = ["wrong_value", "missing_detail", "over_broad_applicability", "under_broad_applicability", "wrong_citation", "unsupported_by_source", "interpretation", "style", "schema_fix"];
+const FIELDS = ["kind", "obligation_domain", "title", "summary", "action_type", "action_spec", "lifecycle_stage", "phase", "trigger", "applicability", "location_basis", "attaches_to", "responsible_party", "timing", "recurrence", "evidence", "languages", "forms", "penalty", "risk_tier", "relations", "effective_from", "effective_to"];
+
+async function queue() {
+  const rows = await api(`queue?reviewer=${encodeURIComponent(me())}`);
+  const all = await api(`queue`);
+  const render = (list, title) => `<div class="panel"><h2>${title} (${list.length})</h2>${list.length ? `<table><tr><th>Due</th><th>Requirement</th><th>Kind</th><th>Risk</th><th>Trust</th><th>Status</th><th>Reviewers</th></tr>${list.map((t) => `
+    <tr class="click" data-review="${t.review_id}"><td>${esc(t.due_at)}${t.emergency ? " " + pill("emergency", "bad") : ""}</td>
+    <td><b>${esc(t.title)}</b><div class="muted">${esc(t.key)} · v${t.version}</div>${t.flags.map((f) => pill(f, "warn")).join(" ")}</td>
+    <td>${esc(t.kind)}</td><td>${t.risk_tier}</td><td>${trustPill(t.trust_tier)}</td><td>${esc(t.status)}</td>
+    <td>${t.assignments.map((a) => `${esc(a.role)}: ${esc(a.reviewer_id)} ${pill(a.status, a.status === "submitted" ? "good" : "")}`).join("<br>")}</td></tr>`).join("")}</table>` : `<p class="muted">Nothing here.</p>`}</div>`;
+  $("#main").innerHTML = render(rows, "Assigned to you") + render(all.filter((t) => !rows.includes(t) && !rows.some((r) => r.review_id === t.review_id)), "Everything open");
+  $("#main").onclick = (e) => { const r = e.target.closest("[data-review]"); if (r) { location.hash = `review/${r.dataset.review}`; route(); } };
+}
+
+const pretty = (v) => v === undefined ? "" : typeof v === "string" ? v : JSON.stringify(v, null, 1);
+
+async function review(id) {
+  const d = await api(`review/${id}?viewer=${encodeURIComponent(me())}`);
+  const c = d.version.content;
+  const x = d.version.extraction || {};
+  const conf = x.per_field_confidence || {};
+  const alt = x.reconciliation?.alternatives || {};
+  const disagreed = new Set(x.reconciliation?.disagreed_fields || []);
+  const mine = d.review.assignments.find((a) => a.reviewer_id === me());
+  const canDecide = mine && mine.status === "assigned";
+  const bySource = {};
+  d.citations.forEach((ct, i) => { (bySource[ct.source_id] ||= []).push({ ...ct, i }); });
+  const cited = (f) => d.citations.filter((ct) => ct.field === f).map((ct) => ct.locator);
+  const present = FIELDS.filter((f) => c[f] !== undefined && !(Array.isArray(c[f]) && c[f].length === 0));
+  $("#main").innerHTML = `
+  <p><a href="#queue">← Queue</a></p>
+  <div class="panel"><div class="row"><b style="font-size:16px">${esc(c.title)}</b> ${trustPill(d.state.trust_tier)} ${pill(d.state.status)} ${pill("risk " + c.risk_tier, c.risk_tier >= 3 ? "warn" : "")} ${pill(d.policy?.policy_id || "")}</div>
+    <div class="muted">${esc(c.key)} · v${d.version.version} · ${esc(c.authority_id)} · ${esc(c.obligation_domain)} · review ${esc(d.review.review_id)} (${esc(d.review.kind)}, ${esc(d.review.status)}, due ${esc(d.review.due_at)})</div>
+    <p>${esc(c.summary)}</p>
+    ${d.policy?.independent ? `<p class="muted">Independent review: you will not see other reviewers' decisions until you submit yours.</p>` : ""}
+    ${x.reconciliation ? `<p class="muted">Dual extraction: ${x.reconciliation.agreed_fields.length} fields agreed, ${x.reconciliation.disagreed_fields.length} disagreed${x.reconciliation.origin && x.reconciliation.origin !== "both" ? `; found by one run only (${x.reconciliation.origin})` : ""}. Citations: ${x.citation_check?.verified ?? 0} verified, ${x.citation_check?.relocated ?? 0} relocated, ${x.citation_check?.failed.length ?? 0} failed.</p>` : ""}
+    ${d.blockers.length ? `<ul class="blockers">${d.blockers.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : `<p>${pill("no verification blockers", "good")}</p>`}
+  </div>
+  <div class="split">
+    <div class="panel src"><h2>Sources</h2>${Object.entries(bySource).map(([sid, list]) => `
+      <div><b>${esc(list[0].source_name || sid)}</b> ${list[0].stale ? pill("newer snapshot exists", "warn") : ""} ${list[0].source_url ? `<a href="${esc(list[0].source_url)}" target="_blank" rel="noreferrer">open</a>` : ""}
+      ${list.map((ct) => `<div class="cite" id="cite-${ct.i}"><div class="meta">${esc(ct.field)} · ${esc(ct.locator)} · [${esc(ct.node_path)}]</div>
+        ${ct.node_text === undefined ? `<span class="err">Cited node not found in snapshot.</span>` : `…${esc(ct.before)}<mark>${esc(ct.quote)}</mark>${esc(ct.after)}…`}</div>`).join("")}</div>`).join("") || `<p class="muted">No verified citations.</p>`}
+      ${(x.citation_check?.failed || []).length ? `<h2 style="margin-top:12px">Discarded citations</h2>${x.citation_check.failed.map((f) => `<div class="cite"><div class="meta">${esc(f.field)} · [${esc(f.node_path)}] · ${esc(f.reason)}</div>"${esc(f.quote)}"</div>`).join("")}` : ""}
+    </div>
+    <div>
+      <div class="panel"><h2>Fields</h2><table><tr><th style="width:130px">Field</th><th>Draft</th><th style="width:230px">Decision</th></tr>
+      ${present.map((f) => `<tr data-field="${f}">
+        <td><b>${f}</b><div class="muted">conf ${conf[f] ?? "–"}</div>${disagreed.has(f) ? pill("runs disagree", "warn") : ""}<div class="muted" style="font-size:12px">${cited(f).map(esc).join("<br>")}</div></td>
+        <td><pre>${esc(pretty(c[f]))}</pre>${f in alt ? `<div class="alt"><div class="muted" style="font-size:12px;margin-top:4px">Other run:</div><pre>${esc(pretty(alt[f]))}</pre></div>` : ""}</td>
+        <td class="decide">${canDecide ? `<label><input type="radio" name="d-${f}" value="accept" checked> accept</label><label><input type="radio" name="d-${f}" value="edit"> edit</label><label><input type="radio" name="d-${f}" value="reject"> reject</label>
+          <div class="edit" hidden><textarea>${esc(JSON.stringify(c[f], null, 1))}</textarea><select class="reason"><option value="">reason…</option>${REASONS.map((r) => `<option>${r}</option>`).join("")}</select></div>
+          <input class="comment" placeholder="comment" style="width:100%;margin-top:4px">` : (d.decisions.filter((dd) => dd.field === f).map((dd) => `${esc(dd.reviewer_id)}: ${pill(dd.decision, dd.decision === "accept" ? "good" : "warn")}`).join("<br>") || `<span class="muted">–</span>`)}</td></tr>`).join("")}
+      </table></div>
+      <div class="panel"><h2>Interpretation notes</h2>${c.interpretation_notes.length ? c.interpretation_notes.map((n) => `<div class="cite on"><div class="meta">${esc(n.field)} · basis: ${esc(n.basis)}</div>${esc(n.note)}<div>${n.signed_by ? pill("signed by " + n.signed_by, "good") : canDecide ? `<label><input type="checkbox" class="sign" value="${esc(n.field)}"> I sign this interpretation</label>` : pill("unsigned", "warn")}</div></div>`).join("") : `<p class="muted">None.</p>`}
+        ${(x.open_questions || []).length ? `<h2 style="margin-top:12px">Open questions</h2><ul>${x.open_questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>` : ""}
+        ${(x.proposed_facts || []).length ? `<h2 style="margin-top:12px">Proposed facts</h2><ul>${x.proposed_facts.map((p) => `<li><code>${esc(p.fact_key)}</code> (${esc(p.type)}): ${esc(p.description)}</li>`).join("")}</ul>` : ""}
+      </div>
+      <div class="panel"><h2>Scenarios</h2><table><tr><th></th><th>Scenario</th><th>Facts</th><th>Expected</th></tr>${d.scenarios.map((s) => `<tr><td>${s.confirmed_by ? pill("✓ " + s.confirmed_by, "good") : canDecide ? `<input type="checkbox" class="scn" value="${esc(s.scenario_id)}" checked>` : ""}</td><td>${esc(s.name)}<div class="muted">${esc(s.kind)} · ${esc(s.event)} · ${esc(s.as_of)}</div></td><td><pre>${esc(JSON.stringify(s.facts, null, 1))}</pre></td><td>${esc(s.expected_status)}${s.expected_missing_facts ? `<div class="muted">missing: ${esc(s.expected_missing_facts.join(", "))}</div>` : ""}</td></tr>`).join("")}</table></div>
+      ${canDecide ? `<div class="panel"><h2>Submit</h2>
+        ${d.review.kind === "reverification" ? `<p>Re-verification: confirm the cited sources still say the same thing.</p><button class="btn primary" id="reverify">Sources confirmed, no change</button>` : `
+        <div class="row"><button class="btn primary" id="approve">Submit decisions</button><input id="rejcomment" placeholder="reason to reject the whole record" style="flex:1"><button class="btn danger" id="reject">Reject record</button></div>`}
+        <div class="row" style="margin-top:10px"><select id="esc-target"><option value="attorney">Ask an attorney</option><option value="source_authority">Ask the source authority</option><option value="policy_queue">Policy decision queue</option></select><input id="esc-q" placeholder="question" style="flex:1"><button class="btn" id="escalate">Escalate</button></div>
+      </div>` : `<div class="panel muted">${mine ? "You have submitted on this review." : "You are not assigned to this review."}</div>`}
+      ${d.escalations.length ? `<div class="panel"><h2>Escalations</h2>${d.escalations.map((e) => `<div class="cite"><div class="meta">${esc(e.target)} · ${esc(e.status)} · ${esc(e.raised_by)}</div>${esc(e.question)}${e.answer ? `<div><b>Answer (${esc(e.answered_by)}):</b> ${esc(e.answer)}</div>` : `<div class="row"><input class="ans" data-id="${e.escalation_id}" placeholder="answer" style="flex:1"><button class="btn answer" data-id="${e.escalation_id}">Answer</button></div>`}</div>`).join("")}</div>` : ""}
+      <div class="panel"><h2>Versions</h2><table>${d.versions.map((v) => `<tr><td>v${v.version}</td><td>${trustPill(v.trust_tier)} ${pill(v.status)}</td><td class="muted">${esc(v.recorded_at)} · ${esc(v.recorded_by)}</td></tr>`).join("")}</table>
+        <h2 style="margin-top:12px">History</h2><table>${d.history.slice().reverse().map((h) => `<tr><td class="muted" style="white-space:nowrap">${esc(h.ts.slice(0, 16))}</td><td>${esc(h.action)} v${h.object_version ?? ""}</td><td class="muted">${esc(h.actor.id)}${h.reason ? " · " + esc(h.reason) : ""}</td></tr>`).join("")}</table></div>
+    </div>
+  </div>`;
+  const main = $("#main");
+  main.querySelectorAll(".decide input[type=radio]").forEach((r) => r.addEventListener("change", () => { const td = r.closest("td"); td.querySelector(".edit").hidden = td.querySelector("input[type=radio]:checked").value !== "edit"; }));
+  const collect = () => present.map((f) => {
+    const row = main.querySelector(`tr[data-field="${f}"]`);
+    const decision = row.querySelector("input[type=radio]:checked").value;
+    const out = { field: f, decision };
+    const comment = row.querySelector(".comment").value.trim();
+    if (comment) out.comment = comment;
+    if (decision === "edit") {
+      try { out.edited_value = JSON.parse(row.querySelector("textarea").value); } catch { throw new Error(`Edited value for ${f} is not valid JSON`); }
+      out.reason_code = row.querySelector(".reason").value || undefined;
+    }
+    return out;
+  });
+  const after = (res) => { toast(`${res.outcome}${res.blockers?.length ? "\n" + res.blockers.join("\n") : ""}${res.new_version ? `\nnew version v${res.new_version}` : ""}`); review(id); };
+  $("#approve")?.addEventListener("click", async () => {
+    try {
+      after(await api(`review/${id}/submit`, { reviewer_id: me(), verdict: "approve", decisions: collect(), sign_notes: [...main.querySelectorAll(".sign:checked")].map((x) => x.value), confirm_scenarios: [...main.querySelectorAll(".scn:checked")].map((x) => x.value) }));
+    } catch (e) { toast(e.message); }
+  });
+  $("#reject")?.addEventListener("click", async () => {
+    try { after(await api(`review/${id}/submit`, { reviewer_id: me(), verdict: "reject", decisions: [], comment: $("#rejcomment").value })); } catch (e) { toast(e.message); }
+  });
+  $("#reverify")?.addEventListener("click", async () => { try { after(await api(`review/${id}/reverify`, { reviewer_id: me() })); } catch (e) { toast(e.message); } });
+  $("#escalate")?.addEventListener("click", async () => {
+    try { await api(`review/${id}/escalate`, { raised_by: me(), target: $("#esc-target").value, question: $("#esc-q").value }); toast("Escalated"); review(id); } catch (e) { toast(e.message); }
+  });
+  main.querySelectorAll(".answer").forEach((b) => b.addEventListener("click", async () => {
+    try { await api(`escalation/${b.dataset.id}/answer`, { answered_by: me(), answer: main.querySelector(`.ans[data-id="${b.dataset.id}"]`).value }); review(id); } catch (e) { toast(e.message); }
+  }));
+}
+
+async function changes() {
+  const rows = await api(`changes?status=${encodeURIComponent($("#chg-status")?.value || "open")}`);
+  $("#main").innerHTML = `<div class="panel"><div class="row"><h2 style="margin:0">Change records</h2><select id="chg-status">${["open", "in_extraction", "resolved", "dismissed"].map((s) => `<option>${s}</option>`).join("")}</select>
+    <span class="muted">Run extraction with <code>pnpm gcl extract change &lt;id&gt;</code></span></div>
+    <table><tr><th>Detected</th><th>Source</th><th>Class</th><th>Pending</th><th>Routing</th><th>Diffs</th><th></th></tr>${rows.map((ch) => `<tr>
+      <td class="muted">${esc(ch.detected_at.slice(0, 16))}</td><td>${esc(ch.source_id)}<div class="muted">${esc(ch.change_id)}</div></td>
+      <td>${pill(ch.classification, ch.cited_by.length ? "bad" : "")} <span class="muted">${ch.confidence}</span>${ch.cited_by.length ? `<div>${pill(ch.cited_by.length + " cited", "bad")}</div>` : ""}</td>
+      <td>${ch.pending ? `${esc(ch.pending.title)}<div class="muted">effective ${esc(ch.pending.expected_effective_date || "unknown")}</div>` : ""}</td>
+      <td class="muted">${esc(ch.routing_reason)}</td>
+      <td>${ch.diffs.slice(0, 3).map((x) => `<div class="muted" style="font-size:12px">${esc(x.change)} [${esc(x.path)}] ${esc((x.after || x.before || "").slice(0, 140))}</div>`).join("")}${ch.diff_count > 3 ? `<div class="muted">+${ch.diff_count - 3} more</div>` : ""}</td>
+      <td>${ch.status === "open" ? `<button class="btn dismiss" data-id="${ch.change_id}">Dismiss</button>` : ""}</td></tr>`).join("")}</table></div>`;
+  const sel = $("#chg-status"); sel.value = new URLSearchParams(location.hash.split("?")[1] || "").get("status") || sel.value;
+  sel.addEventListener("change", () => { location.hash = `changes?status=${sel.value}`; changes(); });
+  $("#main").querySelectorAll(".dismiss").forEach((b) => b.addEventListener("click", async () => {
+    const reason = prompt("Why is this change not relevant?"); if (!reason) return;
+    try { await api(`changes/${b.dataset.id}/dismiss`, { by: me(), reason }); changes(); } catch (e) { toast(e.message); }
+  }));
+}
+
+async function coverage() {
+  const d = await api("coverage");
+  const units = d.units;
+  const cell = (a, dom) => {
+    const us = units.filter((u) => u.authority_id === a && u.domain === dom);
+    if (!us.length) return `<td></td>`;
+    const order = ["not_started", "researched", "verified"];
+    const low = us.reduce((m, u) => order.indexOf(u.state) < order.indexOf(m.state) ? u : m, us[0]);
+    const deg = us.flatMap((u) => u.degradation);
+    return `<td class="cell-${low.state}" title="${esc(us.map((u) => `${u.stage}: ${u.state} (${u.reasons.join("; ")})`).join("\n"))}${deg.length ? "\n" + esc(deg.join("\n")) : ""}">${low.state.replace("_", " ")}${deg.length ? " ⚠" : ""}<div class="muted">${us.reduce((t, u) => t + u.records, 0)} rec</div></td>`;
+  };
+  const authorities = d.authorities.filter((a) => units.some((u) => u.authority_id === a.id && (u.records || u.sources)));
+  $("#main").innerHTML = `<div class="panel"><h2>Coverage: pilot authorities with records or sources</h2>
+    <p class="muted">Computed, never set by hand. This engine covers stages 1–4, so Verified is the highest state shown; Built and Maintained need the compiler and releases. Hover a cell for the reasons.</p>
+    <div style="overflow:auto"><table class="grid-cov"><tr><th>Authority</th>${d.domains.map((x) => `<th style="writing-mode:vertical-rl;transform:rotate(180deg)">${esc(x)}</th>`).join("")}</tr>
+    ${authorities.map((a) => `<tr><td style="text-align:left">${esc(a.name)}<div class="muted">${esc(a.id)}</div></td>${d.domains.map((x) => cell(a.id, x)).join("")}</tr>`).join("")}</table></div>
+    <p class="muted">${d.authorities.length - authorities.length} more pilot authorities have no records or sources yet (Not started).</p></div>`;
+}
+
+async function sources() {
+  const rows = await api("sources");
+  $("#main").innerHTML = `<div class="panel"><h2>Source console</h2><table><tr><th>Source</th><th>Authority</th><th>Type</th><th>Access</th><th>Health</th><th>Last success</th><th>Snapshots</th><th>License</th></tr>${rows.map((s) => `<tr>
+    <td><b>${esc(s.name)}</b><div class="muted">${esc(s.source_id)}</div>${s.access.method === "manual" ? `<div class="muted" style="font-size:12px">${esc(s.access.instructions)}</div>` : ""}</td>
+    <td>${esc(s.authority_id)}</td><td>${esc(s.source_type)}</td><td>${esc(s.access.method)} · ${esc(s.cadence)}</td>
+    <td>${pill(s.health, s.health === "healthy" ? "good" : s.health === "unhealthy" ? "bad" : s.health === "degraded" || s.health === "manual" ? "warn" : "")}</td>
+    <td class="muted">${esc((s.last_success_at || "").slice(0, 16))}</td><td>${s.snapshots}</td>
+    <td class="muted" style="font-size:12px">${s.license_terms.can_redistribute ? "redistributable" : "no redistribution"}${s.license_terms.notes ? " · " + esc(s.license_terms.notes) : ""}</td></tr>`).join("")}</table></div>`;
+}
+
+async function proposals() {
+  const rows = await api("proposals");
+  $("#main").innerHTML = `<div class="panel"><h2>Open proposals</h2>${rows.length ? `<table><tr><th>Kind</th><th>Proposal</th><th>Why</th><th></th></tr>${rows.map((p) => `<tr><td>${pill(p.kind)}</td>
+    <td>${p.kind === "source" ? `<b>${esc(p.payload.name)}</b><div class="muted">${esc(p.payload.authority_id)} · ${esc(p.payload.access.url || "")}</div>` : `<code>${esc(p.payload.fact_key || JSON.stringify(p.payload).slice(0, 120))}</code><div class="muted">${esc(p.payload.description || "")}</div>`}</td>
+    <td class="muted">${esc(p.reason)}<div>${esc(p.proposed_by)}</div></td>
+    <td class="row"><button class="btn primary act" data-id="${p.proposal_id}" data-act="approve">Approve</button><button class="btn act" data-id="${p.proposal_id}" data-act="reject">Reject</button></td></tr>`).join("")}</table>` : `<p class="muted">No open proposals.</p>`}</div>`;
+  $("#main").querySelectorAll(".act").forEach((b) => b.addEventListener("click", async () => {
+    try { await api(`proposals/${b.dataset.id}/${b.dataset.act}`, { by: me() }); proposals(); } catch (e) { toast(e.message); }
+  }));
+}
+
+async function ledger() {
+  const d = await api("ledger");
+  $("#main").innerHTML = `<div class="panel"><h2>Audit ledger</h2><p>${d.verify.ok ? pill(`hash chain intact: ${d.verify.entries} entries`, "good") : pill(`chain broken at ${d.verify.broken_at}: ${d.verify.reason}`, "bad")}</p>
+    ${d.roots.map((r) => `<div>${esc(r.day)}: ${r.ok ? pill("root ok", "good") : pill("root mismatch", "bad")}</div>`).join("") || `<p class="muted">No sealed days yet (<code>pnpm gcl ledger seal</code>).</p>`}</div>`;
+}
+
+async function route() {
+  const h = location.hash.slice(1) || "queue";
+  tab = h.startsWith("review/") ? "queue" : h.split("?")[0];
+  renderTabs();
+  try {
+    if (h.startsWith("review/")) await review(h.slice(7));
+    else await ({ queue, changes, coverage, sources, proposals, ledger }[tab] || queue)();
+  } catch (e) { $("#main").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+(async () => {
+  const reviewers = await api("reviewers");
+  const saved = localStorage.getItem("gcl-reviewer");
+  $("#reviewer").innerHTML = reviewers.map((r) => `<option value="${esc(r.reviewer_id)}">${esc(r.name)}${r.is_attorney ? " (attorney)" : ""}</option>`).join("") || `<option value="">no reviewers registered</option>`;
+  if (saved && reviewers.some((r) => r.reviewer_id === saved)) $("#reviewer").value = saved;
+  $("#reviewer").addEventListener("change", () => { try { localStorage.setItem("gcl-reviewer", me()); } catch {} route(); });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

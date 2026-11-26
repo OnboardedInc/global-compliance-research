@@ -16,6 +16,7 @@
     "eval": "node --no-warnings=ExperimentalWarning --import tsx src/cli/main.ts eval run"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "@effect/platform": "0.97.3",
     "domhandler": "^6.0.1",
     "domutils": "^4.0.2",

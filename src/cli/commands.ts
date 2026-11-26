@@ -9,7 +9,15 @@ import { decideSourceProposal, proposeDiscoveredSources, registerSources, source
 import { uploadSnapshot, watchAll, watchSource } from "../ingest/Watcher.ts";
 import { PILOT_SOURCES } from "../pilot/sources.ts";
 import { isPilotAuthority } from "../registry/authorities.ts";
+import { computeCoverage, summarize } from "../coverage/coverage.ts";
+import type { Reviewer } from "../domain/Review.ts";
+import { exportLabels, gate, loadGolden, runEval, writeReport } from "../eval/harness.ts";
+import { extractChange, extractCoverage } from "../extract/Extractor.ts";
+import { researchSources, triageOpenChanges } from "../extract/research.ts";
 import { Engine } from "../store/Engine.ts";
+import { startWorkbench } from "../server/workbench.ts";
+import { runDecay } from "../verify/decay.ts";
+import { assignOpenReviews, reverify, submitReview, type Submission, verificationBlockers } from "../verify/workflow.ts";
 import type { Args } from "./main.ts";
 
 export interface Command {
@@ -209,4 +217,236 @@ export const COMMANDS: Record<string, Command> = {
         out(args, root, () => console.log(root ? `Sealed ${day}: ${root.root_hash} (seq ${root.last_seq})` : "Ledger is empty."));
       }),
   },
+
+  triage: {
+    help: "Dismiss tracker changes that cannot gate the worker lifecycle (--model to ask the model on unclear ones)",
+    run: (args) =>
+      Effect.gen(function* () {
+        const results = yield* triageOpenChanges({ useModel: args.flags.model === true });
+        const rows = results.map((r) => ({ change_id: r.change_id, relevant: r.relevant ? "yes" : "no", by: r.by, reason: r.reason }));
+        out(args, rows, () => table(rows));
+      }),
+  },
+
+  "extract coverage": {
+    help: "Coverage mode: extract coverage <authority_id> <domain[,domain]> (needs ANTHROPIC_API_KEY, or recorded fixtures)",
+    run: (args) =>
+      Effect.gen(function* () {
+        const [authority, domains] = args.positional;
+        if (!authority || !domains) return yield* Effect.fail(new Error("usage: extract coverage <authority_id> <domain[,domain]>"));
+        const { job, runs } = yield* extractCoverage(authority, domains.split(","));
+        out(args, { job, runs }, () => printJob(job, runs));
+      }),
+  },
+
+  "extract change": {
+    help: "Change mode: extract change <change_id>",
+    run: (args) =>
+      Effect.gen(function* () {
+        const id = args.positional[0];
+        if (!id) return yield* Effect.fail(new Error("usage: extract change <change_id>"));
+        const { job, runs } = yield* extractChange(id);
+        out(args, { job, runs }, () => printJob(job, runs));
+      }),
+  },
+
+  research: {
+    help: "Research mode: research <country_authority_id> - web agent proposes official sources for approval",
+    run: (args) =>
+      Effect.gen(function* () {
+        const id = args.positional[0];
+        if (!id) return yield* Effect.fail(new Error("usage: research <authority_id>"));
+        const r = yield* researchSources(id);
+        out(args, r, () => console.log(`${r.proposed} source proposal(s). Review with \`pnpm gcl source proposals\`.`));
+      }),
+  },
+
+  "reviewer add": {
+    help: "Register a reviewer: reviewer add <id> --name N --jurisdictions auth_us,auth_us_ca [--domains *] [--languages en] [--attorney --bar auth_us_ca]",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        const id = args.positional[0];
+        const list = (k: string, d: string[]) => (typeof args.flags[k] === "string" ? (args.flags[k] as string).split(",") : d);
+        if (!id || typeof args.flags.name !== "string") return yield* Effect.fail(new Error("usage: reviewer add <id> --name <name> --jurisdictions <ids>"));
+        const r: Reviewer = {
+          reviewer_id: id.startsWith("rvr_") ? id : `rvr_${id}`,
+          name: args.flags.name,
+          email: typeof args.flags.email === "string" ? args.flags.email : undefined,
+          jurisdictions: list("jurisdictions", []),
+          domains: list("domains", ["*"]),
+          languages: list("languages", ["en"]),
+          is_attorney: args.flags.attorney === true,
+          bar_jurisdictions: list("bar", []),
+          organization: (args.flags.org as Reviewer["organization"]) ?? "onboarded",
+          max_open_reviews: Number(args.flags.max ?? 25),
+          active: true,
+        };
+        engine.reviewers.put(r);
+        engine.ledger.append({ actor: { kind: "service", id: "cli" }, action: "reviewer.registered", object_type: "reviewer", object_id: r.reviewer_id, after: r });
+        const n = assignOpenReviews(engine);
+        out(args, r, () => console.log(`Registered ${r.reviewer_id}. ${n} waiting review(s) assigned.`));
+      }),
+  },
+
+  "review list": {
+    help: "Review queue (--reviewer <id>, --all)",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        const rows = engine.reviews
+          .list()
+          .filter((t) => args.flags.all || !["completed", "rejected", "superseded"].includes(t.status))
+          .filter((t) => typeof args.flags.reviewer !== "string" || t.assignments.some((a) => a.reviewer_id === args.flags.reviewer))
+          .map((t) => {
+            const v = engine.requirements.get(t.requirement_id, t.version);
+            return { review_id: t.review_id, key: v.version.content.key, v: t.version, kind: t.kind, risk: v.version.content.risk_tier, trust: v.state.trust_tier, status: t.status, due: t.due_at, reviewers: t.assignments.map((a) => `${a.role}:${a.reviewer_id}:${a.status}`).join(" ") };
+          });
+        out(args, rows, () => table(rows));
+      }),
+  },
+
+  "review show": {
+    help: "Show a review's record, citations and blockers: review show <review_id>",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        const t = engine.reviews.get(args.positional[0] ?? "");
+        if (!t) return yield* Effect.fail(new Error("unknown review"));
+        const v = engine.requirements.get(t.requirement_id, t.version);
+        const blockers = verificationBlockers(engine, t.requirement_id, t.version, v.version.content);
+        const scenarios = engine.scenarios.list({ requirement_id: t.requirement_id, version: t.version });
+        out(args, { review: t, version: v, scenarios, blockers }, () => console.log(JSON.stringify({ review: t, content: v.version.content, state: v.state, extraction: v.version.extraction, scenarios, blockers }, null, 2)));
+      }),
+  },
+
+  "review submit": {
+    help: "Submit decisions from a JSON file: review submit <review_id> <submission.json>",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        const [id, file] = args.positional;
+        if (!id || !file) return yield* Effect.fail(new Error("usage: review submit <review_id> <submission.json>"));
+        const sub = JSON.parse(readFileSync(file, "utf8")) as Submission;
+        const res = submitReview(engine, id, sub);
+        out(args, res, () => console.log(`${res.outcome}${res.blockers?.length ? `\n  ${res.blockers.join("\n  ")}` : ""}${res.new_version ? ` (new version v${res.new_version})` : ""}`));
+      }),
+  },
+
+  "review reverify": {
+    help: "Light re-verification: review reverify <review_id> --by <reviewer_id>",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        const id = args.positional[0];
+        if (!id || typeof args.flags.by !== "string") return yield* Effect.fail(new Error("usage: review reverify <review_id> --by <reviewer_id>"));
+        const res = reverify(engine, id, args.flags.by);
+        out(args, res, () => console.log(`${res.outcome}${res.blockers?.length ? `\n  ${res.blockers.join("\n  ")}` : ""}`));
+      }),
+  },
+
+  decay: {
+    help: "Run trust decay: overdue verification, at-risk, scheduled activation (--as-of YYYY-MM-DD)",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        const report = runDecay(engine, typeof args.flags["as-of"] === "string" ? args.flags["as-of"] : undefined);
+        out(args, report, () => console.log(JSON.stringify(report, null, 2)));
+      }),
+  },
+
+  coverage: {
+    help: "Coverage by authority x domain x stage for the pilot (--authority <id> for detail)",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        const byId = new Map(engine.authorities.list().map((a) => [a.authority_id, a]));
+        const ids =
+          typeof args.flags.authority === "string"
+            ? [args.flags.authority]
+            : engine.authorities.list().filter((a) => isPilotAuthority(a.authority_id, byId)).map((a) => a.authority_id);
+        const units = computeCoverage(engine, ids);
+        if (typeof args.flags.authority === "string") {
+          const rows = units.map((u) => ({ domain: u.domain, stage: u.stage, state: u.state, records: u.records, sources: u.sources, why: u.reasons.join("; "), degradation: u.degradation.join("; ") }));
+          return out(args, units, () => table(rows));
+        }
+        const rows = summarize(units);
+        out(args, rows, () => table(rows));
+      }),
+  },
+
+  "eval run": {
+    help: "Run the golden set (--gate to fail on regression vs eval/baseline.json, --save-baseline)",
+    run: (args) =>
+      Effect.gen(function* () {
+        const cases = loadGolden("eval/golden");
+        const report = yield* runEval(cases);
+        writeReport("eval/last-report.json", report);
+        let baseline;
+        try {
+          baseline = JSON.parse(readFileSync("eval/baseline.json", "utf8"));
+        } catch {}
+        const g = gate(report, baseline);
+        if (args.flags["save-baseline"]) writeReport("eval/baseline.json", report);
+        out(args, { report, gate: g }, () => {
+          console.log(`Cases: ${cases.length} (${report.candidate_cases} candidate, ${report.verified_cases} verified)`);
+          console.log(JSON.stringify(report.totals, null, 2));
+          for (const c of report.cases) if (c.error) console.log(`  ${c.case_id} ${c.config}: ${c.error}`);
+          console.log(g.passed ? "Gate: passed" : `Gate: FAILED\n  ${g.regressions.join("\n  ")}`);
+        });
+        if (args.flags.gate && !g.passed) process.exitCode = 1;
+      }),
+  },
+
+  "eval labels": {
+    help: "Export reviewer edits as labelled data (JSON)",
+    run: () =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        console.log(JSON.stringify(exportLabels(engine), null, 2));
+      }),
+  },
+
+  serve: {
+    help: "Start the Review Workbench on http://127.0.0.1:4310 (--port N)",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        const port = Number(args.flags.port ?? 4310);
+        startWorkbench(engine, port);
+        console.log(`Review Workbench: http://127.0.0.1:${port}  (Ctrl+C to stop)`);
+        yield* Effect.never;
+      }),
+  },
+
+  costs: {
+    help: "Unit economics so far: model spend by mode, reviews completed (GCL-ECO-01)",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        const runs = engine.runs.list();
+        const byMode: Record<string, { runs: number; cost_usd: number; tokens_in: number; tokens_out: number }> = {};
+        for (const r of runs) {
+          byMode[r.mode] ??= { runs: 0, cost_usd: 0, tokens_in: 0, tokens_out: 0 };
+          byMode[r.mode]!.runs++;
+          byMode[r.mode]!.cost_usd += r.cost_usd;
+          byMode[r.mode]!.tokens_in += r.input_tokens;
+          byMode[r.mode]!.tokens_out += r.output_tokens;
+        }
+        const reqs = engine.requirements.all().length;
+        const total = runs.reduce((t, r) => t + r.cost_usd, 0);
+        const reviews = engine.reviews.list().filter((t) => t.status === "completed").length;
+        out(args, { byMode, requirements: reqs, reviews_completed: reviews, model_cost_per_requirement: reqs ? total / reqs : 0 }, () => {
+          console.log(JSON.stringify(byMode, null, 2));
+          console.log(`Requirements: ${reqs}. Model cost per requirement: $${(reqs ? total / reqs : 0).toFixed(4)}. Reviews completed: ${reviews}. Reviewer minutes are not tracked yet.`);
+        });
+      }),
+  },
+};
+
+const printJob = (job: { job_id: string; status: string; drafts: ReadonlyArray<{ requirement_id: string; version: number; outcome: string }>; dropped: ReadonlyArray<{ key: string; reason: string }>; cost_usd: number }, runs: ReadonlyArray<{ run_id: string; model_config: string; status: string; errors: ReadonlyArray<string>; replayed: boolean }>) => {
+  console.log(`Job ${job.job_id}: ${job.status}, $${job.cost_usd.toFixed(4)}`);
+  for (const r of runs) console.log(`  run ${r.run_id} ${r.model_config} ${r.status}${r.replayed ? " (replayed)" : ""}${r.errors.length ? `: ${r.errors.join("; ")}` : ""}`);
+  for (const d of job.drafts) console.log(`  draft ${d.requirement_id} v${d.version}: ${d.outcome}`);
+  for (const d of job.dropped) console.log(`  dropped ${d.key}: ${d.reason}`);
 };

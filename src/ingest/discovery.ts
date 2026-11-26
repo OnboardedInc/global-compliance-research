@@ -72,7 +72,7 @@ export const discoverLinks = (engine: EngineApi): ReadonlyArray<DiscoveredLink> 
 const guessType = (link: DiscoveredLink): Source["source_type"] => {
   const s = `${link.text} ${link.href}`.toLowerCase();
   if (/poster|posting/.test(s)) return "poster_library";
-  if (/\.pdf$/.test(link.href) || /\bform\b/.test(s)) return "form_library";
+  if (link.href.toLowerCase().endsWith(".pdf") || /\bform\b/.test(s)) return "form_library";
   return "agency_page";
 };
 
