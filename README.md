@@ -1,5 +1,7 @@
 # Global Compliance Library: research engine
 
+Package `@onboarded/compliance-research`.
+
 Stages 1–4 of the Global Compliance Library build spec, plus the foundations they write into. It finds where authorities publish worker-lifecycle rules, notices when those sources change, drafts machine-readable requirements with AI, and puts every draft in front of qualified people before anyone relies on it.
 
 ```
@@ -9,6 +11,14 @@ sources ──► watchers ──► snapshots ──► change records ──�
 ```
 
 Stages 5–7 (compile, release, runtime resolution, customer surfaces) are out of scope here. The schema, predicate language and store are built so they can plug in. [docs/SPEC_TRACE.md](docs/SPEC_TRACE.md) maps every requirement ID in the spec to its code and status.
+
+## How this relates to existing repositories
+
+- **`OnboardedInc/compliance-library`:** the forms content package (I-9, W-4, W-9, direct deposit), extracted from `onboarded-platform`. It owns definitions, PDFs, mappings and form release bundles. In the build spec's terms it is the compile stage's Forms output (the Factory side). This engine sits upstream of it: it decides which forms and obligations apply where, and cites why.
+- **`onboarded-platform`:** owns the DSL, engine, CLI and the shared review workbench. The forms repo's plan says not to create a second DSL, workbench or runtime. Two pieces here overlap with that and need Ben's call before production:
+  - **Predicate language:** the predicate AST is the spec's fallback option (GCL-PRD-02). If the platform DSL can express these operators, compile to it or replace the AST.
+  - **Review Workbench:** the workbench here reviews *requirements*, not forms: field-level legal claims, citations, trust tiers. It is a working prototype of that flow. In production it should become a mode of the shared workbench, not a second tool.
+- **`OnboardedInc/onboarded`:** the platform. Placement facts, the Policy Engine and Automations consume compiled output in stages 5–7.
 
 ## What it does
 
