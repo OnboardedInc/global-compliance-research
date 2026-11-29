@@ -229,7 +229,7 @@ export const COMMANDS: Record<string, Command> = {
   },
 
   "extract coverage": {
-    help: "Coverage mode: extract coverage <authority_id> <domain[,domain]> (needs ANTHROPIC_API_KEY, or recorded fixtures)",
+    help: "Coverage mode: extract coverage <authority_id> <domain[,domain]> (needs OPENROUTER_API_KEY, or recorded fixtures)",
     run: (args) =>
       Effect.gen(function* () {
         const [authority, domains] = args.positional;

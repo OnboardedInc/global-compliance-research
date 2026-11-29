@@ -58,9 +58,9 @@ pnpm gcl serve
 
 `pnpm gcl` with no arguments lists every command. Fetch modes: `live`, `record` (live plus fixtures), `replay` (fixtures only, no network) and `fallback` (live, then fixtures; the default).
 
-### Extraction needs a key
+### Extraction needs a model key
 
-Extraction calls the Anthropic API. Set `ANTHROPIC_API_KEY` and every response is recorded under `fixtures/model/` for replay. Without a key, extraction replays recorded responses only, and fails clearly when there are none.
+Extraction goes through OpenRouter, the same gateway the platform uses (`@openrouter/ai-sdk-provider` with the `ai` SDK). Set `OPENROUTER_API_KEY` and every response is recorded under `fixtures/model/` for replay. Without a key, extraction replays recorded responses only, and fails clearly when there are none.
 
 ```bash
 pnpm gcl extract coverage auth_us work_authorization,record_retention
@@ -74,7 +74,10 @@ pnpm gcl extract change <change_id>
 pnpm gcl research auth_de
 ```
 
-Both runs use `claude-opus-5-5` at high effort, with different prompt strategies (clause-first and checklist-first). Set `GCL_MODEL_B` to also vary the model. Requests opt into Anthropic's server-side refusal fallback.
+- **Models:** both runs use `anthropic/claude-opus-5.5` with different prompt strategies (clause-first and checklist-first). Set `GCL_MODEL_B` to vary the model as well, for example a non-Anthropic model for a more independent second opinion.
+- **Fallback:** if the primary model errors or declines, OpenRouter retries on `GCL_OPENROUTER_FALLBACKS` (default `anthropic/claude-opus-4.8`).
+- **Research mode:** uses OpenRouter's web plugin.
+- **Direct Anthropic API:** set `GCL_MODEL_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`.
 
 ### Review
 
@@ -119,7 +122,7 @@ pnpm gcl eval run --gate
 - **Regulations:** eCFR's robots.txt disallows its full-text endpoints. So the annual CFR from GovInfo supplies the text, and eCFR's amendment-history API supplies the daily change signal.
 - **Federal Register:** the tracker picks up proposed and final DOL and USCIS rules. On the first run it surfaced a pending final rule on employee vs independent contractor status, effective 2027-01-22. Triage dismissed the exposure-standard rules.
 - **Golden set:** 3 eval cases built from captured text. They are *candidates* until a qualified reviewer verifies them, and every eval report says so.
-- **Not yet extracted:** no model key is configured, so no requirements have been drafted from the pilot sources.
+- **Not yet extracted:** no `OPENROUTER_API_KEY` is configured in this environment, so no requirements have been drafted from the pilot sources.
 
 ## Layout
 

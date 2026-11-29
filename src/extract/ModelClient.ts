@@ -10,6 +10,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import Anthropic from "@anthropic-ai/sdk";
+import { createOpenRouter } from "@openrouter/ai-sdk-provider";
+import { NoObjectGeneratedError, generateObject, generateText, jsonSchema } from "ai";
 import { Context, Data, Effect, Layer } from "effect";
 
 import { canonicalJson, sha256 } from "../domain/ids.ts";
@@ -170,6 +172,68 @@ export const makeAnthropicClient = (opts: { apiKey: string; baseURL?: string }):
 };
 
 // ---------------------------------------------------------------------------
+// OpenRouter (Onboarded's standard model gateway, as in the platform's AiUtils)
+// ---------------------------------------------------------------------------
+
+/** "claude-opus-5-5" -> "anthropic/claude-opus-5.5". Slugs with a "/" pass through. */
+export const toOpenRouterSlug = (model: string) => {
+  if (model.includes("/")) return model;
+  const m = /^claude-([a-z]+)-(\d+)-(\d+)$/.exec(model);
+  if (m) return `anthropic/claude-${m[1]}-${m[2]}.${m[3]}`;
+  const n = /^claude-([a-z]+)-(\d+)$/.exec(model);
+  return n ? `anthropic/claude-${n[1]}-${n[2]}` : model;
+};
+
+export const makeOpenRouterClient = (opts: { apiKey: string; fallbackModels?: ReadonlyArray<string>; fetch?: typeof fetch }): ModelClientApi => {
+  const openrouter = createOpenRouter({ apiKey: opts.apiKey, headers: { "X-Title": "Onboarded compliance research" }, ...(opts.fetch ? { fetch: opts.fetch } : {}) });
+  return {
+    describe: "openrouter",
+    complete: (req) =>
+      Effect.tryPromise({
+        try: async () => {
+          const started = Date.now();
+          const slug = toOpenRouterSlug(req.config.model);
+          const model = openrouter.chat(slug, {
+            usage: { include: true },
+            // OpenRouter takes low/medium/high; deeper levels map to high.
+            reasoning: { effort: req.config.effort === "low" || req.config.effort === "medium" ? req.config.effort : "high" },
+            // If the primary model errors or declines, OpenRouter retries on these in order.
+            ...(opts.fallbackModels?.length ? { models: [slug, ...opts.fallbackModels.map(toOpenRouterSlug)] } : {}),
+            ...(req.web ? { plugins: [{ id: "web" as const, max_results: Math.min(20, req.web.max_uses) }] } : {}),
+          });
+          const common = { model, system: req.system, prompt: req.user, maxOutputTokens: req.config.max_tokens, abortSignal: AbortSignal.timeout(15 * 60_000) };
+          const result = req.schema
+            ? await generateObject({ ...common, schema: jsonSchema(req.schema as Parameters<typeof jsonSchema>[0]) })
+            : await generateText(common);
+          if (result.finishReason === "length") throw new ModelError({ reason: "truncated", message: `Output hit max tokens (${req.config.max_tokens}).` });
+          if (result.finishReason === "content-filter") throw new ModelError({ reason: "refusal", message: "The model declined this request." });
+          const accounting = result.providerMetadata?.openrouter?.usage as { cost?: number } | undefined;
+          const input = result.usage.inputTokens ?? 0;
+          const output = result.usage.outputTokens ?? 0;
+          const json = "object" in result ? result.object : undefined;
+          return {
+            text: "object" in result ? JSON.stringify(result.object) : result.text,
+            json,
+            model: result.response.modelId ?? slug,
+            stop_reason: result.finishReason,
+            input_tokens: input,
+            output_tokens: output,
+            cost_usd: accounting?.cost ?? costOf(req.config.model, input, output),
+            latency_ms: Date.now() - started,
+            request_hash: requestHash(req),
+            replayed: false,
+          } satisfies ModelResponse;
+        },
+        catch: (e) => {
+          if (e instanceof ModelError) return e;
+          if (NoObjectGeneratedError.isInstance(e)) return new ModelError({ reason: "invalid_json", message: e.message });
+          return new ModelError({ reason: "api", message: `OpenRouter: ${e instanceof Error ? e.message : String(e)}` });
+        },
+      }),
+  };
+};
+
+// ---------------------------------------------------------------------------
 // Fixtures: record and replay
 // ---------------------------------------------------------------------------
 
@@ -194,11 +258,21 @@ export const withRecording = (inner: ModelClientApi, dir: string): ModelClientAp
   complete: (req) => inner.complete(req).pipe(Effect.tap((res) => Effect.sync(() => recordModelFixture(dir, req, res)))),
 });
 
-/** Live when credentials exist (recording every response), replay otherwise. */
+/**
+ * Live when credentials exist (recording every response), replay otherwise.
+ * OpenRouter is the default, matching the platform; set GCL_MODEL_PROVIDER=anthropic
+ * to call the Anthropic API directly.
+ */
 export const ModelClientLive = (fixtureDir: string) =>
   Layer.sync(ModelClient, () => {
-    const apiKey = process.env.ANTHROPIC_API_KEY;
-    if (apiKey) return withRecording(makeAnthropicClient({ apiKey, baseURL: process.env.GCL_ANTHROPIC_BASE_URL }), fixtureDir);
+    const provider = process.env.GCL_MODEL_PROVIDER ?? (process.env.OPENROUTER_API_KEY ? "openrouter" : process.env.ANTHROPIC_API_KEY ? "anthropic" : "replay");
+    if (provider === "openrouter" && process.env.OPENROUTER_API_KEY) {
+      const fallbackModels = (process.env.GCL_OPENROUTER_FALLBACKS ?? "anthropic/claude-opus-4.8").split(",").map((m) => m.trim()).filter(Boolean);
+      return withRecording(makeOpenRouterClient({ apiKey: process.env.OPENROUTER_API_KEY, fallbackModels }), fixtureDir);
+    }
+    if (provider === "anthropic" && process.env.ANTHROPIC_API_KEY) {
+      return withRecording(makeAnthropicClient({ apiKey: process.env.ANTHROPIC_API_KEY, baseURL: process.env.GCL_ANTHROPIC_BASE_URL }), fixtureDir);
+    }
     return makeReplayClient(fixtureDir);
   });
 
