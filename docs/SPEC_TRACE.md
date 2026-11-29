@@ -67,7 +67,7 @@ How the research engine covers each requirement in the build spec (Nov 26, 2026)
 | GCL-EXT-09 | Done | `ExtractionRun` | Model, prompt version, request hash, tokens, cost, latency. |
 | GCL-EVL-01 | Partial | `eval/golden/` | 3 candidate cases. They need reviewer verification, and more strata (language, domain, difficulty). |
 | GCL-EVL-02 | Done | `src/eval/harness.ts` | Record precision and recall, field accuracy, citation accuracy, predicate agreement, no-requirement accuracy. |
-| GCL-EVL-03 | Done | `gate()`, `pnpm gcl eval run --gate` | Not yet wired into CI. |
+| GCL-EVL-03 | Done | `gate()`, `.github/workflows/ci.yml` | CI runs the gate on pull requests once `OPENROUTER_API_KEY` is a repository secret. A baseline is saved with `pnpm gcl eval run --save-baseline` after the first verified golden cases. |
 | GCL-EVL-04 | Done | `labels`, `pnpm gcl eval labels` | |
 
 ## Stage 4: verification

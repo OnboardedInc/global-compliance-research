@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm lint
+
+  # Gates prompt, model and extraction changes on the golden set (GCL-EVL-03).
+  # Runs only when an OpenRouter key is configured as a repository secret.
+  eval:
+    runs-on: ubuntu-latest
+    needs: check
+    if: ${{ github.event_name == 'pull_request' }}
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run golden set
+        if: ${{ env.OPENROUTER_API_KEY != '' }}
+        run: pnpm gcl eval run --gate --mode replay
+      - name: Skip without a key
+        if: ${{ env.OPENROUTER_API_KEY == '' }}
+        run: echo "OPENROUTER_API_KEY is not set; eval gate skipped."
