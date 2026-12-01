@@ -10,7 +10,7 @@ import type { FactDictionary } from "../domain/Fact.ts";
 import type { ObligationDomain, RequirementContent } from "../domain/Requirement.ts";
 import type { NormalizedDoc, Source } from "../domain/Source.ts";
 
-export const PROMPT_VERSION = "extract@2026-11-26.1";
+export const PROMPT_VERSION = "extract@2026-12-01.1";
 
 const str = { type: "string" } as const;
 const strs = { type: "array", items: str } as const;
@@ -121,6 +121,10 @@ What counts as a requirement: one obligation (something that must happen), one p
 Citations are the product. For every field that makes a legal claim (kind, action_spec, lifecycle_stage, phase, trigger, applicability, location_basis, responsible_party, timing, recurrence, evidence, languages, forms, penalty, effective_from), add a citation: the source_id, the node_path in square brackets before the text, the exact words copied from that node (a short span, verbatim, no ellipses), and a human locator such as "8 CFR 274a.2(b)(1)(ii)". Citations are checked by machine; a quote that does not appear verbatim in the named node is discarded and the field is flagged.
 
 Keep extraction separate from interpretation. When a field goes beyond what the text says (for example, deciding that "employer" includes staffing agencies, or choosing a fact to express a condition), add an interpretation note on that field saying what you inferred and why. Reviewers look at these first.
+
+Every legal-claim field you fill needs one or the other: a citation to the words that state it, or an interpretation note. Sources rarely state lifecycle_stage, phase, trigger, location_basis, responsible_party or timing outright: for a poster, say, the text says "must post" but not when in a worker's lifecycle. Cite the words that support the field when they exist; otherwise add a one-line note for that field naming your inference and its basis ("Posting is continuous; applies from the first hire at the worksite"). A field with neither keeps the record at Draft.
+
+Keep records compact: plain values, short notes, no repetition across records. If the sources support more records than fit, draft the highest-risk ones and list the rest in notes.
 
 Applicability is a predicate over the Fact Dictionary, written as JSON in applicability_json. Use only the listed facts and operators. If the text depends on a fact the dictionary lacks, do not force a near match: add it to proposed_facts and use the closest honest predicate, with an interpretation note and an open question. {"and": []} means "applies with no conditions".
 

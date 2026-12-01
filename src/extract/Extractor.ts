@@ -111,6 +111,12 @@ const runOnce = (
       );
       if (res._tag === "Left") {
         errors.push(`${res.left.reason}: ${res.left.message}`);
+        // A failed attempt still costs what it generated.
+        tokensIn += res.left.usage?.input_tokens ?? 0;
+        tokensOut += res.left.usage?.output_tokens ?? 0;
+        cost += res.left.usage?.cost_usd ?? 0;
+        // Truncation will repeat at the same limit; don't pay for it twice.
+        if (res.left.reason === "truncated") break;
         if ((res.left as ModelError).reason === "no_credentials" || (res.left as ModelError).reason === "no_fixture") break;
         continue;
       }

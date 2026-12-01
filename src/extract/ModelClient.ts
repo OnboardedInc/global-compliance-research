@@ -51,6 +51,8 @@ export interface ModelResponse {
 export class ModelError extends Data.TaggedError("ModelError")<{
   readonly reason: "no_credentials" | "no_fixture" | "api" | "refusal" | "truncated" | "invalid_json";
   readonly message: string;
+  /** What a failed call still cost, so unit economics count it (GCL-ECO-01). */
+  readonly usage?: { readonly input_tokens: number; readonly output_tokens: number; readonly cost_usd: number };
 }> {}
 
 export interface ModelClientApi {
@@ -82,8 +84,8 @@ export const requestHash = (req: ModelRequest) =>
  * (for example claude-sonnet-5-5) to also vary the model.
  */
 export const DEFAULT_CONFIGS: readonly [ModelConfig, ModelConfig] = [
-  { label: "A", model: process.env.GCL_MODEL_A ?? "claude-opus-5-5", effort: "high", max_tokens: 64_000 },
-  { label: "B", model: process.env.GCL_MODEL_B ?? "claude-opus-5-5", effort: "high", max_tokens: 64_000 },
+  { label: "A", model: process.env.GCL_MODEL_A ?? "claude-opus-5-5", effort: "high", max_tokens: 128_000 },
+  { label: "B", model: process.env.GCL_MODEL_B ?? "claude-opus-5-5", effort: "high", max_tokens: 128_000 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -148,8 +150,10 @@ export const makeAnthropicClient = (opts: { apiKey: string; baseURL?: string }):
             if (req.schema && e instanceof Anthropic.BadRequestError && /grammar is too large/i.test(e.message)) message = await send(false);
             else throw e;
           }
-          if (message.stop_reason === "refusal") throw new ModelError({ reason: "refusal", message: "The model declined this request." });
-          if (message.stop_reason === "max_tokens") throw new ModelError({ reason: "truncated", message: `Output hit max_tokens (${req.config.max_tokens}).` });
+          const spentIn = message.usage.input_tokens + (message.usage.cache_read_input_tokens ?? 0) + (message.usage.cache_creation_input_tokens ?? 0);
+          const spent = { input_tokens: spentIn, output_tokens: message.usage.output_tokens, cost_usd: costOf(req.config.model, spentIn, message.usage.output_tokens) };
+          if (message.stop_reason === "refusal") throw new ModelError({ reason: "refusal", message: "The model declined this request.", usage: spent });
+          if (message.stop_reason === "max_tokens") throw new ModelError({ reason: "truncated", message: `Output hit max_tokens (${req.config.max_tokens}).`, usage: spent });
           const text = message.content
             .filter((b): b is Extract<typeof b, { type: "text" }> => b.type === "text")
             .map((b) => b.text)
@@ -159,7 +163,7 @@ export const makeAnthropicClient = (opts: { apiKey: string; baseURL?: string }):
             try {
               json = extractJson(text);
             } catch (e) {
-              throw new ModelError({ reason: "invalid_json", message: String(e) });
+              throw new ModelError({ reason: "invalid_json", message: String(e), usage: spent });
             }
           }
           const input = message.usage.input_tokens + (message.usage.cache_read_input_tokens ?? 0) + (message.usage.cache_creation_input_tokens ?? 0);
@@ -219,11 +223,12 @@ export const makeOpenRouterClient = (opts: { apiKey: string; fallbackModels?: Re
           const result = req.schema
             ? await generateObject({ ...common, schema: jsonSchema(req.schema as Parameters<typeof jsonSchema>[0]) })
             : await generateText(common);
-          if (result.finishReason === "length") throw new ModelError({ reason: "truncated", message: `Output hit max tokens (${req.config.max_tokens}).` });
-          if (result.finishReason === "content-filter") throw new ModelError({ reason: "refusal", message: "The model declined this request." });
           const accounting = result.providerMetadata?.openrouter?.usage as { cost?: number } | undefined;
           const input = result.usage.inputTokens ?? 0;
           const output = result.usage.outputTokens ?? 0;
+          const spent = { input_tokens: input, output_tokens: output, cost_usd: accounting?.cost ?? costOf(req.config.model, input, output) };
+          if (result.finishReason === "length") throw new ModelError({ reason: "truncated", message: `Output hit max tokens (${req.config.max_tokens}).`, usage: spent });
+          if (result.finishReason === "content-filter") throw new ModelError({ reason: "refusal", message: "The model declined this request.", usage: spent });
           const json = "object" in result ? result.object : undefined;
           return {
             text: "object" in result ? JSON.stringify(result.object) : result.text,
