@@ -58,6 +58,20 @@ pnpm gcl serve
 
 `pnpm gcl` with no arguments lists every command. Fetch modes: `live`, `record` (live plus fixtures), `replay` (fixtures only, no network) and `fallback` (live, then fixtures; the default).
 
+### All 50 states
+
+```bash
+pnpm gcl seed-states
+```
+
+This reads two official federal directories, the IRS "State government websites" pages and the DOL "State labor offices" table. From them it proposes each state's and DC's labor department, new-hire registry, revenue department, unemployment agency and, where the IRS page lists them, statutes and administrative code. It uses no model. Every proposal names the federal page it came from, and nothing is fetched until a person approves it:
+
+```bash
+pnpm gcl source approve-all --by <you> --states TX,NY --kinds labor,new_hire
+```
+
+Leave out `--states` and `--kinds` to approve everything, then run `pnpm gcl watch`. The first run proposed 265 sources across all 51 jurisdictions. The IRS pages list no statutes for 19 jurisdictions and no administrative code for 43; research mode or a licensed legislative feed fills those gaps.
+
 ### Extraction needs a model key
 
 Extraction goes through OpenRouter, the same gateway the platform uses (`@openrouter/ai-sdk-provider` with the `ai` SDK). Set `OPENROUTER_API_KEY` and every response is recorded under `fixtures/model/` for replay. Without a key, extraction replays recorded responses only, and fails clearly when there are none.

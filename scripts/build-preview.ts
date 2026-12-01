@@ -123,7 +123,7 @@ if (psl) {
   });
   await run(extractCoverage("auth_us_ca", ["notices_posters"], { source_ids: ["src_ca_dir_postings"] }), () => [caDraft]);
 }
-await Effect.runPromise(triageOpenChanges().pipe(Effect.provide(Layer.succeed(Engine, engine))));
+await Effect.runPromise(triageOpenChanges().pipe(Effect.provide(Layer.merge(Layer.succeed(Engine, engine), ScriptedModel(() => ({}))))));
 proposeDiscoveredSources(engine, 25);
 engine.ledger.sealDay(engine.now().slice(0, 10));
 

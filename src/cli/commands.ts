@@ -8,6 +8,7 @@ import { Effect } from "effect";
 import { decideSourceProposal, proposeDiscoveredSources, registerSources, sourceGaps } from "../ingest/discovery.ts";
 import { uploadSnapshot, watchAll, watchSource } from "../ingest/Watcher.ts";
 import { PILOT_SOURCES } from "../pilot/sources.ts";
+import { DIRECTORY_SOURCES, PROPOSER, approveProposals, seedStateSources } from "../pilot/stateDirectories.ts";
 import { isPilotAuthority } from "../registry/authorities.ts";
 import { computeCoverage, summarize } from "../coverage/coverage.ts";
 import type { Reviewer } from "../domain/Review.ts";
@@ -44,7 +45,7 @@ export const COMMANDS: Record<string, Command> = {
       Effect.gen(function* () {
         const engine = yield* Engine;
         const authorities = engine.seedAuthorities();
-        const sources = registerSources(engine, PILOT_SOURCES);
+        const sources = registerSources(engine, [...PILOT_SOURCES, ...DIRECTORY_SOURCES]);
         out(args, { authorities, sources }, () =>
           console.log(`Authorities: ${engine.authorities.list().length} registered (${authorities} new). Pilot sources: ${sources} new, ${engine.sources.list().length} total.`),
         );
@@ -93,6 +94,44 @@ export const COMMANDS: Record<string, Command> = {
         const type = typeof args.flags.type === "string" ? args.flags.type : file.endsWith(".pdf") ? "application/pdf" : file.endsWith(".txt") ? "text/plain" : "text/html";
         const result = yield* uploadSnapshot(source_id, readFileSync(file), type, args.flags.by);
         out(args, result, () => console.log(result.outcome === "new_snapshot" ? `Snapshot ${result.snapshot.snapshot_id}; ${result.changes.length} change record(s).` : result.outcome));
+      }),
+  },
+
+  "seed-states": {
+    help: "Propose every state's labor, new-hire, revenue and legislature sources from the IRS and DOL directories (--states AL,AK)",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        registerSources(engine, DIRECTORY_SOURCES);
+        const states = typeof args.flags.states === "string" ? args.flags.states.split(",") : undefined;
+        const r = yield* seedStateSources({ states });
+        out(args, r, () => {
+          console.log(`${r.states} states, ${r.candidates} candidates, ${r.proposed} new proposals.`);
+          for (const f of r.failed) console.log(`  could not fetch ${f.url}: ${f.error}`);
+          const missing = (k: string) => Object.entries(r.byState).filter(([, v]) => !(v as Record<string, number>)[k]).map(([c]) => c);
+          for (const k of ["labor", "new_hire", "revenue", "legislature", "regulations"]) {
+            const m = missing(k);
+            console.log(`  ${k}: found for ${r.states - m.length}/${r.states}${m.length ? ` (missing: ${m.join(", ")})` : ""}`);
+          }
+          console.log("Review with `pnpm gcl source proposals`; approve with `pnpm gcl source approve-all --by <you>`.");
+        });
+      }),
+  },
+
+  "source approve-all": {
+    help: "Approve open source proposals in bulk: source approve-all --by <person> [--from seed:state-directories] [--states AL,AK] [--kinds labor,new_hire]",
+    run: (args) =>
+      Effect.gen(function* () {
+        const engine = yield* Engine;
+        if (typeof args.flags.by !== "string") return yield* Effect.fail(new Error("usage: source approve-all --by <person>"));
+        const list = (k: string) => (typeof args.flags[k] === "string" ? (args.flags[k] as string).split(",") : undefined);
+        const n = approveProposals(engine, {
+          by: args.flags.by,
+          proposed_by: typeof args.flags.from === "string" ? args.flags.from : PROPOSER,
+          states: list("states"),
+          kinds: list("kinds") as never,
+        });
+        out(args, { approved: n }, () => console.log(`Approved ${n} source(s). Run \`pnpm gcl watch\` to capture them.`));
       }),
   },
 

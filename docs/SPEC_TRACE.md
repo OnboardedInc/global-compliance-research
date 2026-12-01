@@ -35,7 +35,7 @@ How the research engine covers each requirement in the build spec (Nov 26, 2026)
 | GCL-SRC-01 | Done | `src/domain/Source.ts` | Access methods: http, ecfr_versions, federal_register, manual, feed. |
 | GCL-SRC-02 | Done | `sourceGaps()`, `pnpm gcl source gaps` | |
 | GCL-SRC-03 | Done | `cadence`, `isDue()` | |
-| GCL-SRC-04 | Done | `src/ingest/discovery.ts`, `src/extract/research.ts` | Proposals come from links, from agencies named in drafts, and from the research agent. All need approval. |
+| GCL-SRC-04 | Done | `src/ingest/discovery.ts`, `src/extract/research.ts`, `src/pilot/stateDirectories.ts` | Proposals come from links, from agencies named in drafts, from the research agent, and from the IRS and DOL state directories (all 50 states and DC). All need approval. |
 | GCL-SRC-05 | Partial | `access.method = "feed"` | Modeled. No feed adapter yet. The CA Legislature bulk database (pubinfo) is the first one to build. |
 | GCL-ING-01 | Done | `src/ingest/Watcher.ts` | |
 | GCL-ING-02 | Partial | `src/ingest/normalize/index.ts` | CFR and eCFR XML with legal paragraph paths, HTML, PDF text and form fields, Federal Register JSON. No OCR: low-text PDFs get quality 0.2 and are flagged `needs-ocr`. |
