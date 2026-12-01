@@ -216,3 +216,12 @@ describe("output field names", () => {
     expect(canonicalField("content.phase")).toBe("phase");
   });
 });
+
+describe("recurrence", () => {
+  it("accepts iCalendar repeat rules", async () => {
+    const { normalizeRecurrence } = await import("../src/extract/draft.ts");
+    expect(normalizeRecurrence("FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1")).toEqual({ rule: "annual", month: 2, day: 1 });
+    expect(normalizeRecurrence({ rule: "FREQ=YEARLY" })).toEqual({ rule: "every", every: { value: 1, unit: "years" } });
+    expect(normalizeRecurrence({ rule: "on_expiry" })).toEqual({ rule: "on_expiry" });
+  });
+});

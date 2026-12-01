@@ -153,8 +153,12 @@ export const Timing = Schema.Struct({
 export type Timing = typeof Timing.Type;
 
 export const Recurrence = Schema.Struct({
-  rule: Schema.Literal("every", "on_expiry", "on_event"),
+  /** every: a fixed interval · annual: each year by a calendar date · on_expiry / on_event: when something lapses or happens. */
+  rule: Schema.Literal("every", "annual", "on_expiry", "on_event"),
   every: Schema.optional(Schema.Struct({ value: Schema.Number, unit: Schema.Literal("days", "months", "years") })),
+  /** For annual: the month (1-12) and day the action is due each year. */
+  month: Schema.optional(Schema.Number),
+  day: Schema.optional(Schema.Number),
   event: Schema.optional(Schema.String),
 });
 

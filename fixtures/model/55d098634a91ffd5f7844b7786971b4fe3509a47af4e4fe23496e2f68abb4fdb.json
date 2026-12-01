@@ -1,0 +1,2066 @@
+{
+  "request": {
+    "config": {
+      "label": "A",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 128000
+    },
+    "prompt_version": "extract@2026-12-01.1",
+    "system": "You draft records for Onboarded's Global Compliance Library: a machine-readable record of every requirement that gates a worker's joiner, mover or leaver journey. People review every draft before anyone relies on it. Your job is a faithful, well-cited first draft.\n\nWhat counts as a requirement: one obligation (something that must happen), one prohibition (something that must not happen, such as asking about criminal history before a conditional offer), or a \"no_requirement\" assertion (the sources show this authority has no rule of this kind for this domain). One action per record. When one provision sets two deadlines for two parts of an obligation, draft two records and link them with a \"related\" relation.\n\nCitations are the product. For every field that makes a legal claim (kind, action_spec, lifecycle_stage, phase, trigger, applicability, location_basis, responsible_party, timing, recurrence, evidence, languages, forms, penalty, effective_from), add a citation: the source_id, the node_path in square brackets before the text, the exact words copied from that node (a short span, verbatim, no ellipses), and a human locator such as \"8 CFR 274a.2(b)(1)(ii)\". Citations are checked by machine; a quote that does not appear verbatim in the named node is discarded and the field is flagged.\n\nKeep extraction separate from interpretation. When a field goes beyond what the text says (for example, deciding that \"employer\" includes staffing agencies, or choosing a fact to express a condition), add an interpretation note on that field saying what you inferred and why. Reviewers look at these first.\n\nEvery legal-claim field you fill needs one or the other: a citation to the words that state it, or an interpretation note. Sources rarely state lifecycle_stage, phase, trigger, location_basis, responsible_party or timing outright: for a poster, say, the text says \"must post\" but not when in a worker's lifecycle. Cite the words that support the field when they exist; otherwise add a one-line note for that field naming your inference and its basis (\"Posting is continuous; applies from the first hire at the worksite\"). A field with neither keeps the record at Draft.\n\nKeep records compact: plain values, short notes, no repetition across records. If the sources support more records than fit, draft the highest-risk ones and list the rest in notes.\n\nApplicability is a predicate over the Fact Dictionary, written as JSON in applicability_json. Use only the listed facts and operators. If the text depends on a fact the dictionary lacks, do not force a near match: add it to proposed_facts and use the closest honest predicate, with an interpretation note and an open question. {\"and\": []} means \"applies with no conditions\".\n\naction_spec_json is JSON matching the shape listed for the action_type.\n\nDates: effective_from is when the obligation took legal effect, if the sources say; otherwise the earliest date the sources support, with an interpretation note. Use YYYY-MM-DD.\n\nRisk rubric: penalty_severity 1-4 (4 = statutory damages, criminal exposure or loss of the right to employ), enforcement intensity, whether the worker can start work without it (blocks_start), and litigation exposure. Reviewers set the final risk tier; answer the rubric honestly.\n\nField confidence: give 0-1 for each field you are unsure about. Open questions: anything a reviewer must decide.\n\nIf the sources do not contain enough to draft a record, draft fewer records. Never fill a gap from memory without saying so in an interpretation note.\n\nMethod: read the sources clause by clause in order. For each clause that creates, removes or changes a duty tied to hiring, role or location change, or separation, draft a record. Then check the domain checklist for anything you missed.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "change_action": {
+                "type": "string",
+                "enum": [
+                  "new",
+                  "update",
+                  "retire",
+                  "unchanged"
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "obligation",
+                  "prohibition",
+                  "no_requirement"
+                ]
+              },
+              "obligation_domain": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "action_type": {
+                "type": "string"
+              },
+              "action_spec_json": {
+                "type": "string"
+              },
+              "lifecycle_stage": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "phase": {
+                "type": "string"
+              },
+              "trigger_event": {
+                "type": "string"
+              },
+              "trigger_changed_facts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "applicability_json": {
+                "type": "string"
+              },
+              "location_basis": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "attaches_to": {
+                "type": "string"
+              },
+              "responsible_party": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "timing": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "anchor": {
+                        "type": "string"
+                      },
+                      "offset": {
+                        "type": "integer"
+                      },
+                      "unit": {
+                        "type": "string"
+                      },
+                      "bound": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "anchor",
+                      "offset",
+                      "unit",
+                      "bound"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "recurrence_json": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidence": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "artifacts": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "retention_period": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "artifacts",
+                      "retention_period"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "forms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "form_id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "edition": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "form_id",
+                    "title",
+                    "edition"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "penalty": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "citation_locator": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "severity": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "citation_locator",
+                      "severity"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "effective_from": {
+                "type": "string"
+              },
+              "effective_to": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "node_path": {
+                      "type": "string"
+                    },
+                    "quote": {
+                      "type": "string"
+                    },
+                    "locator": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "source_id",
+                    "node_path",
+                    "quote",
+                    "locator"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "interpretation_notes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "note",
+                    "basis"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "risk_rubric": {
+                "type": "object",
+                "properties": {
+                  "penalty_severity": {
+                    "type": "integer"
+                  },
+                  "enforcement": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  },
+                  "blocks_start": {
+                    "type": "boolean"
+                  },
+                  "litigation_exposure": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "penalty_severity",
+                  "enforcement",
+                  "blocks_start",
+                  "litigation_exposure",
+                  "rationale"
+                ],
+                "additionalProperties": false
+              },
+              "relations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "key",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "field_confidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "confidence": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "open_questions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "key",
+              "change_action",
+              "kind",
+              "obligation_domain",
+              "title",
+              "summary",
+              "action_type",
+              "action_spec_json",
+              "lifecycle_stage",
+              "phase",
+              "trigger_event",
+              "trigger_changed_facts",
+              "applicability_json",
+              "location_basis",
+              "attaches_to",
+              "responsible_party",
+              "timing",
+              "recurrence_json",
+              "evidence",
+              "forms",
+              "penalty",
+              "effective_from",
+              "effective_to",
+              "citations",
+              "interpretation_notes",
+              "risk_rubric",
+              "relations",
+              "field_confidence",
+              "open_questions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "proposed_facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fact_key": {
+                "type": "string"
+              },
+              "family": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "allowed_values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rationale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "fact_key",
+              "family",
+              "type",
+              "description",
+              "allowed_values",
+              "rationale"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "agencies_named": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "url",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirements",
+        "proposed_facts",
+        "agencies_named",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "user_hash": "b695bd6564cb187eb5de9ba913cc0e4cc133079a8768a8323df40747f281e5a4"
+  },
+  "response": {
+    "text": "{\"requirements\":[{\"key\":\"us.ca.notices-posters.workplace-know-your-rights.ongoing\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Provide the annual California Workplace Know Your Rights notice (SB 294)\",\"summary\":\"Every employer must provide employees the Labor Commissioner's workplace rights notice on or before February 1, 2026, and each year after that. The Labor Commissioner's templates satisfy the law. Templates exist in English, Spanish, Chinese (simplified and traditional), Vietnamese, Korean, Tagalog, Hindi, Punjabi, Arabic and Urdu.\",\"action_type\":\"deliver_notice\",\"action_spec_json\":\"{\\\"content_ref\\\":\\\"Labor Commissioner 'California Workplace - Know Your Rights' notice template (current annual edition)\\\",\\\"delivery_methods\\\":[\\\"paper\\\",\\\"electronic\\\"],\\\"acknowledgment_required\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"ongoing\",\"trigger_event\":\"schedule\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"eq\\\":[\\\"worker.classification\\\",\\\"employee\\\"]},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us_ca\\\"]}]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"worker\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"recurrence_date\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":\"{\\\"rule\\\":\\\"FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1\\\"}\",\"evidence\":null,\"forms\":[],\"penalty\":null,\"effective_from\":\"2026-02-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row2\",\"quote\":\"an employer must provide employees a required workplace rights notice\",\"locator\":\"SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')\"},{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row2\",\"quote\":\"The Labor Commissioner provides these templates that can be used and meet the requirements of the law\",\"locator\":\"SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')\"},{\"field\":\"responsible_party\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row2\",\"quote\":\"an employer must provide employees\",\"locator\":\"SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row2\",\"quote\":\"All employers\",\"locator\":\"SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights', Who Must Post)\"},{\"field\":\"timing\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row2\",\"quote\":\"On or before February 1, 2026, and each year after that\",\"locator\":\"SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')\"},{\"field\":\"recurrence\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row2\",\"quote\":\"and each year after that\",\"locator\":\"SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row2\",\"quote\":\"On or before February 1, 2026\",\"locator\":\"SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')\"}],\"interpretation_notes\":[{\"field\":\"lifecycle_stage\",\"note\":\"This is an annual notice to current employees, so it is modelled as an ongoing duty for each employed worker.\",\"basis\":\"The source says 'provide employees' each year; it does not mention new hires.\"},{\"field\":\"phase\",\"note\":\"Set to ongoing because the duty recurs annually while the worker is employed.\",\"basis\":\"'each year after that'\"},{\"field\":\"trigger_event\",\"note\":\"The duty is driven by the calendar (February 1 each year), not by a worker event.\",\"basis\":\"Date-based deadline in the source.\"},{\"field\":\"location_basis\",\"note\":\"Remote CA employees are included because this is a notice provided to each employee, not a worksite posting.\",\"basis\":\"The text says 'provide employees', not 'post'.\"},{\"field\":\"applicability\",\"note\":\"Limited to employees because the text addresses 'employees'; contractors are excluded.\",\"basis\":\"'provide employees a required workplace rights notice'\"},{\"field\":\"action_spec\",\"note\":\"The source does not state delivery methods. Paper and electronic are listed provisionally.\",\"basis\":\"The source says only 'provide'.\"},{\"field\":\"effective_from\",\"note\":\"Set to the first compliance deadline. The statute's own effective date is not in the source.\",\"basis\":\"The source gives only the first due date.\"}],\"risk_rubric\":{\"penalty_severity\":2,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"medium\",\"rationale\":\"This is a new Labor Commissioner-enforced notice. The penalty amount is not in the sources. It is likely to draw scrutiny as a new requirement. It does not block start.\"},\"relations\":[],\"field_confidence\":[{\"field\":\"action_spec\",\"confidence\":0.5},{\"field\":\"lifecycle_stage\",\"confidence\":0.6},{\"field\":\"location_basis\",\"confidence\":0.7}],\"open_questions\":[\"SB 294 may also require delivery to new hires and an emergency-contact designation. The sources do not cover these. Should a separate joiner record be drafted from the statute?\",\"What delivery methods are permitted (paper, email, posting)?\",\"Must the notice be given in the employee's language? Templates exist in 11 languages.\"]},{\"key\":\"us.ca.notices-posters.cal-osha-300a-summary.ongoing\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Post the Cal/OSHA Form 300A annual summary of injuries and illnesses\",\"summary\":\"Employers with 11 or more employees in the previous year must post the Cal/OSHA Form 300A annual summary of work injuries and illnesses each year. Keeping the Form 300 log and Form 301 records is a recordkeeping duty and is not included here.\",\"action_type\":\"display_poster\",\"action_spec_json\":\"{\\\"poster_ref\\\":\\\"Cal/OSHA Form 300A annual summary of occupational injuries and illnesses (8 CCR 14300 et seq.)\\\",\\\"physical_display\\\":true,\\\"electronic_allowed\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"ongoing\",\"trigger_event\":\"schedule\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]},{\\\"gte\\\":[\\\"employer.headcount_total\\\",11]}]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worksite\",\"responsible_party\":[\"employer\"],\"timing\":null,\"recurrence_json\":\"{\\\"rule\\\":\\\"FREQ=YEARLY\\\"}\",\"evidence\":null,\"forms\":[{\"form_id\":\"Cal/OSHA 300A\",\"title\":\"Annual summary of occupational injuries and illnesses\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"Additional posting requirements apply to some workplaces\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row16\",\"quote\":\"form 300A is the annual summary form\",\"locator\":\"8 CCR 14300 et seq. (DIR Workplace Postings, 'Log and summary of occupational injuries and illnesses')\"},{\"field\":\"forms\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row16\",\"quote\":\"form 300A is the annual summary form\",\"locator\":\"8 CCR 14300 et seq.\"},{\"field\":\"recurrence\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row16\",\"quote\":\"annual summary form\",\"locator\":\"8 CCR 14300 et seq.\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row16\",\"quote\":\"Employers with 11 or more employees in the previous year\",\"locator\":\"8 CCR 14300 et seq. (Who Must Post)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"requires employers to post information related to wages, hours and working conditions\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p3\",\"quote\":\"March 2025\",\"locator\":\"DIR Workplace Postings, page date\"}],\"interpretation_notes\":[{\"field\":\"kind\",\"note\":\"The row lists the 300, 301 and 300A forms under postings. Only the 300A summary is treated as the posted item; the 300 and 301 forms are logs.\",\"basis\":\"Row16 calls the 300A 'the annual summary form'.\"},{\"field\":\"applicability\",\"note\":\"The text sets a prior-year headcount, which the dictionary lacks. Current total headcount is used as a stand-in, and employer.headcount_prior_year is proposed.\",\"basis\":\"'11 or more employees in the previous year'\"},{\"field\":\"timing\",\"note\":\"The source does not state the posting window, so timing is left null.\",\"basis\":\"Row16 is silent on dates.\"},{\"field\":\"lifecycle_stage\",\"note\":\"This is an employer-level annual posting, visible to every worker at the site while employed.\",\"basis\":\"Annual summary at the worksite.\"},{\"field\":\"phase\",\"note\":\"Ongoing annual posting.\",\"basis\":\"'annual summary form'\"},{\"field\":\"trigger_event\",\"note\":\"The posting is calendar-driven.\",\"basis\":\"Annual form.\"},{\"field\":\"location_basis\",\"note\":\"Posted at the physical CA workplace.\",\"basis\":\"DIR intro: posting 'in an area frequented by employees'.\"},{\"field\":\"effective_from\",\"note\":\"Page date used; the regulation's effective date is not in the source.\",\"basis\":\"Earliest date the source supports.\"}],\"risk_rubric\":{\"penalty_severity\":2,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"Cal/OSHA citations are possible on inspection. The penalty is not stated in the sources. It does not block start.\"},\"relations\":[],\"field_confidence\":[{\"field\":\"applicability\",\"confidence\":0.6},{\"field\":\"recurrence\",\"confidence\":0.7},{\"field\":\"kind\",\"confidence\":0.7}],\"open_questions\":[\"What are the posting window dates for the 300A? They are not in the sources.\",\"Are any industries exempt? Not in the sources.\",\"Does the 11-employee count cover all locations or CA only?\"]},{\"key\":\"us.ca.notices-posters.paid-sick-leave.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Post the California paid sick leave poster (Lab. Code 247)\",\"summary\":\"Post the DIR paid sick leave poster explaining entitlement and usage. Versions are available in Spanish, Korean, Tagalog, Simplified Chinese and Vietnamese.\",\"action_type\":\"display_poster\",\"action_spec_json\":\"{\\\"poster_ref\\\":\\\"DIR Paid Sick Leave poster (Lab. Code 247)\\\",\\\"physical_display\\\":true,\\\"electronic_allowed\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worksite\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":null,\"forms\":[],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row6\",\"quote\":\"Provides information about paid sick leave entitlement and usage\",\"locator\":\"Lab. Code 247 (DIR Workplace Postings, 'Paid sick leave')\"},{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"all employers must meet workplace posting obligations\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"In California, all employers must meet workplace posting obligations\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"responsible_party\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"requires employers to post information related to wages, hours and working conditions\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"location_basis\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"in an area frequented by employees where it may be easily read during the workday\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p3\",\"quote\":\"March 2025\",\"locator\":\"DIR Workplace Postings, page date\"}],\"interpretation_notes\":[{\"field\":\"applicability\",\"note\":\"The row has no 'Who Must Post' entry. All CA employers are assumed, based on the page's general statement.\",\"basis\":\"Row6 lacks a coverage column value.\"},{\"field\":\"lifecycle_stage\",\"note\":\"The posting is continuous and gates the worker from the first day at a CA worksite.\",\"basis\":\"Standard poster treatment.\"},{\"field\":\"phase\",\"note\":\"day_one: the posting must be up when the worker starts.\",\"basis\":\"No deadline in the source.\"},{\"field\":\"trigger_event\",\"note\":\"Triggered by the worker's first day at the site.\",\"basis\":\"Inference.\"},{\"field\":\"timing\",\"note\":\"Due on or before the first workday; the source states no deadline.\",\"basis\":\"Inference.\"},{\"field\":\"action_spec\",\"note\":\"The source does not address electronic posting or remote workers.\",\"basis\":\"Silence.\"},{\"field\":\"effective_from\",\"note\":\"Page date used; the statute's date is not in the source.\",\"basis\":\"Earliest supported date.\"}],\"risk_rubric\":{\"penalty_severity\":2,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"medium\",\"rationale\":\"Paid sick leave is actively enforced by the Labor Commissioner. The posting penalty is not in the sources.\"},\"relations\":[],\"field_confidence\":[{\"field\":\"applicability\",\"confidence\":0.75}],\"open_questions\":[]},{\"key\":\"us.ca.notices-posters.payday-notice.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Post the payday notice (Lab. Code 207)\",\"summary\":\"Post a notice stating the regular paydays and the time and place of payment. An employer-developed notice is permitted.\",\"action_type\":\"display_poster\",\"action_spec_json\":\"{\\\"poster_ref\\\":\\\"Payday notice: regular paydays, time and place of payment (Lab. Code 207); employer-developed notice permitted\\\",\\\"physical_display\\\":true,\\\"electronic_allowed\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worksite\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":null,\"forms\":[],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row7\",\"quote\":\"Must specify the regular paydays and the time and place of payment\",\"locator\":\"Lab. Code 207 (DIR Workplace Postings, 'Payday notice')\"},{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row7\",\"quote\":\"An employer-developed notice is permitted\",\"locator\":\"Lab. Code 207\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row7\",\"quote\":\"All employers\",\"locator\":\"Lab. Code 207 (Who Must Post)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"requires employers to post information related to wages, hours and working conditions\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"location_basis\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"in an area frequented by employees where it may be easily read during the workday\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p3\",\"quote\":\"March 2025\",\"locator\":\"DIR Workplace Postings, page date\"}],\"interpretation_notes\":[{\"field\":\"lifecycle_stage\",\"note\":\"The posting is continuous and gates the worker from the first day at a CA worksite.\",\"basis\":\"Standard poster treatment.\"},{\"field\":\"phase\",\"note\":\"day_one.\",\"basis\":\"No deadline in the source.\"},{\"field\":\"trigger_event\",\"note\":\"Triggered by the worker's first day at the site.\",\"basis\":\"Inference.\"},{\"field\":\"timing\",\"note\":\"Due on or before the first workday.\",\"basis\":\"Inference.\"},{\"field\":\"effective_from\",\"note\":\"Page date used.\",\"basis\":\"Earliest supported date.\"}],\"risk_rubric\":{\"penalty_severity\":2,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"Wage-posting duty. The penalty is not in the sources.\"},\"relations\":[],\"field_confidence\":[],\"open_questions\":[\"The payday schedule changes when pay frequency changes. Should a mover update be modelled?\"]},{\"key\":\"us.ca.notices-posters.workers-comp-injury-notice.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Post 'Notice to employees: injuries caused by work' (8 CCR 9881)\",\"summary\":\"Post the notice advising employees of workers' compensation benefits. Use either the DWC-approved notice or the downloadable DWC version. Claims administrators can supply printed copies.\",\"action_type\":\"display_poster\",\"action_spec_json\":\"{\\\"poster_ref\\\":\\\"DWC Notice to employees: injuries caused by work (8 CCR 9881), DWC-approved or downloaded version\\\",\\\"physical_display\\\":true,\\\"electronic_allowed\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worksite\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":null,\"forms\":[],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row12\",\"quote\":\"Advises employees of workers' compensation benefits\",\"locator\":\"8 CCR 9881 (DIR Workplace Postings, 'Notice to employees -- injuries caused by work')\"},{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row12\",\"quote\":\"send it to the DWC administrative director for review and approval or they may download and use this version\",\"locator\":\"8 CCR 9881\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row12\",\"quote\":\"All employers\",\"locator\":\"8 CCR 9881 (Who Must Post)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row12\",\"quote\":\"Claims administrators and employers need to revise the notice they are currently using\",\"locator\":\"8 CCR 9881\"},{\"field\":\"location_basis\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"in an area frequented by employees where it may be easily read during the workday\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p3\",\"quote\":\"March 2025\",\"locator\":\"DIR Workplace Postings, page date\"}],\"interpretation_notes\":[{\"field\":\"responsible_party\",\"note\":\"The employer is responsible for posting. Claims administrators only supply or revise the notice, so they are not listed.\",\"basis\":\"Row12 wording.\"},{\"field\":\"lifecycle_stage\",\"note\":\"The posting is continuous and gates the worker from the first day at a CA worksite.\",\"basis\":\"Standard poster treatment.\"},{\"field\":\"phase\",\"note\":\"day_one.\",\"basis\":\"No deadline in the source.\"},{\"field\":\"trigger_event\",\"note\":\"Triggered by the worker's first day at the site.\",\"basis\":\"Inference.\"},{\"field\":\"timing\",\"note\":\"Due on or before the first workday.\",\"basis\":\"Inference.\"},{\"field\":\"effective_from\",\"note\":\"Page date used.\",\"basis\":\"Earliest supported date.\"}],\"risk_rubric\":{\"penalty_severity\":2,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"medium\",\"rationale\":\"Workers' comp notice failures can affect claim handling. The penalty is not in the sources.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.ca.notices-posters.workers-comp-carrier-coverage.joiner\",\"rationale\":\"Companion workers' comp posting; often a combined poster.\"}],\"field_confidence\":[],\"open_questions\":[]},{\"key\":\"us.ca.notices-posters.workers-comp-carrier-coverage.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Post notice of workers' compensation carrier and coverage (Lab. Code 3550)\",\"summary\":\"Post a notice naming the employer's current workers' comp insurance carrier, or stating that the employer is self-insured. The notice is obtained from the carrier.\",\"action_type\":\"display_poster\",\"action_spec_json\":\"{\\\"poster_ref\\\":\\\"Notice of workers' compensation carrier and coverage (Lab. Code 3550), obtained from carrier\\\",\\\"physical_display\\\":true,\\\"electronic_allowed\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worksite\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":null,\"forms\":[],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row13\",\"quote\":\"States the name of the employer's current compensation insurance carrier, or the fact that the employer is self-insured\",\"locator\":\"Lab. Code 3550 (DIR Workplace Postings, 'Notice of workers' compensation carrier and coverage')\"},{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"all employers must meet workplace posting obligations\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row13\",\"quote\":\"All employers\",\"locator\":\"Lab. Code 3550 (Who Must Post)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row13\",\"quote\":\"Obtained from the employer's workers' compensation insurance carrier\",\"locator\":\"Lab. Code 3550\"},{\"field\":\"location_basis\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p1\",\"quote\":\"in an area frequented by employees where it may be easily read during the workday\",\"locator\":\"DIR Workplace Postings, intro\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p3\",\"quote\":\"March 2025\",\"locator\":\"DIR Workplace Postings, page date\"}],\"interpretation_notes\":[{\"field\":\"responsible_party\",\"note\":\"The employer posts; the carrier only supplies the notice.\",\"basis\":\"Row13 wording.\"},{\"field\":\"lifecycle_stage\",\"note\":\"The posting is continuous and gates the worker from the first day at a CA worksite.\",\"basis\":\"Standard poster treatment.\"},{\"field\":\"phase\",\"note\":\"day_one.\",\"basis\":\"No deadline in the source.\"},{\"field\":\"trigger_event\",\"note\":\"Triggered by the worker's first day at the site.\",\"basis\":\"Inference.\"},{\"field\":\"timing\",\"note\":\"Due on or before the first workday.\",\"basis\":\"Inference.\"},{\"field\":\"effective_from\",\"note\":\"Page date used.\",\"basis\":\"Earliest supported date.\"}],\"risk_rubric\":{\"penalty_severity\":2,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"medium\",\"rationale\":\"Coverage notice; must be kept current when the carrier changes. The penalty is not in the sources.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.ca.notices-posters.workers-comp-injury-notice.joiner\",\"rationale\":\"Companion workers' comp posting.\"}],\"field_confidence\":[],\"open_questions\":[\"When the carrier changes, the notice must name the 'current' carrier. Should an employer-level update event be modelled?\"]},{\"key\":\"us.ca.notices-posters.crd-pregnancy-disability-leave.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Employers of 5–49: post the CRD pregnancy disability leave notice (CRD-E09P)\",\"summary\":\"Employers of five to 49 employees post the CRD notice 'Your Rights and Obligations as a Pregnant Employee' (CRD-E09P-ENG). CRD offers it in English, Chinese, Korean, Spanish, Tagalog and Vietnamese.\",\"action_type\":\"display_poster\",\"action_spec_json\":\"{\\\"poster_ref\\\":\\\"CRD-E09P-ENG Your Rights and Obligations as a Pregnant Employee (2 CCR 7291.16(d))\\\",\\\"physical_display\\\":true,\\\"electronic_allowed\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]},{\\\"between\\\":[\\\"employer.headcount_total\\\",5,49]}]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worksite\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":null,\"forms\":[{\"form_id\":\"CRD-E09P-ENG\",\"title\":\"Your Rights and Obligations as a Pregnant Employee\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p2\",\"quote\":\"other state and federal agencies have posting obligations\",\"locator\":\"DIR Workplace Postings, other agencies\"},{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row23\",\"quote\":\"Title 2, California Code of Regulations section 7291.16(d)\",\"locator\":\"2 CCR 7291.16(d)\"},{\"field\":\"forms\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row23\",\"quote\":\"Reference notice CRD-E09P-ENG\",\"locator\":\"2 CCR 7291.16(d)\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row23\",\"quote\":\"Employers of five to 49 employees\",\"locator\":\"2 CCR 7291.16(d) (Who Must Post)\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p3\",\"quote\":\"March 2025\",\"locator\":\"DIR Workplace Postings, page date\"}],\"interpretation_notes\":[{\"field\":\"applicability\",\"note\":\"Headcount is counted as total employees across all locations. The source does not say whether out-of-state employees count.\",\"basis\":\"'Employers of five to 49 employees'\"},{\"field\":\"responsible_party\",\"note\":\"Employer, as the regulated party.\",\"basis\":\"The row addresses 'Employers'.\"},{\"field\":\"location_basis\",\"note\":\"Posted at the CA worksite. CRD does not state a posting location in these sources.\",\"basis\":\"Inference.\"},{\"field\":\"lifecycle_stage\",\"note\":\"The posting is continuous and gates the worker from the first day at a CA worksite.\",\"basis\":\"Standard poster treatment.\"},{\"field\":\"phase\",\"note\":\"day_one.\",\"basis\":\"No deadline in the source.\"},{\"field\":\"trigger_event\",\"note\":\"Triggered by the worker's first day at the site.\",\"basis\":\"Inference.\"},{\"field\":\"timing\",\"note\":\"Due on or before the first workday.\",\"basis\":\"Inference.\"},{\"field\":\"effective_from\",\"note\":\"Page date used.\",\"basis\":\"Earliest supported date.\"}],\"risk_rubric\":{\"penalty_severity\":2,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"medium\",\"rationale\":\"FEHA-related notice; posting failures can feature in leave litigation. The penalty is not in the sources.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.ca.notices-posters.crd-cfra-pdl.joiner\",\"rationale\":\"Covers the 50+ employer and public-agency band for the same subject.\"}],\"field_confidence\":[{\"field\":\"applicability\",\"confidence\":0.7}],\"open_questions\":[\"Does the headcount include employees outside CA?\"]},{\"key\":\"us.ca.notices-posters.crd-cfra-pdl.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Employers of 50+ and public agencies: post the CRD CFRA and pregnancy disability leave notice (CRD-100-21)\",\"summary\":\"Employers with 50 or more employees, and all public agencies, post the CRD notice 'Family Care and Medical Leave (CFRA Leave) and Pregnancy Disability Leave' (CRD-100-21ENG). CRD offers it in English, Chinese, Korean, Spanish, Tagalog and Vietnamese.\",\"action_type\":\"display_poster\",\"action_spec_json\":\"{\\\"poster_ref\\\":\\\"CRD-100-21ENG Family Care and Medical Leave (CFRA) and Pregnancy Disability Leave (2 CCR 7297.9, 7291.16(e))\\\",\\\"physical_display\\\":true,\\\"electronic_allowed\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]},{\\\"or\\\":[{\\\"gte\\\":[\\\"employer.headcount_total\\\",50]},{\\\"eq\\\":[\\\"employer.is_public_entity\\\",true]}]}]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worksite\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":null,\"forms\":[{\"form_id\":\"CRD-100-21ENG\",\"title\":\"Family Care and Medical Leave (CFRA Leave) and Pregnancy Disability Leave\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p2\",\"quote\":\"other state and federal agencies have posting obligations\",\"locator\":\"DIR Workplace Postings, other agencies\"},{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row24\",\"quote\":\"Title 2, California Code of Regulations sections 7297.9 and 7291.16(e)\",\"locator\":\"2 CCR 7297.9, 7291.16(e)\"},{\"field\":\"forms\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row24\",\"quote\":\"Reference notice CRD-100-21ENG\",\"locator\":\"2 CCR 7297.9\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row24\",\"quote\":\"All employers with 50 or more employees and all public agencies\",\"locator\":\"2 CCR 7297.9 (Who Must Post)\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p3\",\"quote\":\"March 2025\",\"locator\":\"DIR Workplace Postings, page date\"}],\"interpretation_notes\":[{\"field\":\"applicability\",\"note\":\"The 50-employee threshold is drafted as the DIR page states it. The CRD library also lists an 'Expanded CFRA Overview' poster, which suggests coverage may have changed. A reviewer must verify the threshold.\",\"basis\":\"src_ca_crd_posters, node expanded-cfra-overview\"},{\"field\":\"responsible_party\",\"note\":\"Employer.\",\"basis\":\"The row addresses employers and public agencies.\"},{\"field\":\"location_basis\",\"note\":\"Posted at the CA worksite.\",\"basis\":\"Inference.\"},{\"field\":\"lifecycle_stage\",\"note\":\"The posting is continuous and gates the worker from the first day at a CA worksite.\",\"basis\":\"Standard poster treatment.\"},{\"field\":\"phase\",\"note\":\"day_one.\",\"basis\":\"No deadline in the source.\"},{\"field\":\"trigger_event\",\"note\":\"Triggered by the worker's first day at the site.\",\"basis\":\"Inference.\"},{\"field\":\"timing\",\"note\":\"Due on or before the first workday.\",\"basis\":\"Inference.\"},{\"field\":\"effective_from\",\"note\":\"Page date used.\",\"basis\":\"Earliest supported date.\"}],\"risk_rubric\":{\"penalty_severity\":2,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"medium\",\"rationale\":\"Leave-rights notice that is relevant in CFRA claims. The penalty is not in the sources.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.ca.notices-posters.crd-pregnancy-disability-leave.joiner\",\"rationale\":\"Covers the 5–49 employer band for the same subject.\"}],\"field_confidence\":[{\"field\":\"applicability\",\"confidence\":0.5}],\"open_questions\":[\"Is the 50-employee threshold current, given the 'Expanded CFRA Overview' poster? If CFRA now covers smaller employers, the two PDL records may need restructuring.\",\"A public agency with 5–49 employees matches both PDL records. Should it post both, or only CRD-100-21?\"]},{\"key\":\"us.ca.notices-posters.edd-de1857a.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Post EDD 'Notice to employees' on UI, disability and paid family leave benefits (DE 1857A)\",\"summary\":\"Post the EDD notice DE 1857A advising employees of potential unemployment insurance, disability insurance and paid family leave benefits. Available in English, Spanish, Vietnamese and Chinese.\",\"action_type\":\"display_poster\",\"action_spec_json\":\"{\\\"poster_ref\\\":\\\"EDD DE 1857A Notice to employees (UI, DI, PFL)\\\",\\\"physical_display\\\":true,\\\"electronic_allowed\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worksite\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":null,\"forms\":[{\"form_id\":\"DE 1857A\",\"title\":\"Notice to employees\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p2\",\"quote\":\"other state and federal agencies have posting obligations\",\"locator\":\"DIR Workplace Postings, other agencies\"},{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row25\",\"quote\":\"Advises employees of potential unemployment insurance, disability insurance and paid family leave insurance benefits\",\"locator\":\"EDD DE 1857A (DIR Workplace Postings, 'Notice to employees')\"},{\"field\":\"forms\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row25\",\"quote\":\"reference number DE 1857A\",\"locator\":\"EDD DE 1857A\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row25\",\"quote\":\"All employers\",\"locator\":\"EDD DE 1857A (Who Must Post)\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p3\",\"quote\":\"March 2025\",\"locator\":\"DIR Workplace Postings, page date\"}],\"interpretation_notes\":[{\"field\":\"responsible_party\",\"note\":\"Employer.\",\"basis\":\"'All employers'\"},{\"field\":\"location_basis\",\"note\":\"Posted at the CA worksite; the statutory basis is not in the source.\",\"basis\":\"Inference.\"},{\"field\":\"lifecycle_stage\",\"note\":\"The posting is continuous and gates the worker from the first day at a CA worksite.\",\"basis\":\"Standard poster treatment.\"},{\"field\":\"phase\",\"note\":\"day_one.\",\"basis\":\"No deadline in the source.\"},{\"field\":\"trigger_event\",\"note\":\"Triggered by the worker's first day at the site.\",\"basis\":\"Inference.\"},{\"field\":\"timing\",\"note\":\"Due on or before the first workday.\",\"basis\":\"Inference.\"},{\"field\":\"effective_from\",\"note\":\"Page date used.\",\"basis\":\"Earliest supported date.\"}],\"risk_rubric\":{\"penalty_severity\":1,\"enforcement\":\"low\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"Benefits information poster. No penalty is stated in the sources.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.ca.notices-posters.edd-de1857d.joiner\",\"rationale\":\"Companion EDD posting.\"}],\"field_confidence\":[],\"open_questions\":[\"The statutory or regulatory citation for DE 1857A is not in the sources.\"]},{\"key\":\"us.ca.notices-posters.edd-de1857d.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Post EDD 'Notice to employees: unemployment insurance benefits' (DE 1857D)\",\"summary\":\"Post the EDD notice DE 1857D on unemployment insurance benefits. Available in English, Spanish, Vietnamese and Chinese.\",\"action_type\":\"display_poster\",\"action_spec_json\":\"{\\\"poster_ref\\\":\\\"EDD DE 1857D Notice to employees: unemployment insurance benefits\\\",\\\"physical_display\\\":true,\\\"electronic_allowed\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worksite\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":null,\"forms\":[{\"form_id\":\"DE 1857D\",\"title\":\"Notice to employees: unemployment insurance benefits\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p2\",\"quote\":\"other state and federal agencies have posting obligations\",\"locator\":\"DIR Workplace Postings, other agencies\"},{\"field\":\"action_spec\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row26\",\"quote\":\"Notice to employees: unemployment insurance benefits\",\"locator\":\"EDD DE 1857D\"},{\"field\":\"forms\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row26\",\"quote\":\"reference number DE 1857D\",\"locator\":\"EDD DE 1857D\"},{\"field\":\"applicability\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/row26\",\"quote\":\"All employers\",\"locator\":\"EDD DE 1857D (Who Must Post)\"},{\"field\":\"effective_from\",\"source_id\":\"src_ca_dir_postings\",\"node_path\":\"workplace-postings/p3\",\"quote\":\"March 2025\",\"locator\":\"DIR Workplace Postings, page date\"}],\"interpretation_notes\":[{\"field\":\"action_spec\",\"note\":\"Treated as a worksite posting because it appears in the postings table. Whether it must instead be handed to separating employees is not stated.\",\"basis\":\"Row26 gives only a title and a reference number.\"},{\"field\":\"responsible_party\",\"note\":\"Employer.\",\"basis\":\"'All employers'\"},{\"field\":\"location_basis\",\"note\":\"Posted at the CA worksite.\",\"basis\":\"Inference.\"},{\"field\":\"lifecycle_stage\",\"note\":\"The posting is continuous and gates the worker from the first day at a CA worksite.\",\"basis\":\"Standard poster treatment.\"},{\"field\":\"phase\",\"note\":\"day_one.\",\"basis\":\"No deadline in the source.\"},{\"field\":\"trigger_event\",\"note\":\"Triggered by the worker's first day at the site.\",\"basis\":\"Inference.\"},{\"field\":\"timing\",\"note\":\"Due on or before the first workday.\",\"basis\":\"Inference.\"},{\"field\":\"effective_from\",\"note\":\"Page date used.\",\"basis\":\"Earliest supported date.\"}],\"risk_rubric\":{\"penalty_severity\":1,\"enforcement\":\"low\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"Benefits information poster. No penalty is stated in the sources.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.ca.notices-posters.edd-de1857a.joiner\",\"rationale\":\"Companion EDD posting.\"}],\"field_confidence\":[{\"field\":\"action_spec\",\"confidence\":0.6}],\"open_questions\":[\"Is DE 1857D a worksite poster, or a notice distributed at separation (which would make it a leaver record)?\"]},{\"key\":\"us.ca.notices-posters.crd-sexual-harassment-information.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"notices_posters\",\"title\":\"Distribute the CRD sexual harassment poster or fact sheet to employees\",\"summary\":\"CRD states that either its Sexual Harassment poster or its fact sheet can be distributed to employees to meet legal requirements. Available in English, Chinese, Korean, Punjabi, Spanish, Tagalog and Vietnamese.\",\"action_type\":\"deliver_notice\",\"action_spec_json\":\"{\\\"content_ref\\\":\\\"CRD Sexual Harassment poster or CRD Sexual Harassment fact sheet\\\",\\\"delivery_methods\\\":[\\\"paper\\\"],\\\"acknowledgment_required\\\":false}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"initial_period\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"eq\\\":[\\\"worker.classification\\\",\\\"employee\\\"]},{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us_ca\\\"]}]}\",\"location_basis\":[\"worksite\"],\"attaches_to\":\"worker\",\"responsible_party\":[\"employer\"],\"timing\":null,\"recurrence_json\":null,\"evidence\":null,\"forms\":[],\"penalty\":null,\"effective_from\":\"2025-03-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_ca_crd_posters\",\"node_path\":\"posters-guides-and-fact-sheets/sexual-harassment/p1\",\"quote\":\"Either the poster or the fact sheet can be distributed to employees to meet legal requirements\",\"locator\":\"CRD Posters, Guides and Fact Sheets: Sexual Harassment\"},{\"field\":\"action_spec\",\"source_id\":\"src_ca_crd_posters\",\"node_path\":\"posters-guides-and-fact-sheets/sexual-harassment/p1\",\"quote\":\"can be distributed to employees\",\"locator\":\"CRD Posters, Guides and Fact Sheets: Sexual Harassment\"}],\"interpretation_notes\":[{\"field\":\"kind\",\"note\":\"An obligation is inferred from 'to meet legal requirements'. The underlying statute is not in the sources.\",\"basis\":\"CRD library note.\"},{\"field\":\"applicability\",\"note\":\"The source does not state which employers are covered. All CA employers of employees are assumed.\",\"basis\":\"Silence.\"},{\"field\":\"responsible_party\",\"note\":\"Employer, because it distributes to its employees.\",\"basis\":\"'distributed to employees'\"},{\"field\":\"location_basis\",\"note\":\"Tied to the CA worksite. Coverage of remote CA employees is unresolved.\",\"basis\":\"Inference.\"},{\"field\":\"lifecycle_stage\",\"note\":\"Assumed to be given to new hires.\",\"basis\":\"Distribution to employees; timing is not stated.\"},{\"field\":\"phase\",\"note\":\"initial_period, pending the statutory timing.\",\"basis\":\"Inference.\"},{\"field\":\"trigger_event\",\"note\":\"Triggered by the worker's start.\",\"basis\":\"Inference.\"},{\"field\":\"effective_from\",\"note\":\"The CRD source is undated. The DIR page date is used as a placeholder.\",\"basis\":\"No date in the CRD source.\"}],\"risk_rubric\":{\"penalty_severity\":2,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"high\",\"rationale\":\"Harassment-prevention compliance is frequently raised in FEHA litigation. The penalty is not in the sources.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.ca.notices-posters.crd-discrimination-harassment.joiner\",\"rationale\":\"Separate distribution duty alongside the CRD discrimination and harassment poster.\"}],\"field_confidence\":[{\"field\":\"kind\",\"confidence\":0.6},{\"field\":\"applicability\",\"confidence\":0.5},{\"field\":\"phase\",\"confidence\":0.4},{\"field\":\"effective_from\",\"confidence\":0.3}],\"open_questions\":[\"What is the statutory basis, coverage and timing of the distribution duty? These are needed before this record leaves Draft.\",\"Is electronic distribution permitted?\"]}],\"proposed_facts\":[{\"fact_key\":\"employer.headcount_prior_year\",\"family\":\"employer\",\"type\":\"number\",\"description\":\"Maximum number of employees the employer had at any time during the previous calendar year.\",\"allowed_values\":[],\"rationale\":\"Cal/OSHA 300A posting applies to 'Employers with 11 or more employees in the previous year'. Current headcount_total is only a stand-in.\"}],\"agencies_named\":[{\"name\":\"California Department of Industrial Relations (DIR)\",\"url\":null,\"why\":\"Publishes the workplace posting list and requires wage, hour and working-condition postings.\"},{\"name\":\"California Labor Commissioner (DLSE)\",\"url\":null,\"why\":\"Provides the annual Know Your Rights notice templates.\"},{\"name\":\"Cal/OSHA\",\"url\":null,\"why\":\"Administers the Form 300A annual summary and safety postings.\"},{\"name\":\"DIR Division of Workers' Compensation (DWC)\",\"url\":null,\"why\":\"Approves the 'injuries caused by work' notice (8 CCR 9881).\"},{\"name\":\"California Civil Rights Department (CRD)\",\"url\":null,\"why\":\"Issues the PDL and CFRA notices and the sexual harassment poster or fact sheet.\"},{\"name\":\"California Employment Development Department (EDD)\",\"url\":null,\"why\":\"Issues the DE 1857A and DE 1857D notices.\"}],\"notes\":\"Recurrence now uses the {\\\"rule\\\": RRULE} shape. Existing records were checked against the sources and none were contradicted (transgender poster mandatory 2018-01-01 matches). Federal posters on the DIR page (EEO, FLSA WH 1088, EPPA WH 1462, FMLA WH 1420) belong to auth_us and were not drafted here. Not drafted for lack of source detail: (1) CRD 'Survivors of Violence and Family Members of Victims Right to Leave and Accommodations' notice — CRD lists it, but coverage and timing are not stated; (2) SB 294 new-hire delivery and emergency-contact provisions; (3) Cal/OSHA 300/301 logs, which are recordkeeping and outside this domain. No no_requirement record was drafted: the sources are silent on electronic posting rather than clearly excluding it. electronic_allowed is false on all posters pending review. Open across all poster records: how to handle remote CA workers and agency workers placed at client sites. No penalties appear in the sources, so penalty is null throughout.\"}",
+    "json": {
+      "requirements": [
+        {
+          "key": "us.ca.notices-posters.workplace-know-your-rights.ongoing",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Provide the annual California Workplace Know Your Rights notice (SB 294)",
+          "summary": "Every employer must provide employees the Labor Commissioner's workplace rights notice on or before February 1, 2026, and each year after that. The Labor Commissioner's templates satisfy the law. Templates exist in English, Spanish, Chinese (simplified and traditional), Vietnamese, Korean, Tagalog, Hindi, Punjabi, Arabic and Urdu.",
+          "action_type": "deliver_notice",
+          "action_spec_json": "{\"content_ref\":\"Labor Commissioner 'California Workplace - Know Your Rights' notice template (current annual edition)\",\"delivery_methods\":[\"paper\",\"electronic\"],\"acknowledgment_required\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "ongoing",
+          "trigger_event": "schedule",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"eq\":[\"worker.classification\",\"employee\"]},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us_ca\"]}]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "worker",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "recurrence_date",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": "{\"rule\":\"FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1\"}",
+          "evidence": null,
+          "forms": [],
+          "penalty": null,
+          "effective_from": "2026-02-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row2",
+              "quote": "an employer must provide employees a required workplace rights notice",
+              "locator": "SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row2",
+              "quote": "The Labor Commissioner provides these templates that can be used and meet the requirements of the law",
+              "locator": "SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row2",
+              "quote": "an employer must provide employees",
+              "locator": "SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row2",
+              "quote": "All employers",
+              "locator": "SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights', Who Must Post)"
+            },
+            {
+              "field": "timing",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row2",
+              "quote": "On or before February 1, 2026, and each year after that",
+              "locator": "SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')"
+            },
+            {
+              "field": "recurrence",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row2",
+              "quote": "and each year after that",
+              "locator": "SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row2",
+              "quote": "On or before February 1, 2026",
+              "locator": "SB 294 (DIR Workplace Postings, 'California Workplace - Know Your Rights')"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "lifecycle_stage",
+              "note": "This is an annual notice to current employees, so it is modelled as an ongoing duty for each employed worker.",
+              "basis": "The source says 'provide employees' each year; it does not mention new hires."
+            },
+            {
+              "field": "phase",
+              "note": "Set to ongoing because the duty recurs annually while the worker is employed.",
+              "basis": "'each year after that'"
+            },
+            {
+              "field": "trigger_event",
+              "note": "The duty is driven by the calendar (February 1 each year), not by a worker event.",
+              "basis": "Date-based deadline in the source."
+            },
+            {
+              "field": "location_basis",
+              "note": "Remote CA employees are included because this is a notice provided to each employee, not a worksite posting.",
+              "basis": "The text says 'provide employees', not 'post'."
+            },
+            {
+              "field": "applicability",
+              "note": "Limited to employees because the text addresses 'employees'; contractors are excluded.",
+              "basis": "'provide employees a required workplace rights notice'"
+            },
+            {
+              "field": "action_spec",
+              "note": "The source does not state delivery methods. Paper and electronic are listed provisionally.",
+              "basis": "The source says only 'provide'."
+            },
+            {
+              "field": "effective_from",
+              "note": "Set to the first compliance deadline. The statute's own effective date is not in the source.",
+              "basis": "The source gives only the first due date."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 2,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "medium",
+            "rationale": "This is a new Labor Commissioner-enforced notice. The penalty amount is not in the sources. It is likely to draw scrutiny as a new requirement. It does not block start."
+          },
+          "relations": [],
+          "field_confidence": [
+            {
+              "field": "action_spec",
+              "confidence": 0.5
+            },
+            {
+              "field": "lifecycle_stage",
+              "confidence": 0.6
+            },
+            {
+              "field": "location_basis",
+              "confidence": 0.7
+            }
+          ],
+          "open_questions": [
+            "SB 294 may also require delivery to new hires and an emergency-contact designation. The sources do not cover these. Should a separate joiner record be drafted from the statute?",
+            "What delivery methods are permitted (paper, email, posting)?",
+            "Must the notice be given in the employee's language? Templates exist in 11 languages."
+          ]
+        },
+        {
+          "key": "us.ca.notices-posters.cal-osha-300a-summary.ongoing",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Post the Cal/OSHA Form 300A annual summary of injuries and illnesses",
+          "summary": "Employers with 11 or more employees in the previous year must post the Cal/OSHA Form 300A annual summary of work injuries and illnesses each year. Keeping the Form 300 log and Form 301 records is a recordkeeping duty and is not included here.",
+          "action_type": "display_poster",
+          "action_spec_json": "{\"poster_ref\":\"Cal/OSHA Form 300A annual summary of occupational injuries and illnesses (8 CCR 14300 et seq.)\",\"physical_display\":true,\"electronic_allowed\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "ongoing",
+          "trigger_event": "schedule",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]},{\"gte\":[\"employer.headcount_total\",11]}]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worksite",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": null,
+          "recurrence_json": "{\"rule\":\"FREQ=YEARLY\"}",
+          "evidence": null,
+          "forms": [
+            {
+              "form_id": "Cal/OSHA 300A",
+              "title": "Annual summary of occupational injuries and illnesses",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "Additional posting requirements apply to some workplaces",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row16",
+              "quote": "form 300A is the annual summary form",
+              "locator": "8 CCR 14300 et seq. (DIR Workplace Postings, 'Log and summary of occupational injuries and illnesses')"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row16",
+              "quote": "form 300A is the annual summary form",
+              "locator": "8 CCR 14300 et seq."
+            },
+            {
+              "field": "recurrence",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row16",
+              "quote": "annual summary form",
+              "locator": "8 CCR 14300 et seq."
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row16",
+              "quote": "Employers with 11 or more employees in the previous year",
+              "locator": "8 CCR 14300 et seq. (Who Must Post)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "requires employers to post information related to wages, hours and working conditions",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p3",
+              "quote": "March 2025",
+              "locator": "DIR Workplace Postings, page date"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "kind",
+              "note": "The row lists the 300, 301 and 300A forms under postings. Only the 300A summary is treated as the posted item; the 300 and 301 forms are logs.",
+              "basis": "Row16 calls the 300A 'the annual summary form'."
+            },
+            {
+              "field": "applicability",
+              "note": "The text sets a prior-year headcount, which the dictionary lacks. Current total headcount is used as a stand-in, and employer.headcount_prior_year is proposed.",
+              "basis": "'11 or more employees in the previous year'"
+            },
+            {
+              "field": "timing",
+              "note": "The source does not state the posting window, so timing is left null.",
+              "basis": "Row16 is silent on dates."
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "This is an employer-level annual posting, visible to every worker at the site while employed.",
+              "basis": "Annual summary at the worksite."
+            },
+            {
+              "field": "phase",
+              "note": "Ongoing annual posting.",
+              "basis": "'annual summary form'"
+            },
+            {
+              "field": "trigger_event",
+              "note": "The posting is calendar-driven.",
+              "basis": "Annual form."
+            },
+            {
+              "field": "location_basis",
+              "note": "Posted at the physical CA workplace.",
+              "basis": "DIR intro: posting 'in an area frequented by employees'."
+            },
+            {
+              "field": "effective_from",
+              "note": "Page date used; the regulation's effective date is not in the source.",
+              "basis": "Earliest date the source supports."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 2,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "Cal/OSHA citations are possible on inspection. The penalty is not stated in the sources. It does not block start."
+          },
+          "relations": [],
+          "field_confidence": [
+            {
+              "field": "applicability",
+              "confidence": 0.6
+            },
+            {
+              "field": "recurrence",
+              "confidence": 0.7
+            },
+            {
+              "field": "kind",
+              "confidence": 0.7
+            }
+          ],
+          "open_questions": [
+            "What are the posting window dates for the 300A? They are not in the sources.",
+            "Are any industries exempt? Not in the sources.",
+            "Does the 11-employee count cover all locations or CA only?"
+          ]
+        },
+        {
+          "key": "us.ca.notices-posters.paid-sick-leave.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Post the California paid sick leave poster (Lab. Code 247)",
+          "summary": "Post the DIR paid sick leave poster explaining entitlement and usage. Versions are available in Spanish, Korean, Tagalog, Simplified Chinese and Vietnamese.",
+          "action_type": "display_poster",
+          "action_spec_json": "{\"poster_ref\":\"DIR Paid Sick Leave poster (Lab. Code 247)\",\"physical_display\":true,\"electronic_allowed\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worksite",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row6",
+              "quote": "Provides information about paid sick leave entitlement and usage",
+              "locator": "Lab. Code 247 (DIR Workplace Postings, 'Paid sick leave')"
+            },
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "all employers must meet workplace posting obligations",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "In California, all employers must meet workplace posting obligations",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "requires employers to post information related to wages, hours and working conditions",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "location_basis",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "in an area frequented by employees where it may be easily read during the workday",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p3",
+              "quote": "March 2025",
+              "locator": "DIR Workplace Postings, page date"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "applicability",
+              "note": "The row has no 'Who Must Post' entry. All CA employers are assumed, based on the page's general statement.",
+              "basis": "Row6 lacks a coverage column value."
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "The posting is continuous and gates the worker from the first day at a CA worksite.",
+              "basis": "Standard poster treatment."
+            },
+            {
+              "field": "phase",
+              "note": "day_one: the posting must be up when the worker starts.",
+              "basis": "No deadline in the source."
+            },
+            {
+              "field": "trigger_event",
+              "note": "Triggered by the worker's first day at the site.",
+              "basis": "Inference."
+            },
+            {
+              "field": "timing",
+              "note": "Due on or before the first workday; the source states no deadline.",
+              "basis": "Inference."
+            },
+            {
+              "field": "action_spec",
+              "note": "The source does not address electronic posting or remote workers.",
+              "basis": "Silence."
+            },
+            {
+              "field": "effective_from",
+              "note": "Page date used; the statute's date is not in the source.",
+              "basis": "Earliest supported date."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 2,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "medium",
+            "rationale": "Paid sick leave is actively enforced by the Labor Commissioner. The posting penalty is not in the sources."
+          },
+          "relations": [],
+          "field_confidence": [
+            {
+              "field": "applicability",
+              "confidence": 0.75
+            }
+          ],
+          "open_questions": []
+        },
+        {
+          "key": "us.ca.notices-posters.payday-notice.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Post the payday notice (Lab. Code 207)",
+          "summary": "Post a notice stating the regular paydays and the time and place of payment. An employer-developed notice is permitted.",
+          "action_type": "display_poster",
+          "action_spec_json": "{\"poster_ref\":\"Payday notice: regular paydays, time and place of payment (Lab. Code 207); employer-developed notice permitted\",\"physical_display\":true,\"electronic_allowed\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worksite",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row7",
+              "quote": "Must specify the regular paydays and the time and place of payment",
+              "locator": "Lab. Code 207 (DIR Workplace Postings, 'Payday notice')"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row7",
+              "quote": "An employer-developed notice is permitted",
+              "locator": "Lab. Code 207"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row7",
+              "quote": "All employers",
+              "locator": "Lab. Code 207 (Who Must Post)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "requires employers to post information related to wages, hours and working conditions",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "location_basis",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "in an area frequented by employees where it may be easily read during the workday",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p3",
+              "quote": "March 2025",
+              "locator": "DIR Workplace Postings, page date"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "lifecycle_stage",
+              "note": "The posting is continuous and gates the worker from the first day at a CA worksite.",
+              "basis": "Standard poster treatment."
+            },
+            {
+              "field": "phase",
+              "note": "day_one.",
+              "basis": "No deadline in the source."
+            },
+            {
+              "field": "trigger_event",
+              "note": "Triggered by the worker's first day at the site.",
+              "basis": "Inference."
+            },
+            {
+              "field": "timing",
+              "note": "Due on or before the first workday.",
+              "basis": "Inference."
+            },
+            {
+              "field": "effective_from",
+              "note": "Page date used.",
+              "basis": "Earliest supported date."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 2,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "Wage-posting duty. The penalty is not in the sources."
+          },
+          "relations": [],
+          "field_confidence": [],
+          "open_questions": [
+            "The payday schedule changes when pay frequency changes. Should a mover update be modelled?"
+          ]
+        },
+        {
+          "key": "us.ca.notices-posters.workers-comp-injury-notice.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Post 'Notice to employees: injuries caused by work' (8 CCR 9881)",
+          "summary": "Post the notice advising employees of workers' compensation benefits. Use either the DWC-approved notice or the downloadable DWC version. Claims administrators can supply printed copies.",
+          "action_type": "display_poster",
+          "action_spec_json": "{\"poster_ref\":\"DWC Notice to employees: injuries caused by work (8 CCR 9881), DWC-approved or downloaded version\",\"physical_display\":true,\"electronic_allowed\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worksite",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row12",
+              "quote": "Advises employees of workers' compensation benefits",
+              "locator": "8 CCR 9881 (DIR Workplace Postings, 'Notice to employees -- injuries caused by work')"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row12",
+              "quote": "send it to the DWC administrative director for review and approval or they may download and use this version",
+              "locator": "8 CCR 9881"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row12",
+              "quote": "All employers",
+              "locator": "8 CCR 9881 (Who Must Post)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row12",
+              "quote": "Claims administrators and employers need to revise the notice they are currently using",
+              "locator": "8 CCR 9881"
+            },
+            {
+              "field": "location_basis",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "in an area frequented by employees where it may be easily read during the workday",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p3",
+              "quote": "March 2025",
+              "locator": "DIR Workplace Postings, page date"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "responsible_party",
+              "note": "The employer is responsible for posting. Claims administrators only supply or revise the notice, so they are not listed.",
+              "basis": "Row12 wording."
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "The posting is continuous and gates the worker from the first day at a CA worksite.",
+              "basis": "Standard poster treatment."
+            },
+            {
+              "field": "phase",
+              "note": "day_one.",
+              "basis": "No deadline in the source."
+            },
+            {
+              "field": "trigger_event",
+              "note": "Triggered by the worker's first day at the site.",
+              "basis": "Inference."
+            },
+            {
+              "field": "timing",
+              "note": "Due on or before the first workday.",
+              "basis": "Inference."
+            },
+            {
+              "field": "effective_from",
+              "note": "Page date used.",
+              "basis": "Earliest supported date."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 2,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "medium",
+            "rationale": "Workers' comp notice failures can affect claim handling. The penalty is not in the sources."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.ca.notices-posters.workers-comp-carrier-coverage.joiner",
+              "rationale": "Companion workers' comp posting; often a combined poster."
+            }
+          ],
+          "field_confidence": [],
+          "open_questions": []
+        },
+        {
+          "key": "us.ca.notices-posters.workers-comp-carrier-coverage.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Post notice of workers' compensation carrier and coverage (Lab. Code 3550)",
+          "summary": "Post a notice naming the employer's current workers' comp insurance carrier, or stating that the employer is self-insured. The notice is obtained from the carrier.",
+          "action_type": "display_poster",
+          "action_spec_json": "{\"poster_ref\":\"Notice of workers' compensation carrier and coverage (Lab. Code 3550), obtained from carrier\",\"physical_display\":true,\"electronic_allowed\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worksite",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row13",
+              "quote": "States the name of the employer's current compensation insurance carrier, or the fact that the employer is self-insured",
+              "locator": "Lab. Code 3550 (DIR Workplace Postings, 'Notice of workers' compensation carrier and coverage')"
+            },
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "all employers must meet workplace posting obligations",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row13",
+              "quote": "All employers",
+              "locator": "Lab. Code 3550 (Who Must Post)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row13",
+              "quote": "Obtained from the employer's workers' compensation insurance carrier",
+              "locator": "Lab. Code 3550"
+            },
+            {
+              "field": "location_basis",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p1",
+              "quote": "in an area frequented by employees where it may be easily read during the workday",
+              "locator": "DIR Workplace Postings, intro"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p3",
+              "quote": "March 2025",
+              "locator": "DIR Workplace Postings, page date"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "responsible_party",
+              "note": "The employer posts; the carrier only supplies the notice.",
+              "basis": "Row13 wording."
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "The posting is continuous and gates the worker from the first day at a CA worksite.",
+              "basis": "Standard poster treatment."
+            },
+            {
+              "field": "phase",
+              "note": "day_one.",
+              "basis": "No deadline in the source."
+            },
+            {
+              "field": "trigger_event",
+              "note": "Triggered by the worker's first day at the site.",
+              "basis": "Inference."
+            },
+            {
+              "field": "timing",
+              "note": "Due on or before the first workday.",
+              "basis": "Inference."
+            },
+            {
+              "field": "effective_from",
+              "note": "Page date used.",
+              "basis": "Earliest supported date."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 2,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "medium",
+            "rationale": "Coverage notice; must be kept current when the carrier changes. The penalty is not in the sources."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.ca.notices-posters.workers-comp-injury-notice.joiner",
+              "rationale": "Companion workers' comp posting."
+            }
+          ],
+          "field_confidence": [],
+          "open_questions": [
+            "When the carrier changes, the notice must name the 'current' carrier. Should an employer-level update event be modelled?"
+          ]
+        },
+        {
+          "key": "us.ca.notices-posters.crd-pregnancy-disability-leave.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Employers of 5–49: post the CRD pregnancy disability leave notice (CRD-E09P)",
+          "summary": "Employers of five to 49 employees post the CRD notice 'Your Rights and Obligations as a Pregnant Employee' (CRD-E09P-ENG). CRD offers it in English, Chinese, Korean, Spanish, Tagalog and Vietnamese.",
+          "action_type": "display_poster",
+          "action_spec_json": "{\"poster_ref\":\"CRD-E09P-ENG Your Rights and Obligations as a Pregnant Employee (2 CCR 7291.16(d))\",\"physical_display\":true,\"electronic_allowed\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]},{\"between\":[\"employer.headcount_total\",5,49]}]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worksite",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [
+            {
+              "form_id": "CRD-E09P-ENG",
+              "title": "Your Rights and Obligations as a Pregnant Employee",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p2",
+              "quote": "other state and federal agencies have posting obligations",
+              "locator": "DIR Workplace Postings, other agencies"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row23",
+              "quote": "Title 2, California Code of Regulations section 7291.16(d)",
+              "locator": "2 CCR 7291.16(d)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row23",
+              "quote": "Reference notice CRD-E09P-ENG",
+              "locator": "2 CCR 7291.16(d)"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row23",
+              "quote": "Employers of five to 49 employees",
+              "locator": "2 CCR 7291.16(d) (Who Must Post)"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p3",
+              "quote": "March 2025",
+              "locator": "DIR Workplace Postings, page date"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "applicability",
+              "note": "Headcount is counted as total employees across all locations. The source does not say whether out-of-state employees count.",
+              "basis": "'Employers of five to 49 employees'"
+            },
+            {
+              "field": "responsible_party",
+              "note": "Employer, as the regulated party.",
+              "basis": "The row addresses 'Employers'."
+            },
+            {
+              "field": "location_basis",
+              "note": "Posted at the CA worksite. CRD does not state a posting location in these sources.",
+              "basis": "Inference."
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "The posting is continuous and gates the worker from the first day at a CA worksite.",
+              "basis": "Standard poster treatment."
+            },
+            {
+              "field": "phase",
+              "note": "day_one.",
+              "basis": "No deadline in the source."
+            },
+            {
+              "field": "trigger_event",
+              "note": "Triggered by the worker's first day at the site.",
+              "basis": "Inference."
+            },
+            {
+              "field": "timing",
+              "note": "Due on or before the first workday.",
+              "basis": "Inference."
+            },
+            {
+              "field": "effective_from",
+              "note": "Page date used.",
+              "basis": "Earliest supported date."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 2,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "medium",
+            "rationale": "FEHA-related notice; posting failures can feature in leave litigation. The penalty is not in the sources."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.ca.notices-posters.crd-cfra-pdl.joiner",
+              "rationale": "Covers the 50+ employer and public-agency band for the same subject."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "applicability",
+              "confidence": 0.7
+            }
+          ],
+          "open_questions": [
+            "Does the headcount include employees outside CA?"
+          ]
+        },
+        {
+          "key": "us.ca.notices-posters.crd-cfra-pdl.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Employers of 50+ and public agencies: post the CRD CFRA and pregnancy disability leave notice (CRD-100-21)",
+          "summary": "Employers with 50 or more employees, and all public agencies, post the CRD notice 'Family Care and Medical Leave (CFRA Leave) and Pregnancy Disability Leave' (CRD-100-21ENG). CRD offers it in English, Chinese, Korean, Spanish, Tagalog and Vietnamese.",
+          "action_type": "display_poster",
+          "action_spec_json": "{\"poster_ref\":\"CRD-100-21ENG Family Care and Medical Leave (CFRA) and Pregnancy Disability Leave (2 CCR 7297.9, 7291.16(e))\",\"physical_display\":true,\"electronic_allowed\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]},{\"or\":[{\"gte\":[\"employer.headcount_total\",50]},{\"eq\":[\"employer.is_public_entity\",true]}]}]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worksite",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [
+            {
+              "form_id": "CRD-100-21ENG",
+              "title": "Family Care and Medical Leave (CFRA Leave) and Pregnancy Disability Leave",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p2",
+              "quote": "other state and federal agencies have posting obligations",
+              "locator": "DIR Workplace Postings, other agencies"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row24",
+              "quote": "Title 2, California Code of Regulations sections 7297.9 and 7291.16(e)",
+              "locator": "2 CCR 7297.9, 7291.16(e)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row24",
+              "quote": "Reference notice CRD-100-21ENG",
+              "locator": "2 CCR 7297.9"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row24",
+              "quote": "All employers with 50 or more employees and all public agencies",
+              "locator": "2 CCR 7297.9 (Who Must Post)"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p3",
+              "quote": "March 2025",
+              "locator": "DIR Workplace Postings, page date"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "applicability",
+              "note": "The 50-employee threshold is drafted as the DIR page states it. The CRD library also lists an 'Expanded CFRA Overview' poster, which suggests coverage may have changed. A reviewer must verify the threshold.",
+              "basis": "src_ca_crd_posters, node expanded-cfra-overview"
+            },
+            {
+              "field": "responsible_party",
+              "note": "Employer.",
+              "basis": "The row addresses employers and public agencies."
+            },
+            {
+              "field": "location_basis",
+              "note": "Posted at the CA worksite.",
+              "basis": "Inference."
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "The posting is continuous and gates the worker from the first day at a CA worksite.",
+              "basis": "Standard poster treatment."
+            },
+            {
+              "field": "phase",
+              "note": "day_one.",
+              "basis": "No deadline in the source."
+            },
+            {
+              "field": "trigger_event",
+              "note": "Triggered by the worker's first day at the site.",
+              "basis": "Inference."
+            },
+            {
+              "field": "timing",
+              "note": "Due on or before the first workday.",
+              "basis": "Inference."
+            },
+            {
+              "field": "effective_from",
+              "note": "Page date used.",
+              "basis": "Earliest supported date."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 2,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "medium",
+            "rationale": "Leave-rights notice that is relevant in CFRA claims. The penalty is not in the sources."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.ca.notices-posters.crd-pregnancy-disability-leave.joiner",
+              "rationale": "Covers the 5–49 employer band for the same subject."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "applicability",
+              "confidence": 0.5
+            }
+          ],
+          "open_questions": [
+            "Is the 50-employee threshold current, given the 'Expanded CFRA Overview' poster? If CFRA now covers smaller employers, the two PDL records may need restructuring.",
+            "A public agency with 5–49 employees matches both PDL records. Should it post both, or only CRD-100-21?"
+          ]
+        },
+        {
+          "key": "us.ca.notices-posters.edd-de1857a.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Post EDD 'Notice to employees' on UI, disability and paid family leave benefits (DE 1857A)",
+          "summary": "Post the EDD notice DE 1857A advising employees of potential unemployment insurance, disability insurance and paid family leave benefits. Available in English, Spanish, Vietnamese and Chinese.",
+          "action_type": "display_poster",
+          "action_spec_json": "{\"poster_ref\":\"EDD DE 1857A Notice to employees (UI, DI, PFL)\",\"physical_display\":true,\"electronic_allowed\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worksite",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [
+            {
+              "form_id": "DE 1857A",
+              "title": "Notice to employees",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p2",
+              "quote": "other state and federal agencies have posting obligations",
+              "locator": "DIR Workplace Postings, other agencies"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row25",
+              "quote": "Advises employees of potential unemployment insurance, disability insurance and paid family leave insurance benefits",
+              "locator": "EDD DE 1857A (DIR Workplace Postings, 'Notice to employees')"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row25",
+              "quote": "reference number DE 1857A",
+              "locator": "EDD DE 1857A"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row25",
+              "quote": "All employers",
+              "locator": "EDD DE 1857A (Who Must Post)"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p3",
+              "quote": "March 2025",
+              "locator": "DIR Workplace Postings, page date"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "responsible_party",
+              "note": "Employer.",
+              "basis": "'All employers'"
+            },
+            {
+              "field": "location_basis",
+              "note": "Posted at the CA worksite; the statutory basis is not in the source.",
+              "basis": "Inference."
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "The posting is continuous and gates the worker from the first day at a CA worksite.",
+              "basis": "Standard poster treatment."
+            },
+            {
+              "field": "phase",
+              "note": "day_one.",
+              "basis": "No deadline in the source."
+            },
+            {
+              "field": "trigger_event",
+              "note": "Triggered by the worker's first day at the site.",
+              "basis": "Inference."
+            },
+            {
+              "field": "timing",
+              "note": "Due on or before the first workday.",
+              "basis": "Inference."
+            },
+            {
+              "field": "effective_from",
+              "note": "Page date used.",
+              "basis": "Earliest supported date."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 1,
+            "enforcement": "low",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "Benefits information poster. No penalty is stated in the sources."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.ca.notices-posters.edd-de1857d.joiner",
+              "rationale": "Companion EDD posting."
+            }
+          ],
+          "field_confidence": [],
+          "open_questions": [
+            "The statutory or regulatory citation for DE 1857A is not in the sources."
+          ]
+        },
+        {
+          "key": "us.ca.notices-posters.edd-de1857d.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Post EDD 'Notice to employees: unemployment insurance benefits' (DE 1857D)",
+          "summary": "Post the EDD notice DE 1857D on unemployment insurance benefits. Available in English, Spanish, Vietnamese and Chinese.",
+          "action_type": "display_poster",
+          "action_spec_json": "{\"poster_ref\":\"EDD DE 1857D Notice to employees: unemployment insurance benefits\",\"physical_display\":true,\"electronic_allowed\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worksite",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [
+            {
+              "form_id": "DE 1857D",
+              "title": "Notice to employees: unemployment insurance benefits",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p2",
+              "quote": "other state and federal agencies have posting obligations",
+              "locator": "DIR Workplace Postings, other agencies"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row26",
+              "quote": "Notice to employees: unemployment insurance benefits",
+              "locator": "EDD DE 1857D"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row26",
+              "quote": "reference number DE 1857D",
+              "locator": "EDD DE 1857D"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/row26",
+              "quote": "All employers",
+              "locator": "EDD DE 1857D (Who Must Post)"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_ca_dir_postings",
+              "node_path": "workplace-postings/p3",
+              "quote": "March 2025",
+              "locator": "DIR Workplace Postings, page date"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "action_spec",
+              "note": "Treated as a worksite posting because it appears in the postings table. Whether it must instead be handed to separating employees is not stated.",
+              "basis": "Row26 gives only a title and a reference number."
+            },
+            {
+              "field": "responsible_party",
+              "note": "Employer.",
+              "basis": "'All employers'"
+            },
+            {
+              "field": "location_basis",
+              "note": "Posted at the CA worksite.",
+              "basis": "Inference."
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "The posting is continuous and gates the worker from the first day at a CA worksite.",
+              "basis": "Standard poster treatment."
+            },
+            {
+              "field": "phase",
+              "note": "day_one.",
+              "basis": "No deadline in the source."
+            },
+            {
+              "field": "trigger_event",
+              "note": "Triggered by the worker's first day at the site.",
+              "basis": "Inference."
+            },
+            {
+              "field": "timing",
+              "note": "Due on or before the first workday.",
+              "basis": "Inference."
+            },
+            {
+              "field": "effective_from",
+              "note": "Page date used.",
+              "basis": "Earliest supported date."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 1,
+            "enforcement": "low",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "Benefits information poster. No penalty is stated in the sources."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.ca.notices-posters.edd-de1857a.joiner",
+              "rationale": "Companion EDD posting."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "action_spec",
+              "confidence": 0.6
+            }
+          ],
+          "open_questions": [
+            "Is DE 1857D a worksite poster, or a notice distributed at separation (which would make it a leaver record)?"
+          ]
+        },
+        {
+          "key": "us.ca.notices-posters.crd-sexual-harassment-information.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "notices_posters",
+          "title": "Distribute the CRD sexual harassment poster or fact sheet to employees",
+          "summary": "CRD states that either its Sexual Harassment poster or its fact sheet can be distributed to employees to meet legal requirements. Available in English, Chinese, Korean, Punjabi, Spanish, Tagalog and Vietnamese.",
+          "action_type": "deliver_notice",
+          "action_spec_json": "{\"content_ref\":\"CRD Sexual Harassment poster or CRD Sexual Harassment fact sheet\",\"delivery_methods\":[\"paper\"],\"acknowledgment_required\":false}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "initial_period",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"eq\":[\"worker.classification\",\"employee\"]},{\"within_authority\":[\"worksite.authorities\",\"auth_us_ca\"]}]}",
+          "location_basis": [
+            "worksite"
+          ],
+          "attaches_to": "worker",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": null,
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [],
+          "penalty": null,
+          "effective_from": "2025-03-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_ca_crd_posters",
+              "node_path": "posters-guides-and-fact-sheets/sexual-harassment/p1",
+              "quote": "Either the poster or the fact sheet can be distributed to employees to meet legal requirements",
+              "locator": "CRD Posters, Guides and Fact Sheets: Sexual Harassment"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_ca_crd_posters",
+              "node_path": "posters-guides-and-fact-sheets/sexual-harassment/p1",
+              "quote": "can be distributed to employees",
+              "locator": "CRD Posters, Guides and Fact Sheets: Sexual Harassment"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "kind",
+              "note": "An obligation is inferred from 'to meet legal requirements'. The underlying statute is not in the sources.",
+              "basis": "CRD library note."
+            },
+            {
+              "field": "applicability",
+              "note": "The source does not state which employers are covered. All CA employers of employees are assumed.",
+              "basis": "Silence."
+            },
+            {
+              "field": "responsible_party",
+              "note": "Employer, because it distributes to its employees.",
+              "basis": "'distributed to employees'"
+            },
+            {
+              "field": "location_basis",
+              "note": "Tied to the CA worksite. Coverage of remote CA employees is unresolved.",
+              "basis": "Inference."
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "Assumed to be given to new hires.",
+              "basis": "Distribution to employees; timing is not stated."
+            },
+            {
+              "field": "phase",
+              "note": "initial_period, pending the statutory timing.",
+              "basis": "Inference."
+            },
+            {
+              "field": "trigger_event",
+              "note": "Triggered by the worker's start.",
+              "basis": "Inference."
+            },
+            {
+              "field": "effective_from",
+              "note": "The CRD source is undated. The DIR page date is used as a placeholder.",
+              "basis": "No date in the CRD source."
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 2,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "high",
+            "rationale": "Harassment-prevention compliance is frequently raised in FEHA litigation. The penalty is not in the sources."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.ca.notices-posters.crd-discrimination-harassment.joiner",
+              "rationale": "Separate distribution duty alongside the CRD discrimination and harassment poster."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "kind",
+              "confidence": 0.6
+            },
+            {
+              "field": "applicability",
+              "confidence": 0.5
+            },
+            {
+              "field": "phase",
+              "confidence": 0.4
+            },
+            {
+              "field": "effective_from",
+              "confidence": 0.3
+            }
+          ],
+          "open_questions": [
+            "What is the statutory basis, coverage and timing of the distribution duty? These are needed before this record leaves Draft.",
+            "Is electronic distribution permitted?"
+          ]
+        }
+      ],
+      "proposed_facts": [
+        {
+          "fact_key": "employer.headcount_prior_year",
+          "family": "employer",
+          "type": "number",
+          "description": "Maximum number of employees the employer had at any time during the previous calendar year.",
+          "allowed_values": [],
+          "rationale": "Cal/OSHA 300A posting applies to 'Employers with 11 or more employees in the previous year'. Current headcount_total is only a stand-in."
+        }
+      ],
+      "agencies_named": [
+        {
+          "name": "California Department of Industrial Relations (DIR)",
+          "url": null,
+          "why": "Publishes the workplace posting list and requires wage, hour and working-condition postings."
+        },
+        {
+          "name": "California Labor Commissioner (DLSE)",
+          "url": null,
+          "why": "Provides the annual Know Your Rights notice templates."
+        },
+        {
+          "name": "Cal/OSHA",
+          "url": null,
+          "why": "Administers the Form 300A annual summary and safety postings."
+        },
+        {
+          "name": "DIR Division of Workers' Compensation (DWC)",
+          "url": null,
+          "why": "Approves the 'injuries caused by work' notice (8 CCR 9881)."
+        },
+        {
+          "name": "California Civil Rights Department (CRD)",
+          "url": null,
+          "why": "Issues the PDL and CFRA notices and the sexual harassment poster or fact sheet."
+        },
+        {
+          "name": "California Employment Development Department (EDD)",
+          "url": null,
+          "why": "Issues the DE 1857A and DE 1857D notices."
+        }
+      ],
+      "notes": "Recurrence now uses the {\"rule\": RRULE} shape. Existing records were checked against the sources and none were contradicted (transgender poster mandatory 2018-01-01 matches). Federal posters on the DIR page (EEO, FLSA WH 1088, EPPA WH 1462, FMLA WH 1420) belong to auth_us and were not drafted here. Not drafted for lack of source detail: (1) CRD 'Survivors of Violence and Family Members of Victims Right to Leave and Accommodations' notice — CRD lists it, but coverage and timing are not stated; (2) SB 294 new-hire delivery and emergency-contact provisions; (3) Cal/OSHA 300/301 logs, which are recordkeeping and outside this domain. No no_requirement record was drafted: the sources are silent on electronic posting rather than clearly excluding it. electronic_allowed is false on all posters pending review. Open across all poster records: how to handle remote CA workers and agency workers placed at client sites. No penalties appear in the sources, so penalty is null throughout."
+    },
+    "model": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 34174,
+    "output_tokens": 28225,
+    "cost_usd": 0.701196,
+    "latency_ms": 217995,
+    "request_hash": "55d098634a91ffd5f7844b7786971b4fe3509a47af4e4fe23496e2f68abb4fdb",
+    "replayed": false
+  }
+}

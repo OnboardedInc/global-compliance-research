@@ -10,7 +10,7 @@ import type { FactDictionary } from "../domain/Fact.ts";
 import type { ObligationDomain, RequirementContent } from "../domain/Requirement.ts";
 import type { NormalizedDoc, Source } from "../domain/Source.ts";
 
-export const PROMPT_VERSION = "extract@2026-12-01.1";
+export const PROMPT_VERSION = "extract@2026-12-01.2";
 
 const str = { type: "string" } as const;
 const strs = { type: "array", items: str } as const;
@@ -166,7 +166,8 @@ file_with_agency: {"agency":str,"filing_type":str,"data_elements":[str],"channel
 retain_record: {"what":str,"period":str,"anchor":str,"storage_rules"?:str}
 restrict: {"prohibited":str,"during_phase":[str],"exceptions"?:[str]}
 other: {"description":str}
-no_requirement records: action_type "other", action_spec {"description": "what was looked for"}.`;
+no_requirement records: action_type "other", action_spec {"description": "what was looked for"}.
+recurrence_json (null when the action happens once): {"rule":"every","every":{"value":24,"unit":"months"}} | {"rule":"annual","month":2,"day":1} (each year by Feb 1) | {"rule":"on_expiry"} (when a document or credential lapses) | {"rule":"on_event","event":"<trigger event>"}`;
 
 const ENUMS = `lifecycle_stage: joiner | mover | leaver
 phase: pre_offer | offer | pre_start | day_one | initial_period | ongoing | change_event | separation | post_separation

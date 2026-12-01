@@ -183,6 +183,29 @@ export const canonicalField = (field: string) => {
   return OUTPUT_FIELD_ALIASES[base] ?? base;
 };
 
+/** Accept an iCalendar RRULE where the model writes one, mapped to the record's recurrence shape. */
+export const normalizeRecurrence = (value: unknown): unknown => {
+  const r = value as { rule?: unknown } | undefined;
+  const text = typeof value === "string" ? value : typeof r?.rule === "string" && /FREQ=/i.test(r.rule) ? r.rule : undefined;
+  if (!text) return value;
+  const parts = Object.fromEntries(text.replace(/^RRULE:/i, "").split(";").map((kv) => kv.split("=") as [string, string]).map(([k, v]) => [k.toUpperCase(), v]));
+  const interval = Number(parts.INTERVAL ?? 1);
+  switch ((parts.FREQ ?? "").toUpperCase()) {
+    case "YEARLY":
+      return parts.BYMONTH && parts.BYMONTHDAY
+        ? { rule: "annual", month: Number(parts.BYMONTH), day: Number(parts.BYMONTHDAY) }
+        : { rule: "every", every: { value: interval, unit: "years" } };
+    case "MONTHLY":
+      return { rule: "every", every: { value: interval, unit: "months" } };
+    case "DAILY":
+      return { rule: "every", every: { value: interval, unit: "days" } };
+    case "WEEKLY":
+      return { rule: "every", every: { value: 7 * interval, unit: "days" } };
+    default:
+      return value;
+  }
+};
+
 export const convertDraft = (input: RawDraft, ctx: DraftContext): ConvertedDraft => {
   const raw: RawDraft = {
     ...input,
@@ -193,7 +216,9 @@ export const convertDraft = (input: RawDraft, ctx: DraftContext): ConvertedDraft
   const citations = verifyCitations(raw.citations, ctx.snapshots);
   const action_spec = parseJsonField(raw.action_spec_json, "action_spec_json", issues) ?? {};
   const applicability = (parseJsonField(raw.applicability_json, "applicability_json", issues) ?? { and: [] }) as Predicate;
-  const recurrence = parseJsonField(raw.recurrence_json, "recurrence_json", issues);
+  const recurrence = normalizeRecurrence(
+    raw.recurrence_json && /^\s*(RRULE:)?FREQ=/i.test(raw.recurrence_json) ? raw.recurrence_json.trim() : parseJsonField(raw.recurrence_json, "recurrence_json", issues),
+  );
   // Display rights travel with the record from the most restrictive cited source (GCL-DAT-03).
   const cited = [...new Set(citations.verified.map((c) => c.source_id))].map((id) => ctx.snapshots.get(id)!);
   const display_rights = cited.length
