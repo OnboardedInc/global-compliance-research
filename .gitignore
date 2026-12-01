@@ -3,6 +3,6 @@ node_modules/
 *.sqlite
 *.sqlite-*
 .env
-coverage/
+/coverage/
 .demo-data/
 *.bundle
