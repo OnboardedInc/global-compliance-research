@@ -268,12 +268,13 @@ export const COMMANDS: Record<string, Command> = {
   },
 
   "extract coverage": {
-    help: "Coverage mode: extract coverage <authority_id> <domain[,domain]> (needs OPENROUTER_API_KEY, or recorded fixtures)",
+    help: "Coverage mode: extract coverage <authority_id> <domain[,domain]> [--sources id,id] (needs a model key, or recorded fixtures)",
     run: (args) =>
       Effect.gen(function* () {
         const [authority, domains] = args.positional;
         if (!authority || !domains) return yield* Effect.fail(new Error("usage: extract coverage <authority_id> <domain[,domain]>"));
-        const { job, runs } = yield* extractCoverage(authority, domains.split(","));
+        const source_ids = typeof args.flags.sources === "string" ? args.flags.sources.split(",") : undefined;
+        const { job, runs } = yield* extractCoverage(authority, domains.split(","), { source_ids });
         out(args, { job, runs }, () => printJob(job, runs));
       }),
   },
