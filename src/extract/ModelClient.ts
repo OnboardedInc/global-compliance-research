@@ -117,23 +117,37 @@ export const makeAnthropicClient = (opts: { apiKey: string; baseURL?: string }):
                 { type: "web_fetch_20260209", name: "web_fetch", max_uses: req.web.max_uses, ...(req.web.allowed_domains ? { allowed_domains: req.web.allowed_domains } : {}) },
               ]
             : [];
-          const params = {
+          const build = (constrained: boolean) => ({
             model: req.config.model,
             max_tokens: req.config.max_tokens,
-            system: [{ type: "text", text: req.system, cache_control: { type: "ephemeral" } }],
+            system: [
+              { type: "text", text: req.system, cache_control: { type: "ephemeral" } },
+              // Without a grammar, the schema travels as instructions; the caller validates and retries.
+              ...(req.schema && !constrained
+                ? [{ type: "text", text: `Respond with one JSON object and nothing else. It must match this JSON Schema:\n${JSON.stringify(req.schema)}` }]
+                : []),
+            ],
             messages: [{ role: "user", content: req.user }],
             output_config: {
               effort: req.config.effort,
-              ...(req.schema ? { format: { type: "json_schema", schema: req.schema } } : {}),
+              ...(req.schema && constrained ? { format: { type: "json_schema", schema: req.schema } } : {}),
             },
             ...(tools.length ? { tools } : {}),
             // Server-side refusal fallback: a declined request is re-run on a fallback model in the same call.
             betas: ["server-side-fallback-2026-07-01"],
             fallbacks: "default",
-          };
+          });
           // Streaming keeps long extraction responses clear of HTTP timeouts.
-          const stream = client.beta.messages.stream(params as unknown as Parameters<typeof client.beta.messages.stream>[0]);
-          const message = await stream.finalMessage();
+          const send = (constrained: boolean) =>
+            client.beta.messages.stream(build(constrained) as unknown as Parameters<typeof client.beta.messages.stream>[0]).finalMessage();
+          let message: Awaited<ReturnType<typeof send>>;
+          try {
+            message = await send(true);
+          } catch (e) {
+            // Large schemas can exceed the structured-output grammar limit; fall back to schema-as-instructions.
+            if (req.schema && e instanceof Anthropic.BadRequestError && /grammar is too large/i.test(e.message)) message = await send(false);
+            else throw e;
+          }
           if (message.stop_reason === "refusal") throw new ModelError({ reason: "refusal", message: "The model declined this request." });
           if (message.stop_reason === "max_tokens") throw new ModelError({ reason: "truncated", message: `Output hit max_tokens (${req.config.max_tokens}).` });
           const text = message.content
