@@ -166,7 +166,29 @@ const parseJsonField = (value: string | null | undefined, path: string, issues: 
   }
 };
 
-export const convertDraft = (raw: RawDraft, ctx: DraftContext): ConvertedDraft => {
+/**
+ * The model answers in the output schema's field names (trigger_event,
+ * applicability_json...). Citations and notes name fields the same way, so
+ * map them back to the record's own field names before any check uses them.
+ */
+const OUTPUT_FIELD_ALIASES: Readonly<Record<string, string>> = {
+  trigger_event: "trigger",
+  trigger_changed_facts: "trigger",
+  applicability_json: "applicability",
+  action_spec_json: "action_spec",
+  recurrence_json: "recurrence",
+};
+export const canonicalField = (field: string) => {
+  const base = field.trim().replace(/^content\./, "").split(/[.[]/)[0]!;
+  return OUTPUT_FIELD_ALIASES[base] ?? base;
+};
+
+export const convertDraft = (input: RawDraft, ctx: DraftContext): ConvertedDraft => {
+  const raw: RawDraft = {
+    ...input,
+    citations: input.citations.map((c) => ({ ...c, field: canonicalField(c.field) })),
+    interpretation_notes: input.interpretation_notes.map((n) => ({ ...n, field: canonicalField(n.field) })),
+  };
   const issues: ValidationIssue[] = [];
   const citations = verifyCitations(raw.citations, ctx.snapshots);
   const action_spec = parseJsonField(raw.action_spec_json, "action_spec_json", issues) ?? {};
@@ -223,7 +245,7 @@ export const convertDraft = (raw: RawDraft, ctx: DraftContext): ConvertedDraft =
   const content = result.content;
   const field_confidence = Object.fromEntries(raw.field_confidence.map((f) => [f.field, Math.max(0, Math.min(1, f.confidence))]));
   return {
-    raw,
+    raw: input,
     content: issues.length === 0 ? content : undefined,
     issues,
     citations,

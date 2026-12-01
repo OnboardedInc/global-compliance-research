@@ -1,0 +1,2493 @@
+{
+  "request": {
+    "config": {
+      "label": "B",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 128000
+    },
+    "prompt_version": "extract@2026-12-01.1",
+    "system": "You draft records for Onboarded's Global Compliance Library: a machine-readable record of every requirement that gates a worker's joiner, mover or leaver journey. People review every draft before anyone relies on it. Your job is a faithful, well-cited first draft.\n\nWhat counts as a requirement: one obligation (something that must happen), one prohibition (something that must not happen, such as asking about criminal history before a conditional offer), or a \"no_requirement\" assertion (the sources show this authority has no rule of this kind for this domain). One action per record. When one provision sets two deadlines for two parts of an obligation, draft two records and link them with a \"related\" relation.\n\nCitations are the product. For every field that makes a legal claim (kind, action_spec, lifecycle_stage, phase, trigger, applicability, location_basis, responsible_party, timing, recurrence, evidence, languages, forms, penalty, effective_from), add a citation: the source_id, the node_path in square brackets before the text, the exact words copied from that node (a short span, verbatim, no ellipses), and a human locator such as \"8 CFR 274a.2(b)(1)(ii)\". Citations are checked by machine; a quote that does not appear verbatim in the named node is discarded and the field is flagged.\n\nKeep extraction separate from interpretation. When a field goes beyond what the text says (for example, deciding that \"employer\" includes staffing agencies, or choosing a fact to express a condition), add an interpretation note on that field saying what you inferred and why. Reviewers look at these first.\n\nEvery legal-claim field you fill needs one or the other: a citation to the words that state it, or an interpretation note. Sources rarely state lifecycle_stage, phase, trigger, location_basis, responsible_party or timing outright: for a poster, say, the text says \"must post\" but not when in a worker's lifecycle. Cite the words that support the field when they exist; otherwise add a one-line note for that field naming your inference and its basis (\"Posting is continuous; applies from the first hire at the worksite\"). A field with neither keeps the record at Draft.\n\nKeep records compact: plain values, short notes, no repetition across records. If the sources support more records than fit, draft the highest-risk ones and list the rest in notes.\n\nApplicability is a predicate over the Fact Dictionary, written as JSON in applicability_json. Use only the listed facts and operators. If the text depends on a fact the dictionary lacks, do not force a near match: add it to proposed_facts and use the closest honest predicate, with an interpretation note and an open question. {\"and\": []} means \"applies with no conditions\".\n\naction_spec_json is JSON matching the shape listed for the action_type.\n\nDates: effective_from is when the obligation took legal effect, if the sources say; otherwise the earliest date the sources support, with an interpretation note. Use YYYY-MM-DD.\n\nRisk rubric: penalty_severity 1-4 (4 = statutory damages, criminal exposure or loss of the right to employ), enforcement intensity, whether the worker can start work without it (blocks_start), and litigation exposure. Reviewers set the final risk tier; answer the rubric honestly.\n\nField confidence: give 0-1 for each field you are unsure about. Open questions: anything a reviewer must decide.\n\nIf the sources do not contain enough to draft a record, draft fewer records. Never fill a gap from memory without saying so in an interpretation note.\n\nMethod: start from the domain checklist. For each typical gate in the domain, search the sources for the governing text and draft a record if it exists, or a no_requirement record if the sources clearly show there is none for this authority. Then scan the sources for remaining duties.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "change_action": {
+                "type": "string",
+                "enum": [
+                  "new",
+                  "update",
+                  "retire",
+                  "unchanged"
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "obligation",
+                  "prohibition",
+                  "no_requirement"
+                ]
+              },
+              "obligation_domain": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "action_type": {
+                "type": "string"
+              },
+              "action_spec_json": {
+                "type": "string"
+              },
+              "lifecycle_stage": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "phase": {
+                "type": "string"
+              },
+              "trigger_event": {
+                "type": "string"
+              },
+              "trigger_changed_facts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "applicability_json": {
+                "type": "string"
+              },
+              "location_basis": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "attaches_to": {
+                "type": "string"
+              },
+              "responsible_party": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "timing": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "anchor": {
+                        "type": "string"
+                      },
+                      "offset": {
+                        "type": "integer"
+                      },
+                      "unit": {
+                        "type": "string"
+                      },
+                      "bound": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "anchor",
+                      "offset",
+                      "unit",
+                      "bound"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "recurrence_json": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidence": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "artifacts": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "retention_period": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "artifacts",
+                      "retention_period"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "forms": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "form_id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "edition": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "form_id",
+                    "title",
+                    "edition"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "penalty": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "citation_locator": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "severity": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "citation_locator",
+                      "severity"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "effective_from": {
+                "type": "string"
+              },
+              "effective_to": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "node_path": {
+                      "type": "string"
+                    },
+                    "quote": {
+                      "type": "string"
+                    },
+                    "locator": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "source_id",
+                    "node_path",
+                    "quote",
+                    "locator"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "interpretation_notes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    },
+                    "basis": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "note",
+                    "basis"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "risk_rubric": {
+                "type": "object",
+                "properties": {
+                  "penalty_severity": {
+                    "type": "integer"
+                  },
+                  "enforcement": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  },
+                  "blocks_start": {
+                    "type": "boolean"
+                  },
+                  "litigation_exposure": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "penalty_severity",
+                  "enforcement",
+                  "blocks_start",
+                  "litigation_exposure",
+                  "rationale"
+                ],
+                "additionalProperties": false
+              },
+              "relations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "key",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "field_confidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "confidence": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "open_questions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "key",
+              "change_action",
+              "kind",
+              "obligation_domain",
+              "title",
+              "summary",
+              "action_type",
+              "action_spec_json",
+              "lifecycle_stage",
+              "phase",
+              "trigger_event",
+              "trigger_changed_facts",
+              "applicability_json",
+              "location_basis",
+              "attaches_to",
+              "responsible_party",
+              "timing",
+              "recurrence_json",
+              "evidence",
+              "forms",
+              "penalty",
+              "effective_from",
+              "effective_to",
+              "citations",
+              "interpretation_notes",
+              "risk_rubric",
+              "relations",
+              "field_confidence",
+              "open_questions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "proposed_facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fact_key": {
+                "type": "string"
+              },
+              "family": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "allowed_values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rationale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "fact_key",
+              "family",
+              "type",
+              "description",
+              "allowed_values",
+              "rationale"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "agencies_named": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "url",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirements",
+        "proposed_facts",
+        "agencies_named",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "user_hash": "86f7cf72d6ead19a344a009812d0c121c548dd9b1c66eae8f6fe4baebf27215e"
+  },
+  "response": {
+    "text": "```json\n{\"requirements\":[{\"key\":\"us.fed.work-authorization.i9-section1.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"New hire completes Form I-9 Section 1 at time of hire\",\"summary\":\"The employer must ensure each new hire completes and signs Form I-9 Section 1 (Employee Information and Verification) at the time of hire. A preparer or translator may assist.\",\"action_type\":\"complete_form\",\"action_spec_json\":\"{\\\"form_ref\\\":\\\"Form I-9\\\",\\\"sections\\\":[{\\\"section\\\":\\\"Section 1 - Employee Information and Verification\\\",\\\"completed_by\\\":\\\"worker\\\"}],\\\"signature_rules\\\":\\\"Worker signs the attestation under penalty of perjury, by handwritten signature or by electronic signature meeting 8 CFR 274a.2(h). A preparer/translator may assist; they must read the form to the worker and the worker signs or marks it. For a minor under 18 who has no identity document, a parent or guardian completes Section 1 and writes 'minor under age 18' in the signature space.\\\"}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"worker\",\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":{\"artifacts\":[\"Form I-9 with Section 1 completed and signed by the worker\"],\"retention_period\":\"Later of 3 years after hire or 1 year after termination\"},\"forms\":[{\"form_id\":\"I-9\",\"title\":\"Employment Eligibility Verification\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/i/A]\",\"quote\":\"on the Form I-9 at the time of hire and signs the attestation with a handwritten or electronic signature\",\"locator\":\"8 CFR 274a.2(b)(1)(i)(A)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/i/A]\",\"quote\":\"The preparer or translator must read the Form I-9 to the individual\",\"locator\":\"8 CFR 274a.2(b)(1)(i)(A)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/3]\",\"quote\":\"The employer or recruiter or referrer for a fee and the individual must each complete an attestation on the Form I-9 under penalty of perjury.\",\"locator\":\"8 CFR 274a.2(a)(3)\"},{\"field\":\"timing\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/i/A]\",\"quote\":\"on the Form I-9 at the time of hire\",\"locator\":\"8 CFR 274a.2(b)(1)(i)(A)\"},{\"field\":\"phase\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/i/A]\",\"quote\":\"on the Form I-9 at the time of hire\",\"locator\":\"8 CFR 274a.2(b)(1)(i)(A)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/i]\",\"quote\":\"must ensure that the individual properly\",\"locator\":\"8 CFR 274a.2(b)(1)(i)\"},{\"field\":\"applicability\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a]\",\"quote\":\"when continuing to employ individuals in the United States\",\"locator\":\"8 CFR 274a.2(a)\"},{\"field\":\"forms\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/2]\",\"quote\":\"Form I-9, Employment Eligibility Verification Form, is used in complying with the requirements\",\"locator\":\"8 CFR 274a.2(a)(2)\"},{\"field\":\"evidence\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/2/i/A]\",\"quote\":\"In the case of an employer, three years after the date of the hire or one year after the date the individual\",\"locator\":\"8 CFR 274a.2(b)(2)(i)(A)\"}],\"interpretation_notes\":[{\"field\":\"timing\",\"note\":\"'At the time of hire' is read as no later than the first day of work. The sources do not define 'hire'; the definition is in 8 CFR 274a.1, which is not provided. From memory, USCIS allows Section 1 after offer acceptance and before start. This is not in the sources.\",\"basis\":\"8 CFR 274a.2(b)(1)(i)(A)\"},{\"field\":\"trigger\",\"note\":\"Anchored to work.started because the hire date is the first day of work.\",\"basis\":\"Inference from 'time of hire'\"},{\"field\":\"lifecycle_stage\",\"note\":\"A new hire is a joiner.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"'In the United States' is read as the place where work is performed: the worksite, or the remote location for remote workers.\",\"basis\":\"8 CFR 274a.2(a)\"},{\"field\":\"applicability\",\"note\":\"Contractors and volunteers are excluded because the rule covers hiring 'for employment'. Interns are kept in scope because paid interns are employees. The definitions are in 274a.1 (not provided).\",\"basis\":\"Inference; definitions absent from sources\"},{\"field\":\"responsible_party\",\"note\":\"A staffing agency that employs the worker is the 'employer'. 'Recruiter or referrer for a fee' is limited to agricultural associations, agricultural employers and farm labor contractors (274a.2(a)(1)).\",\"basis\":\"8 CFR 274a.2(a)(1)\"},{\"field\":\"effective_from\",\"note\":\"The sources give only the CFR edition date of 2025-01-01. The original effective date is not in the sources.\",\"basis\":\"Source edition metadata\"}],\"risk_rubric\":{\"penalty_severity\":3,\"enforcement\":\"high\",\"blocks_start\":true,\"litigation_exposure\":\"medium\",\"rationale\":\"This is an I-9 paperwork duty under INA 274A and is audited by DHS. It is due by the first day of work. Penalty amounts are not in the sources.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-section2.joiner\",\"rationale\":\"Section 2 completes the same Form I-9.\"}],\"field_confidence\":[{\"field\":\"timing\",\"confidence\":0.75},{\"field\":\"attaches_to\",\"confidence\":0.6},{\"field\":\"applicability\",\"confidence\":0.7}],\"open_questions\":[\"For staffing agencies, should the I-9 attach to the agency hire rather than to each placement? Later placements by the same agency are continuing employment.\"]},{\"key\":\"us.fed.work-authorization.i9-document-examination.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"Examine identity and work authorization documents within 3 business days of hire\",\"summary\":\"The worker presents original, unexpired List A, or List B plus List C, documents. The employer or its agent must examine them and confirm they appear genuine and relate to the worker within three business days of hire.\",\"action_type\":\"collect_document\",\"action_spec_json\":\"{\\\"acceptable_documents\\\":[{\\\"label\\\":\\\"List A (identity and employment authorization; one document)\\\",\\\"documents\\\":[\\\"U.S. passport\\\",\\\"Permanent Resident Card or Alien Registration Receipt Card (Form I-551)\\\",\\\"Foreign passport with temporary I-551 stamp or temporary I-551 printed notation on machine-readable immigrant visa\\\",\\\"Employment Authorization Document with photograph (Form I-766)\\\",\\\"Foreign passport with Form I-94/I-94A in same name bearing unexpired DHS endorsement of employer-specific employment-authorized status or parole\\\",\\\"FSM or RMI passport with Form I-94/I-94A showing Compact of Free Association admission\\\"]},{\\\"label\\\":\\\"List B (identity only, age 16+; present with a List C document)\\\",\\\"documents\\\":[\\\"State or outlying-possession driver's license or ID card (photo or identifying information)\\\",\\\"School ID card with photograph\\\",\\\"Voter's registration card\\\",\\\"U.S. military card or draft record\\\",\\\"Federal, state or local government ID card (photo or identifying information)\\\",\\\"Military dependent's ID card\\\",\\\"Native American tribal documents\\\",\\\"U.S. Coast Guard Merchant Mariner Card\\\",\\\"Canadian driver's license\\\"]},{\\\"label\\\":\\\"List B alternatives for under-18s unable to produce a List B document\\\",\\\"documents\\\":[\\\"School record or report card\\\",\\\"Clinic, doctor or hospital record\\\",\\\"Daycare or nursery school record\\\"]},{\\\"label\\\":\\\"List C (employment authorization only; present with a List B document)\\\",\\\"documents\\\":[\\\"Social Security card without employment restriction\\\",\\\"Department of State certification or report of birth (FS-545, DS-1350, FS-240)\\\",\\\"Original or certified birth certificate with official seal issued by a U.S. state, county, municipality or outlying possession\\\",\\\"Native American tribal document\\\",\\\"U.S. Citizen ID Card (Form I-197)\\\",\\\"Resident Citizen ID Card (Form I-179)\\\",\\\"DHS-issued employment authorization document\\\"]}],\\\"originals_required\\\":true,\\\"expiry_rules\\\":\\\"Only unexpired documents are acceptable. Record each document's ID number and expiration date. The employer must accept qualifying receipts (lost/stolen/damaged replacement receipt; I-94 with temporary I-551 stamp; refugee I-94) unless the worker indicates, or the employer knows, that the worker is unauthorized. Receipts are not accepted for employment under 3 business days. Minors and special-placement individuals without identity documents may use the 'minor under age 18' or 'special placement' procedure.\\\"}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"initial_period\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"employer\",\"worker\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":3,\"unit\":\"business_days\",\"bound\":\"within\"},\"recurrence_json\":null,\"evidence\":{\"artifacts\":[\"Document title, ID number and expiration date recorded in Form I-9 Section 2\",\"Optional document copies retained with the I-9 or the employee's records\"],\"retention_period\":\"Later of 3 years after hire or 1 year after termination\"},\"forms\":[{\"form_id\":\"I-9\",\"title\":\"Employment Eligibility Verification\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/3]\",\"quote\":\"an employer or recruiter or referrer for a fee must examine documents that evidence the identity and employment authorization of the individual\",\"locator\":\"8 CFR 274a.2(a)(3)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/ii/A]\",\"quote\":\"ensure that the documents presented appear to be genuine and to relate to the individual\",\"locator\":\"8 CFR 274a.2(b)(1)(ii)(A)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/v]\",\"quote\":\"an original document which establishes both employment authorization and identity, or an original document which establishes employment authorization and a separate original document which establishes identity\",\"locator\":\"8 CFR 274a.2(b)(1)(v)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/v]\",\"quote\":\"Only unexpired documents are acceptable.\",\"locator\":\"8 CFR 274a.2(b)(1)(v)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/v/A/1]\",\"quote\":\"A United States passport;\",\"locator\":\"8 CFR 274a.2(b)(1)(v)(A)(1)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vi]\",\"quote\":\"must accept a receipt for the application for a replacement document\",\"locator\":\"8 CFR 274a.2(b)(1)(vi)\"},{\"field\":\"timing\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/ii]\",\"quote\":\"must within three business days of the hire\",\"locator\":\"8 CFR 274a.2(b)(1)(ii)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/ii]\",\"quote\":\"an employer, his or her agent, or anyone acting directly or indirectly in the interest thereof\",\"locator\":\"8 CFR 274a.2(b)(1)(ii)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/i/B]\",\"quote\":\"Present to the employer or the recruiter or referrer for a fee documentation\",\"locator\":\"8 CFR 274a.2(b)(1)(i)(B)\"},{\"field\":\"applicability\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a]\",\"quote\":\"when continuing to employ individuals in the United States\",\"locator\":\"8 CFR 274a.2(a)\"},{\"field\":\"evidence\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/3]\",\"quote\":\"may, but is not required to, copy or make an electronic image of a document\",\"locator\":\"8 CFR 274a.2(b)(3)\"},{\"field\":\"forms\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/2]\",\"quote\":\"Form I-9 can be in paper or electronic format.\",\"locator\":\"8 CFR 274a.2(a)(2)\"}],\"interpretation_notes\":[{\"field\":\"action_spec\",\"note\":\"Two groups are omitted: CNMI transitional documents ((v)(D), limited to a two-year transition window) and the military ID (Armed Forces only). Remote examination under (b)(1)(ix) exists only if DHS authorizes it by Federal Register notice; whether it is currently available is not in the sources.\",\"basis\":\"8 CFR 274a.2(b)(1)(v)(A)(7), (v)(D), (ix)\"},{\"field\":\"timing\",\"note\":\"For employment under 3 business days, the deadline is at the time of hire; see the short-duration record. 'Hire' is not defined in the sources.\",\"basis\":\"8 CFR 274a.2(b)(1)(iii)\"},{\"field\":\"phase\",\"note\":\"The 3-business-day window after the start date is treated as the initial period.\",\"basis\":\"Inference from timing\"},{\"field\":\"trigger\",\"note\":\"Hire is equated with work starting.\",\"basis\":\"Inference\"},{\"field\":\"lifecycle_stage\",\"note\":\"Applies to new hires.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"'In the United States' is read as the place where work is performed.\",\"basis\":\"8 CFR 274a.2(a)\"},{\"field\":\"applicability\",\"note\":\"Not encoded: continuing-employment cases ((b)(1)(viii)) and rehires relying on a prior I-9 ((c)) are exempt. See the related records. Contractors and volunteers are excluded, as in the Section 1 record.\",\"basis\":\"8 CFR 274a.2(b)(1)(viii), (c)\"},{\"field\":\"effective_from\",\"note\":\"Only the CFR edition date (2025-01-01) is available.\",\"basis\":\"Source edition metadata\"}],\"risk_rubric\":{\"penalty_severity\":3,\"enforcement\":\"high\",\"blocks_start\":false,\"litigation_exposure\":\"medium\",\"rationale\":\"This is a core I-9 duty audited by DHS. Work may begin before the 3-day deadline. Over-documentation can also create INA 274B discrimination exposure (from memory; 274B is not in the sources).\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-section2.joiner\",\"rationale\":\"(b)(1)(ii) sets the same 3-business-day deadline for examination (A) and Section 2 (B).\"},{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-short-duration-hire.joiner\",\"rationale\":\"Alternative timing applies for employment under 3 business days.\"},{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-receipt-replacement.joiner\",\"rationale\":\"Follow-up applies when a receipt is accepted.\"}],\"field_confidence\":[{\"field\":\"action_spec\",\"confidence\":0.85},{\"field\":\"timing\",\"confidence\":0.85}],\"open_questions\":[\"Should the library model the DHS alternative (remote) examination procedure? Its current authorization is not in the sources.\"]},{\"key\":\"us.fed.work-authorization.i9-section2.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"Employer completes Form I-9 Section 2 within 3 business days of hire\",\"summary\":\"The employer or its agent completes Form I-9 Section 2 (Employer Review and Verification), records each document's ID number and expiration date, and signs the attestation within three business days of hire.\",\"action_type\":\"complete_form\",\"action_spec_json\":\"{\\\"form_ref\\\":\\\"Form I-9\\\",\\\"sections\\\":[{\\\"section\\\":\\\"Section 2 - Employer Review and Verification\\\",\\\"completed_by\\\":\\\"employer\\\"}],\\\"signature_rules\\\":\\\"Employer or agent signs the attestation under penalty of perjury, by handwritten signature or by electronic signature per 8 CFR 274a.2(i). Record each document's ID number and expiration date. For the minor or special-placement procedure, write 'minor under age 18' or 'special placement' under List B.\\\"}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"initial_period\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":3,\"unit\":\"business_days\",\"bound\":\"within\"},\"recurrence_json\":null,\"evidence\":{\"artifacts\":[\"Form I-9 with Section 2 completed and signed\"],\"retention_period\":\"Later of 3 years after hire or 1 year after termination\"},\"forms\":[{\"form_id\":\"I-9\",\"title\":\"Employment Eligibility Verification\",\"edition\":null}],\"penalty\":{\"text\":\"Failing to present a properly completed Form I-9 at inspection, including one with noncompliant electronic signatures, violates INA 274A(a)(1)(B). Penalty amounts are not in the sources.\",\"citation_locator\":\"8 CFR 274a.2(i)\",\"severity\":3},\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/ii/B]\",\"quote\":\"on the Form I-9 within three business days of the hire and sign the attestation with a handwritten signature or electronic signature\",\"locator\":\"8 CFR 274a.2(b)(1)(ii)(B)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/v]\",\"quote\":\"The identification number and expiration date (if any) of all documents must be noted in the appropriate space provided on the Form I-9.\",\"locator\":\"8 CFR 274a.2(b)(1)(v)\"},{\"field\":\"timing\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/ii/B]\",\"quote\":\"within three business days of the hire\",\"locator\":\"8 CFR 274a.2(b)(1)(ii)(B)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/ii]\",\"quote\":\"an employer, his or her agent, or anyone acting directly or indirectly in the interest thereof\",\"locator\":\"8 CFR 274a.2(b)(1)(ii)\"},{\"field\":\"applicability\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a]\",\"quote\":\"when continuing to employ individuals in the United States\",\"locator\":\"8 CFR 274a.2(a)\"},{\"field\":\"forms\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/2]\",\"quote\":\"Form I-9 can be in paper or electronic format.\",\"locator\":\"8 CFR 274a.2(a)(2)\"},{\"field\":\"evidence\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/2/i/A]\",\"quote\":\"In the case of an employer, three years after the date of the hire or one year after the date the individual\",\"locator\":\"8 CFR 274a.2(b)(2)(i)(A)\"},{\"field\":\"penalty\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/i]\",\"quote\":\"is in violation of section 274A(a)(1)(B) of the Act and 8 CFR 274a.2(b)(2)\",\"locator\":\"8 CFR 274a.2(i)\"}],\"interpretation_notes\":[{\"field\":\"penalty\",\"note\":\"The cited penalty text appears in the electronic-signature provision. It is the clearest statement in the sources that an improperly completed I-9 violates 274A(a)(1)(B). Fine amounts (8 CFR 274a.10) are not provided.\",\"basis\":\"8 CFR 274a.2(i), (h)(2)\"},{\"field\":\"phase\",\"note\":\"Within 3 business days after start, so treated as the initial period.\",\"basis\":\"Inference from timing\"},{\"field\":\"trigger\",\"note\":\"Hire is equated with work starting.\",\"basis\":\"Inference\"},{\"field\":\"lifecycle_stage\",\"note\":\"Applies to new hires.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"Place where work is performed in the U.S.\",\"basis\":\"8 CFR 274a.2(a)\"},{\"field\":\"effective_from\",\"note\":\"Only the CFR edition date is available.\",\"basis\":\"Source edition metadata\"}],\"risk_rubric\":{\"penalty_severity\":3,\"enforcement\":\"high\",\"blocks_start\":false,\"litigation_exposure\":\"medium\",\"rationale\":\"Civil paperwork violations under INA 274A; DHS conducts audits. Work may start before the deadline.\"},\"relations\":[{\"type\":\"depends_on\",\"key\":\"us.fed.work-authorization.i9-section1.joiner\",\"rationale\":\"Section 2 follows the worker's Section 1.\"},{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-document-examination.joiner\",\"rationale\":\"Same provision and same deadline.\"}],\"field_confidence\":[{\"field\":\"penalty\",\"confidence\":0.6}],\"open_questions\":[]},{\"key\":\"us.fed.work-authorization.i9-short-duration-hire.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"Employment under 3 business days: examine documents and complete Section 2 at time of hire, with no receipts\",\"summary\":\"When employment lasts less than three business days, document examination and Section 2 must be done at the time of hire, and receipts may not be accepted in place of documents.\",\"action_type\":\"complete_form\",\"action_spec_json\":\"{\\\"form_ref\\\":\\\"Form I-9\\\",\\\"sections\\\":[{\\\"section\\\":\\\"Section 2 - Employer Review and Verification (after physical examination of original documents)\\\",\\\"completed_by\\\":\\\"employer\\\"}],\\\"signature_rules\\\":\\\"Same as the standard Section 2. Receipts may not be accepted in lieu of required documents.\\\"}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]},{\\\"lt\\\":[\\\"placement.expected_duration_days\\\",3]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":null,\"evidence\":{\"artifacts\":[\"Form I-9 with Section 2 completed on the hire date\"],\"retention_period\":\"Later of 3 years after hire or 1 year after termination\"},\"forms\":[{\"form_id\":\"I-9\",\"title\":\"Employment Eligibility Verification\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/iii]\",\"quote\":\"An employer who hires an individual for employment for a duration of less than three business days must comply with paragraphs (b)(1)(ii)(A) and (b)(1)(ii)(B) of this section at the time of the hire.\",\"locator\":\"8 CFR 274a.2(b)(1)(iii)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/iii]\",\"quote\":\"An employer may not accept a receipt\",\"locator\":\"8 CFR 274a.2(b)(1)(iii)\"},{\"field\":\"timing\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/iii]\",\"quote\":\"at the time of the hire\",\"locator\":\"8 CFR 274a.2(b)(1)(iii)\"},{\"field\":\"applicability\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/iii]\",\"quote\":\"for a duration of less than three business days\",\"locator\":\"8 CFR 274a.2(b)(1)(iii)\"},{\"field\":\"forms\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/2]\",\"quote\":\"Form I-9 can be in paper or electronic format.\",\"locator\":\"8 CFR 274a.2(a)(2)\"},{\"field\":\"evidence\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/2/i/A]\",\"quote\":\"In the case of an employer, three years after the date of the hire or one year after the date the individual\",\"locator\":\"8 CFR 274a.2(b)(2)(i)(A)\"}],\"interpretation_notes\":[{\"field\":\"applicability\",\"note\":\"The source threshold is business days; the dictionary only has expected_duration_days (calendar). Using lt 3 calendar days under-captures, e.g. a 4-calendar-day stint spanning a weekend. placement.expected_duration_business_days is proposed.\",\"basis\":\"Fact Dictionary gap\"},{\"field\":\"action_spec\",\"note\":\"(b)(1)(iii) imposes one combined at-hire duty covering examination and Section 2. It is bundled here because the deadline is shared; the reviewer may split it.\",\"basis\":\"8 CFR 274a.2(b)(1)(iii)\"},{\"field\":\"responsible_party\",\"note\":\"The provision addresses 'an employer'. Agents may act per (b)(1)(ii).\",\"basis\":\"8 CFR 274a.2(b)(1)(ii)\"},{\"field\":\"phase\",\"note\":\"Due at hire, i.e. day one.\",\"basis\":\"Inference\"},{\"field\":\"trigger\",\"note\":\"Hire is equated with work starting.\",\"basis\":\"Inference\"},{\"field\":\"lifecycle_stage\",\"note\":\"Applies to new hires.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"Place where work is performed in the U.S.\",\"basis\":\"8 CFR 274a.2(a)\"},{\"field\":\"effective_from\",\"note\":\"Only the CFR edition date is available.\",\"basis\":\"Source edition metadata\"}],\"risk_rubric\":{\"penalty_severity\":3,\"enforcement\":\"high\",\"blocks_start\":true,\"litigation_exposure\":\"low\",\"rationale\":\"Due at hire, so it gates the first shift for short gigs. It is an I-9 paperwork violation if missed.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-section2.joiner\",\"rationale\":\"Overrides the 3-business-day timing for short engagements.\"},{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-document-examination.joiner\",\"rationale\":\"Same examination at an earlier deadline, with no receipts.\"}],\"field_confidence\":[{\"field\":\"applicability\",\"confidence\":0.55}],\"open_questions\":[\"Should the standard Section 2 and examination records exclude short engagements once a business-day duration fact exists?\"]},{\"key\":\"us.fed.work-authorization.i9-receipt-replacement.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"Obtain the actual document after accepting a Form I-9 receipt\",\"summary\":\"Where a receipt was accepted, the worker must present the replacement document within 90 days of hire (lost, stolen or damaged documents, and refugees), or the Form I-551 by expiry of the temporary I-551 stamp. The employer examines it and updates the I-9.\",\"action_type\":\"collect_document\",\"action_spec_json\":\"{\\\"acceptable_documents\\\":[{\\\"label\\\":\\\"Receipt for replacement of lost, stolen or damaged document\\\",\\\"documents\\\":[\\\"The replacement document\\\"]},{\\\"label\\\":\\\"I-94/I-94A with unexpired temporary I-551 stamp (receipt for I-551)\\\",\\\"documents\\\":[\\\"Form I-551\\\"]},{\\\"label\\\":\\\"I-94/I-94A with refugee admission stamp (receipt for I-766)\\\",\\\"documents\\\":[\\\"Unexpired Form I-766\\\",\\\"Unrestricted Social Security card plus a List B identity document\\\"]}],\\\"originals_required\\\":true,\\\"expiry_rules\\\":\\\"Replacement or refugee document within 90 days of hire (in reverification, 90 days from the authorization expiry date). Form I-551 by the expiration of the temporary I-551 stamp, or within one year of I-94 issuance if the stamp has no expiration date.\\\"}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"initial_period\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"worker\",\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":90,\"unit\":\"calendar_days\",\"bound\":\"within\"},\"recurrence_json\":null,\"evidence\":{\"artifacts\":[\"Form I-9 updated with the replacement document details\"],\"retention_period\":\"Later of 3 years after hire or 1 year after termination\"},\"forms\":[{\"form_id\":\"I-9\",\"title\":\"Employment Eligibility Verification\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vi/A/3]\",\"quote\":\"Presents the replacement document within 90 days of the hire\",\"locator\":\"8 CFR 274a.2(b)(1)(vi)(A)(3)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vi/B/2]\",\"quote\":\"Presents the Form I-551 by the expiration date of the\",\"locator\":\"8 CFR 274a.2(b)(1)(vi)(B)(2)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vi/C/2]\",\"quote\":\"Presents, within 90 days of the hire or, in the case of reverification, the date employment authorization expires\",\"locator\":\"8 CFR 274a.2(b)(1)(vi)(C)(2)\"},{\"field\":\"timing\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vi/A/3]\",\"quote\":\"within 90 days of the hire\",\"locator\":\"8 CFR 274a.2(b)(1)(vi)(A)(3)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vi]\",\"quote\":\"must accept a receipt for the application for a replacement document\",\"locator\":\"8 CFR 274a.2(b)(1)(vi)\"},{\"field\":\"forms\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/2]\",\"quote\":\"Form I-9 can be in paper or electronic format.\",\"locator\":\"8 CFR 274a.2(a)(2)\"}],\"interpretation_notes\":[{\"field\":\"applicability\",\"note\":\"This only applies when a receipt was accepted, and the dictionary lacks that fact. The broad predicate over-applies; worker.i9_receipt_type is proposed.\",\"basis\":\"Fact Dictionary gap\"},{\"field\":\"timing\",\"note\":\"90 days is the deadline for replacement and refugee receipts. The temporary I-551 case uses the stamp expiry (or one year from I-94 issuance) and is captured in action_spec only.\",\"basis\":\"8 CFR 274a.2(b)(1)(vi)(B)(2)\"},{\"field\":\"evidence\",\"note\":\"Updating the I-9 with the new document is inferred from the examination and recording duties in (b)(1)(ii) and (v).\",\"basis\":\"Inference\"},{\"field\":\"phase\",\"note\":\"Follow-up falls within the first 90 days.\",\"basis\":\"Inference\"},{\"field\":\"trigger\",\"note\":\"The 90 days run from hire, equated with work starting.\",\"basis\":\"Inference\"},{\"field\":\"lifecycle_stage\",\"note\":\"The joiner variant only; the reverification variant is covered in the reverification record.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"Place where work is performed in the U.S.\",\"basis\":\"8 CFR 274a.2(a)\"},{\"field\":\"effective_from\",\"note\":\"Only the CFR edition date is available.\",\"basis\":\"Source edition metadata\"}],\"risk_rubric\":{\"penalty_severity\":3,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"An incomplete I-9 is a paperwork violation. The worker is already working on the receipt.\"},\"relations\":[{\"type\":\"depends_on\",\"key\":\"us.fed.work-authorization.i9-document-examination.joiner\",\"rationale\":\"Arises only from a receipt accepted at examination.\"}],\"field_confidence\":[{\"field\":\"applicability\",\"confidence\":0.5},{\"field\":\"timing\",\"confidence\":0.7}],\"open_questions\":[\"Should the temporary I-551 stamp variant, which has a different deadline, be split into its own record?\"]},{\"key\":\"us.fed.work-authorization.i9-reverification.mover\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"Reverify on Form I-9 no later than the date work authorization expires\",\"summary\":\"When a worker's employment authorization expires, the employer must reverify on Form I-9 by the expiry date using a document showing continuing eligibility or a new grant. Otherwise the worker may no longer be employed. For EADs auto-extended via Form I-797C, reverify at the end of the extension.\",\"action_type\":\"complete_form\",\"action_spec_json\":\"{\\\"form_ref\\\":\\\"Form I-9 (reverification)\\\",\\\"sections\\\":[{\\\"section\\\":\\\"Reverification (Supplement B on the current edition per USCIS form instructions; not named in sources)\\\",\\\"completed_by\\\":\\\"employer\\\"}],\\\"signature_rules\\\":\\\"Worker presents a document showing continuing eligibility or a new grant of work authorization. Employer examines it per (b)(1)(ii)(A)/(ix), records the document ID number and expiration date, and signs by handwritten signature or by electronic signature per 8 CFR 274a.2(i). For a Form I-766 presented with a Form I-797C auto-extension notice, reverify at the end of the automatically extended period, not on the card date.\\\"}\",\"lifecycle_stage\":[\"mover\"],\"phase\":\"ongoing\",\"trigger_event\":\"document.expiring\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]},{\\\"eq\\\":[\\\"worker.work_authorization_category\\\",\\\"authorized_alien\\\"]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"employer\",\"worker\"],\"timing\":{\"anchor\":\"employment_authorization.expiration_date\",\"offset\":0,\"unit\":\"calendar_days\",\"bound\":\"on_or_before\"},\"recurrence_json\":\"{\\\"rule\\\":\\\"on_expiry\\\"}\",\"evidence\":{\"artifacts\":[\"Form I-9 reverification entry with new document details and signature\"],\"retention_period\":\"Later of 3 years after hire or 1 year after termination\"},\"forms\":[{\"form_id\":\"I-9\",\"title\":\"Employment Eligibility Verification\",\"edition\":null}],\"penalty\":{\"text\":\"If the worker is not reverified, the individual may no longer be employed.\",\"citation_locator\":\"8 CFR 274a.2(b)(1)(vii)\",\"severity\":4},\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vii]\",\"quote\":\"must reverify on the Form I-9 to reflect that the individual is still authorized to work in the United States\",\"locator\":\"8 CFR 274a.2(b)(1)(vii)\"},{\"field\":\"timing\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vii]\",\"quote\":\"Reverification on the Form I-9 must occur not later than the date work authorization expires\",\"locator\":\"8 CFR 274a.2(b)(1)(vii)\"},{\"field\":\"recurrence\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vii]\",\"quote\":\"Reverification on the Form I-9 must occur not later than the date work authorization expires\",\"locator\":\"8 CFR 274a.2(b)(1)(vii)\"},{\"field\":\"trigger\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vii]\",\"quote\":\"Reverification on the Form I-9 must occur not later than the date work authorization expires\",\"locator\":\"8 CFR 274a.2(b)(1)(vii)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vii]\",\"quote\":\"the employee or referred individual must present a document that either shows continuing employment eligibility or is a new grant of work authorization\",\"locator\":\"8 CFR 274a.2(b)(1)(vii)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vii~2]\",\"quote\":\"reverification applies upon the expiration of the automatically extended validity period\",\"locator\":\"8 CFR 274a.2(b)(1)(vii) as amended by 89 FR 101267\"},{\"field\":\"penalty\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/vii]\",\"quote\":\"otherwise, the individual may no longer be employed, recruited, or referred\",\"locator\":\"8 CFR 274a.2(b)(1)(vii)\"},{\"field\":\"effective_from\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/i~3]\",\"quote\":\"effective Jan. 13, 2025\",\"locator\":\"89 FR 101267 (Dec. 13, 2024)\"},{\"field\":\"forms\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/2]\",\"quote\":\"Form I-9 can be in paper or electronic format.\",\"locator\":\"8 CFR 274a.2(a)(2)\"},{\"field\":\"evidence\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/2/i/A]\",\"quote\":\"In the case of an employer, three years after the date of the hire or one year after the date the individual\",\"locator\":\"8 CFR 274a.2(b)(1)(i)(A)\"}],\"interpretation_notes\":[{\"field\":\"applicability\",\"note\":\"Limited to authorized_alien. Citizens and noncitizen nationals have no expiring authorization. Excluding lawful permanent residents rests on USCIS guidance from memory (an expiring I-551 does not trigger reverification); this is not in the sources.\",\"basis\":\"Inference plus memory\"},{\"field\":\"recurrence\",\"note\":\"Recurs on each expiry of the worker's current employment authorization, i.e. the expiry of the List A or List C document used. For auto-extended EADs, the expiry is the end of the extension.\",\"basis\":\"8 CFR 274a.2(b)(1)(vii)\"},{\"field\":\"action_spec\",\"note\":\"The reverification section name (Supplement B) comes from USCIS form instructions, from memory.\",\"basis\":\"Memory\"},{\"field\":\"lifecycle_stage\",\"note\":\"A status change for an existing worker is treated as mover. Rehire reverification under (c)(1)(ii) is covered via the rehire record.\",\"basis\":\"Inference\"},{\"field\":\"phase\",\"note\":\"An ongoing duty during employment.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"Place where work is performed in the U.S.\",\"basis\":\"8 CFR 274a.2(a)\"},{\"field\":\"effective_from\",\"note\":\"Core duty: the CFR edition date of 2025-01-01. The amended auto-extension sentence took effect 2025-01-13.\",\"basis\":\"Source edition plus 89 FR 101267 note\"}],\"risk_rubric\":{\"penalty_severity\":4,\"enforcement\":\"high\",\"blocks_start\":false,\"litigation_exposure\":\"medium\",\"rationale\":\"Without reverification the worker may no longer be employed. Reverifying too broadly risks 274B claims (from memory).\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-rehire.joiner\",\"rationale\":\"A rehire with expired authorization requires reverification under (c)(1)(ii).\"},{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-receipt-replacement.joiner\",\"rationale\":\"Receipt rules also apply in reverification.\"}],\"field_confidence\":[{\"field\":\"applicability\",\"confidence\":0.7},{\"field\":\"action_spec\",\"confidence\":0.75}],\"open_questions\":[\"Confirm the exclusion of LPRs and List B identity-document expiry from reverification.\",\"Should 'lifecycle_stage' also include joiner for the rehire case?\"]},{\"key\":\"us.fed.work-authorization.i9-rehire.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"Rehire on a prior Form I-9: update with rehire date\",\"summary\":\"An employer that rehires a worker within three years of the prior I-9's initial execution may rely on that I-9, but only if it relates to the worker, the worker is still eligible, and the employer updates it with the rehire date. If authorization has expired, the employer must reverify.\",\"action_type\":\"complete_form\",\"action_spec_json\":\"{\\\"form_ref\\\":\\\"Form I-9 (previously executed)\\\",\\\"sections\\\":[{\\\"section\\\":\\\"Rehire date update (Supplement B on current edition per form instructions; not named in sources)\\\",\\\"completed_by\\\":\\\"employer\\\"}],\\\"signature_rules\\\":\\\"This is an alternative to a new I-9. It is available only if the employer previously completed a compliant I-9 for the worker, the I-9 relates to the worker, the worker is still eligible, and the rehire is within 3 years of the I-9's initial execution. If authorization has expired, reverify per (b)(1)(vii).\\\"}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"day_one\",\"trigger_event\":\"placement.created\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]},{\\\"eq\\\":[\\\"worker.is_rehire\\\",true]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"employer\"],\"timing\":null,\"recurrence_json\":null,\"evidence\":{\"artifacts\":[\"Prior Form I-9 updated with the rehire date\"],\"retention_period\":\"Later of 3 years from initial I-9 execution or 1 year after termination\"},\"forms\":[{\"form_id\":\"I-9\",\"title\":\"Employment Eligibility Verification\",\"edition\":null}],\"penalty\":null,\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/c/1/i]\",\"quote\":\"if the individual is hired within three years of the date of the initial execution of the Form I-9 and the employer updates the Form I-9 to reflect the date of rehire\",\"locator\":\"8 CFR 274a.2(c)(1)(i)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/c/1/ii]\",\"quote\":\"the employer must reverify such employment authorization on the Form I-9\",\"locator\":\"8 CFR 274a.2(c)(1)(ii)\"},{\"field\":\"applicability\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/c/1]\",\"quote\":\"When an employer hires an individual whom that person or entity has previously employed\",\"locator\":\"8 CFR 274a.2(c)(1)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/c/1]\",\"quote\":\"When an employer hires an individual whom that person or entity has previously employed\",\"locator\":\"8 CFR 274a.2(c)(1)\"},{\"field\":\"evidence\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/c/2]\",\"quote\":\"the employer shall retain the Form I-9 for a period of three years commencing from the date of the initial execution of the Form I-9 or one year after the individual\",\"locator\":\"8 CFR 274a.2(c)(2)\"},{\"field\":\"forms\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/2]\",\"quote\":\"Form I-9 can be in paper or electronic format.\",\"locator\":\"8 CFR 274a.2(a)(2)\"}],\"interpretation_notes\":[{\"field\":\"kind\",\"note\":\"This is an elective alternative to a new I-9; it becomes an obligation once the employer relies on the prior form.\",\"basis\":\"8 CFR 274a.2(c)(1) 'may (in lieu of completing a new Form I-9)'\"},{\"field\":\"applicability\",\"note\":\"The 3-year window runs from the prior I-9's execution date, which the dictionary lacks. worker.days_since_last_employment is not equivalent, so worker.prior_i9_execution_date is proposed.\",\"basis\":\"Fact Dictionary gap\"},{\"field\":\"timing\",\"note\":\"The sources set no deadline for the rehire update. Null; the reviewer should decide whether to align it with the Section 2 window.\",\"basis\":\"Silence in sources\"},{\"field\":\"phase\",\"note\":\"The update is assumed to occur at rehire.\",\"basis\":\"Inference\"},{\"field\":\"trigger\",\"note\":\"A new placement for a rehired worker.\",\"basis\":\"Inference\"},{\"field\":\"lifecycle_stage\",\"note\":\"A rehire is a joiner.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"Place where work is performed in the U.S.\",\"basis\":\"8 CFR 274a.2(a)\"},{\"field\":\"effective_from\",\"note\":\"Only the CFR edition date is available.\",\"basis\":\"Source edition metadata\"}],\"risk_rubric\":{\"penalty_severity\":3,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"Paperwork risk. The expired-authorization branch (no employment) is handled by the reverification record.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-reverification.mover\",\"rationale\":\"Reverify if authorization has expired at rehire.\"},{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-section1.joiner\",\"rationale\":\"Without this option, a new I-9 is required.\"}],\"field_confidence\":[{\"field\":\"applicability\",\"confidence\":0.55},{\"field\":\"kind\",\"confidence\":0.65}],\"open_questions\":[\"What deadline applies to the rehire-date update?\"]},{\"key\":\"us.fed.work-authorization.i9-retention.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"Retain Form I-9 and produce it for inspection\",\"summary\":\"Retain each Form I-9 until 3 years after hire or 1 year after termination, whichever is later. Electronic storage must meet the 274a.2(e)-(i) standards. Forms must be produced for government inspection on at least 3 business days' notice.\",\"action_type\":\"retain_record\",\"action_spec_json\":\"{\\\"what\\\":\\\"Form I-9 (paper, electronic, or microfilm/microfiche) and any document copies made\\\",\\\"period\\\":\\\"Later of 3 years after hire or 1 year after termination; for rehires on a prior I-9, later of 3 years from initial execution or 1 year after termination\\\",\\\"anchor\\\":\\\"Date of hire and date employment terminated\\\",\\\"storage_rules\\\":\\\"Electronic systems need integrity controls, indexing, legible reproduction, a security program and audit trails (274a.2(e)-(i)). Document copies are kept with the I-9 or in employee records. Produce forms for inspection on at least 3 business days' notice.\\\"}\",\"lifecycle_stage\":[\"joiner\",\"leaver\"],\"phase\":\"ongoing\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"employer\"],\"timing\":null,\"recurrence_json\":null,\"evidence\":{\"artifacts\":[\"Retained Form I-9 and supporting copies\",\"System descriptions, indexing and audit trails if retained electronically\"],\"retention_period\":\"Later of 3 years after hire or 1 year after termination\"},\"forms\":[{\"form_id\":\"I-9\",\"title\":\"Employment Eligibility Verification\",\"edition\":null}],\"penalty\":{\"text\":\"Any refusal or delay in presenting Forms I-9 for inspection violates the INA 274A(b)(3) retention requirements. Amounts are not in the sources.\",\"citation_locator\":\"8 CFR 274a.2(b)(2)(ii)\",\"severity\":3},\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/2/i]\",\"quote\":\"must be retained by an employer or a recruiter or referrer for a fee for the following time periods\",\"locator\":\"8 CFR 274a.2(b)(2)(i)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/2/i/A]\",\"quote\":\"In the case of an employer, three years after the date of the hire or one year after the date the individual\",\"locator\":\"8 CFR 274a.2(b)(2)(i)(A)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/2/ii]\",\"quote\":\"shall be provided with at least three business days notice prior to an inspection of Forms I-9\",\"locator\":\"8 CFR 274a.2(b)(2)(ii)\"},{\"field\":\"evidence\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/3]\",\"quote\":\"it must either be retained with the Form I-9 or stored with the employee\",\"locator\":\"8 CFR 274a.2(b)(3)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/2/i]\",\"quote\":\"must be retained by an employer or a recruiter or referrer for a fee for the following time periods\",\"locator\":\"8 CFR 274a.2(b)(2)(i)\"},{\"field\":\"penalty\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/2/ii]\",\"quote\":\"Any refusal or delay in presentation of the Forms I-9 for inspection is a violation of the retention requirements\",\"locator\":\"8 CFR 274a.2(b)(2)(ii)\"},{\"field\":\"forms\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/a/2]\",\"quote\":\"Form I-9 can be in paper or electronic format.\",\"locator\":\"8 CFR 274a.2(a)(2)\"}],\"interpretation_notes\":[{\"field\":\"lifecycle_stage\",\"note\":\"Retention starts at hire and runs past separation, so the record spans joiner and leaver.\",\"basis\":\"8 CFR 274a.2(b)(2)(i)(A)\"},{\"field\":\"phase\",\"note\":\"A continuing duty.\",\"basis\":\"Inference\"},{\"field\":\"trigger\",\"note\":\"The record exists from hire.\",\"basis\":\"Inference\"},{\"field\":\"timing\",\"note\":\"No action deadline; the period is expressed in evidence and action_spec.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"Follows the I-9 duty: place of U.S. work.\",\"basis\":\"8 CFR 274a.2(a)\"},{\"field\":\"applicability\",\"note\":\"Same scope as the I-9 completion records.\",\"basis\":\"Inference\"},{\"field\":\"effective_from\",\"note\":\"Only the CFR edition date is available.\",\"basis\":\"Source edition metadata\"}],\"risk_rubric\":{\"penalty_severity\":3,\"enforcement\":\"high\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"Audit production failures are violations. Lost electronic records also violate 274A(b)(3) (274a.2(g)(2)).\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-section1.joiner\",\"rationale\":\"Retains the form created at hire.\"}],\"field_confidence\":[{\"field\":\"lifecycle_stage\",\"confidence\":0.7}],\"open_questions\":[]},{\"key\":\"us.fed.work-authorization.i9-continuing-employment.mover\",\"change_action\":\"new\",\"kind\":\"no_requirement\",\"obligation_domain\":\"work_authorization\",\"title\":\"No new Form I-9 for continuing-employment changes\",\"summary\":\"No new I-9 is required for an existing worker who continues in employment with a reasonable expectation of employment. This covers promotion, demotion, a raise, transfer between units, approved leave, temporary layoff, strikes, reinstatement, related or successor employers, and seasonal work.\",\"action_type\":\"other\",\"action_spec_json\":\"{\\\"description\\\":\\\"Looked for any requirement to complete a new Form I-9 on mover events. Under 274a.2(b)(1)(viii), the employer is not deemed to hire an individual continuing in employment with a reasonable expectation of employment. The employer must be able to establish that expectation, and a successor employer must obtain and maintain the prior employer's I-9s.\\\"}\",\"lifecycle_stage\":[\"mover\"],\"phase\":\"change_event\",\"trigger_event\":\"role.changed\",\"trigger_changed_facts\":[\"role.pay_rate\",\"role.occupation_codes\",\"role.is_supervisor\",\"employer.entity_id\"],\"applicability_json\":\"{\\\"and\\\":[{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"employer\"],\"timing\":null,\"recurrence_json\":null,\"evidence\":null,\"forms\":[],\"penalty\":null,\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/viii]\",\"quote\":\"An employer will not be deemed to have hired an individual for employment if the individual is continuing in his or her employment and has a reasonable expectation of employment at all times.\",\"locator\":\"8 CFR 274a.2(b)(1)(viii)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/viii/A/2]\",\"quote\":\"An individual is promoted, demoted, or gets a pay raise;\",\"locator\":\"8 CFR 274a.2(b)(1)(viii)(A)(2)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/viii/A/6]\",\"quote\":\"An individual transfers from one distinct unit of an employer to another distinct unit of the same employer\",\"locator\":\"8 CFR 274a.2(b)(1)(viii)(A)(6)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/viii/B]\",\"quote\":\"must also establish that the individual expected to resume employment at all times\",\"locator\":\"8 CFR 274a.2(b)(1)(viii)(B)\"},{\"field\":\"trigger\",\"source_id\":\"src_us_cfr_8_274a_2\",\"node_path\":\"[274a.2/b/1/viii/A/2]\",\"quote\":\"An individual is promoted, demoted, or gets a pay raise;\",\"locator\":\"8 CFR 274a.2(b)(1)(viii)(A)(2)\"}],\"interpretation_notes\":[{\"field\":\"trigger\",\"note\":\"role.changed is the primary trigger. The same rule covers placement.changed and entity.changed (successor or related employer).\",\"basis\":\"8 CFR 274a.2(b)(1)(viii)(A)\"},{\"field\":\"applicability\",\"note\":\"Same scope as the I-9 records. The reasonable-expectation test is case by case and is not encoded.\",\"basis\":\"8 CFR 274a.2(b)(1)(viii)(B)\"},{\"field\":\"lifecycle_stage\",\"note\":\"Mover events for existing workers.\",\"basis\":\"Inference\"},{\"field\":\"phase\",\"note\":\"Change event.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"Place of U.S. work.\",\"basis\":\"8 CFR 274a.2(a)\"},{\"field\":\"effective_from\",\"note\":\"Only the CFR edition date is available.\",\"basis\":\"Source edition metadata\"}],\"risk_rubric\":{\"penalty_severity\":1,\"enforcement\":\"low\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"An assertion of no requirement. The risk lies only in misapplying it to a break in employment.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.fed.work-authorization.i9-reverification.mover\",\"rationale\":\"Reverification still applies on expiry during continuing employment.\"}],\"field_confidence\":[{\"field\":\"trigger_changed_facts\",\"confidence\":0.6}],\"open_questions\":[\"Should the successor-employer condition (obtain and maintain the prior I-9s on entity.changed) be its own obligation record?\"]},{\"key\":\"us.fed.work-authorization.everify-federal-contractor-new-hire.joiner\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"Federal contractor: E-Verify every new U.S. hire within 3 business days\",\"summary\":\"A contractor whose contract includes FAR 52.222-54 must initiate E-Verify for all new hires working in the U.S., whether or not they are assigned to the contract, within 3 business days after the date of hire. If enrolled for less than 90 days, this starts within 90 days of enrollment.\",\"action_type\":\"verify\",\"action_spec_json\":\"{\\\"what\\\":\\\"Employment eligibility of each new hire working in the United States, whether or not assigned to the contract\\\",\\\"system_or_vendor_category\\\":\\\"E-Verify (DHS/SSA)\\\",\\\"acceptable_outcomes\\\":[\\\"Employment authorized\\\"],\\\"non_confirmation_handling\\\":\\\"Follow the E-Verify MOU; MOU terms are not in the sources.\\\"}\",\"lifecycle_stage\":[\"joiner\"],\"phase\":\"initial_period\",\"trigger_event\":\"work.started\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"eq\\\":[\\\"employer.is_federal_contractor\\\",true]},{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"work.started\",\"offset\":3,\"unit\":\"business_days\",\"bound\":\"within\"},\"recurrence_json\":null,\"evidence\":{\"artifacts\":[\"E-Verify case number and result for each new hire\"],\"retention_period\":null},\"forms\":[],\"penalty\":{\"text\":\"DHS or SSA may terminate the MOU and deny E-Verify access. The contractor is then referred to a suspending and debarring official.\",\"citation_locator\":\"48 CFR 52.222-54(b)(5)(i)\",\"severity\":3},\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"The Contractor shall initiate verification of all new hires of the Contractor, who are working in the United States, whether or not assigned to the contract, within 3 business days after the date of hire\",\"locator\":\"48 CFR 52.222-54(b)(2)(i)(A)\"},{\"field\":\"timing\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"within 3 business days after the date of hire\",\"locator\":\"48 CFR 52.222-54(b)(2)(i)(A)\"},{\"field\":\"applicability\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro]\",\"quote\":\"As prescribed in 22.1803, insert the following clause:\",\"locator\":\"48 CFR 52.222-54\"},{\"field\":\"applicability\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"the Contractor may choose to verify only employees assigned to the contract, whether existing employees or new hires\",\"locator\":\"48 CFR 52.222-54(b)(3)\"},{\"field\":\"applicability\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"The Contractor is not required by this clause to perform additional employment verification using E-Verify for any employee\",\"locator\":\"48 CFR 52.222-54(d)\"},{\"field\":\"action_spec\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"The Contractor shall comply, for the period of performance of this contract, with the requirements of the E-Verify program MOU.\",\"locator\":\"48 CFR 52.222-54(b)(5)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"Has a value of more than $3,500\",\"locator\":\"48 CFR 52.222-54(e)(2)\"},{\"field\":\"penalty\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"the Contractor will be referred to a suspending and debarring official\",\"locator\":\"48 CFR 52.222-54(b)(5)(i)\"},{\"field\":\"effective_from\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"Employment Eligibility Verification (JAN 2025)\",\"locator\":\"48 CFR 52.222-54 (clause date)\"}],\"interpretation_notes\":[{\"field\":\"applicability\",\"note\":\"employer.is_federal_contractor is broader than 'holds a contract containing 52.222-54'; employer.has_far_everify_clause is proposed. Not encoded: optional assigned-only verification for higher-education institutions, state/local/tribal governments and sureties ((b)(3)), and the (d) exemptions (previously E-Verified, active clearance, HSPD-12 credential).\",\"basis\":\"48 CFR 52.222-54(b)(3), (d)\"},{\"field\":\"timing\",\"note\":\"If not enrolled at award, or enrolled for less than 90 days, new-hire verification begins within 90 days of enrollment. 'Date of hire' is assumed to be the I-9 hire date.\",\"basis\":\"48 CFR 52.222-54(b)(1)(ii), (b)(2)(i)(B)\"},{\"field\":\"responsible_party\",\"note\":\"The cited (e)(2) span supports subcontractor flowdown. Staffing agencies furnishing services to a covered contractor receive the clause through that flowdown when the subcontract exceeds $3,500 and includes U.S. work.\",\"basis\":\"48 CFR 52.222-54(e)\"},{\"field\":\"evidence\",\"note\":\"Keeping the case number and result is assumed from MOU practice (memory); not stated in the sources.\",\"basis\":\"Memory\"},{\"field\":\"phase\",\"note\":\"Within 3 business days after start.\",\"basis\":\"Inference\"},{\"field\":\"trigger\",\"note\":\"Hire is equated with work starting.\",\"basis\":\"Inference\"},{\"field\":\"lifecycle_stage\",\"note\":\"New hires.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"'Working in the United States' is read as the place of work.\",\"basis\":\"48 CFR 52.222-54(b)(2)(i)\"},{\"field\":\"effective_from\",\"note\":\"The source gives only the clause month (JAN 2025), so the first of the month is used. In practice the duty runs from award of a contract containing the clause.\",\"basis\":\"Clause date\"}],\"risk_rubric\":{\"penalty_severity\":3,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"Breach risks MOU termination and debarment referral (loss of federal contracts). Verification follows hire, so it does not block the start.\"},\"relations\":[{\"type\":\"depends_on\",\"key\":\"us.fed.work-authorization.i9-section2.joiner\",\"rationale\":\"E-Verify cases are created from completed I-9 data (from memory).\"},{\"type\":\"related\",\"key\":\"us.fed.work-authorization.everify-federal-contractor-assignment.mover\",\"rationale\":\"Companion duty for existing employees assigned to the contract.\"}],\"field_confidence\":[{\"field\":\"applicability\",\"confidence\":0.55},{\"field\":\"effective_from\",\"confidence\":0.5}],\"open_questions\":[\"Encode the (d) exemptions once a fact exists (worker.everify_exempt_basis)?\",\"Is employer.is_federal_contractor acceptable as a proxy until has_far_everify_clause is added?\"]},{\"key\":\"us.fed.work-authorization.everify-federal-contractor-assignment.mover\",\"change_action\":\"new\",\"kind\":\"obligation\",\"obligation_domain\":\"work_authorization\",\"title\":\"Federal contractor: E-Verify existing employees assigned to the contract\",\"summary\":\"For each employee assigned to a contract with FAR 52.222-54, the contractor initiates E-Verify by the later of 90 days after contract award (or enrollment) or 30 days after assignment.\",\"action_type\":\"verify\",\"action_spec_json\":\"{\\\"what\\\":\\\"Employment eligibility of each employee assigned to the contract who directly performs work under it in the U.S. and was hired after Nov 6, 1986 (after Nov 27, 2009 in CNMI); excludes support and overhead staff with no substantial contract duties\\\",\\\"system_or_vendor_category\\\":\\\"E-Verify (DHS/SSA)\\\",\\\"acceptable_outcomes\\\":[\\\"Employment authorized\\\"],\\\"non_confirmation_handling\\\":\\\"Follow the E-Verify MOU; terms are not in the sources.\\\"}\",\"lifecycle_stage\":[\"mover\"],\"phase\":\"change_event\",\"trigger_event\":\"placement.changed\",\"trigger_changed_facts\":[],\"applicability_json\":\"{\\\"and\\\":[{\\\"eq\\\":[\\\"employer.is_federal_contractor\\\",true]},{\\\"not\\\":{\\\"in\\\":[\\\"worker.classification\\\",[\\\"contractor\\\",\\\"volunteer\\\"]]}},{\\\"or\\\":[{\\\"within_authority\\\":[\\\"worksite.authorities\\\",\\\"auth_us\\\"]},{\\\"within_authority\\\":[\\\"remote_location.authorities\\\",\\\"auth_us\\\"]}]}]}\",\"location_basis\":[\"worksite\",\"remote_location\"],\"attaches_to\":\"placement\",\"responsible_party\":[\"employer\"],\"timing\":{\"anchor\":\"contract_assignment\",\"offset\":30,\"unit\":\"calendar_days\",\"bound\":\"within\"},\"recurrence_json\":null,\"evidence\":{\"artifacts\":[\"E-Verify case number and result for each assigned employee\"],\"retention_period\":null},\"forms\":[],\"penalty\":{\"text\":\"DHS or SSA may terminate the MOU and deny E-Verify access. The contractor is then referred to a suspending and debarring official.\",\"citation_locator\":\"48 CFR 52.222-54(b)(5)(i)\",\"severity\":3},\"effective_from\":\"2025-01-01\",\"effective_to\":null,\"citations\":[{\"field\":\"kind\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"For each employee assigned to the contract, the Contractor shall initiate verification within 90 calendar days after date of contract award or within 30 days after assignment to the contract, whichever date is later\",\"locator\":\"48 CFR 52.222-54(b)(2)(ii)\"},{\"field\":\"timing\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"or within 30 calendar days of the employee\",\"locator\":\"48 CFR 52.222-54(b)(1)(iii)\"},{\"field\":\"applicability\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"who is directly performing work, in the United States, under a contract that is required to include the clause prescribed at 22.1803\",\"locator\":\"48 CFR 52.222-54(a)\"},{\"field\":\"trigger\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"within 30 days after assignment to the contract\",\"locator\":\"48 CFR 52.222-54(b)(2)(ii)\"},{\"field\":\"responsible_party\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"For each employee assigned to the contract, the Contractor shall initiate verification\",\"locator\":\"48 CFR 52.222-54(b)(2)(ii)\"},{\"field\":\"penalty\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"the Contractor will be referred to a suspending and debarring official\",\"locator\":\"48 CFR 52.222-54(b)(5)(i)\"},{\"field\":\"effective_from\",\"source_id\":\"src_us_cfr_48_52_222_54\",\"node_path\":\"[52.222-54/intro~2]\",\"quote\":\"Employment Eligibility Verification (JAN 2025)\",\"locator\":\"48 CFR 52.222-54 (clause date)\"}],\"interpretation_notes\":[{\"field\":\"timing\",\"note\":\"The actual deadline is the later of 90 days after award (or after enrollment, if not enrolled at award) and 30 days after assignment. The timing object captures only the 30-day leg. (b)(2)(ii) says '30 days' without 'calendar'; (b)(1)(iii) says calendar days.\",\"basis\":\"48 CFR 52.222-54(b)(1)(iii), (b)(2)(ii)\"},{\"field\":\"applicability\",\"note\":\"The dictionary cannot express assignment to a covered contract, so placement.assigned_to_everify_contract is proposed. The pre-1986 hire and support-staff exclusions and the (d) exemptions are not encoded. New hires are already covered by the new-hire record.\",\"basis\":\"Fact Dictionary gap; 48 CFR 52.222-54(a), (d)\"},{\"field\":\"evidence\",\"note\":\"Retention of case records comes from memory (MOU); not in the sources.\",\"basis\":\"Memory\"},{\"field\":\"lifecycle_stage\",\"note\":\"Assignment of an existing employee is a mover event.\",\"basis\":\"Inference\"},{\"field\":\"phase\",\"note\":\"Change event.\",\"basis\":\"Inference\"},{\"field\":\"location_basis\",\"note\":\"Work performed in the U.S.\",\"basis\":\"48 CFR 52.222-54(a)\"},{\"field\":\"effective_from\",\"note\":\"Only the clause month is available.\",\"basis\":\"Clause date\"}],\"risk_rubric\":{\"penalty_severity\":3,\"enforcement\":\"medium\",\"blocks_start\":false,\"litigation_exposure\":\"low\",\"rationale\":\"Contract compliance with debarment-referral exposure. It does not block work on the assignment.\"},\"relations\":[{\"type\":\"related\",\"key\":\"us.fed.work-authorization.everify-federal-contractor-new-hire.joiner\",\"rationale\":\"Same clause; new-hire versus assigned-employee duties.\"}],\"field_confidence\":[{\"field\":\"timing\",\"confidence\":0.6},{\"field\":\"applicability\",\"confidence\":0.5}],\"open_questions\":[\"How should the 'whichever is later' deadline be modeled in timing?\"]}],\"proposed_facts\":[{\"fact_key\":\"placement.expected_duration_business_days\",\"family\":\"placement\",\"type\":\"number\",\"description\":\"Expected duration of employment in business days.\",\"allowed_values\":[],\"rationale\":\"8 CFR 274a.2(b)(1)(iii) uses a threshold of less than 3 business days.\"},{\"fact_key\":\"worker.i9_receipt_type\",\"family\":\"worker\",\"type\":\"enum\",\"description\":\"Type of receipt accepted for Form I-9, if any.\",\"allowed_values\":[\"none\",\"replacement_document\",\"temporary_i551\",\"refugee_i94\"],\"rationale\":\"Receipt follow-up deadlines under 274a.2(b)(1)(vi).\"},{\"fact_key\":\"worker.prior_i9_execution_date\",\"family\":\"worker\",\"type\":\"date\",\"description\":\"Initial execution date of the worker's prior Form I-9 with this employer.\",\"allowed_values\":[],\"rationale\":\"The rehire 3-year window under 274a.2(c)(1)(i).\"},{\"fact_key\":\"worker.employment_authorization_expiration_date\",\"family\":\"worker\",\"type\":\"date\",\"description\":\"Expiry of the worker's current employment authorization, including any automatic EAD extension.\",\"allowed_values\":[],\"rationale\":\"Reverification anchor under 274a.2(b)(1)(vii).\"},{\"fact_key\":\"employer.has_far_everify_clause\",\"family\":\"employer\",\"type\":\"boolean\",\"description\":\"Employer holds a contract or subcontract that includes FAR 52.222-54.\",\"allowed_values\":[],\"rationale\":\"is_federal_contractor is broader than the clause trigger.\"},{\"fact_key\":\"placement.assigned_to_everify_contract\",\"family\":\"placement\",\"type\":\"boolean\",\"description\":\"Worker directly performs work under a contract containing FAR 52.222-54.\",\"allowed_values\":[],\"rationale\":\"Defines 'employee assigned to the contract' in 52.222-54(a).\"},{\"fact_key\":\"worker.everify_exempt_basis\",\"family\":\"worker\",\"type\":\"enum\",\"description\":\"Basis for exemption from FAR E-Verify verification.\",\"allowed_values\":[\"none\",\"previously_verified_by_employer\",\"active_security_clearance\",\"hspd12_credential\"],\"rationale\":\"FAR 52.222-54(d) exemptions.\"}],\"agencies_named\":[{\"name\":\"U.S. Citizenship and Immigration Services\",\"url\":\"http://www.uscis.gov\",\"why\":\"Issues Form I-9 (274a.2(a)(2)).\"},{\"name\":\"Department of Homeland Security (E-Verify)\",\"url\":\"https://www.e-Verify.gov\",\"why\":\"Operates E-Verify, may terminate the MOU, and inspects Forms I-9.\"},{\"name\":\"Social Security Administration\",\"url\":null,\"why\":\"May terminate the E-Verify MOU (52.222-54(b)(5)).\"},{\"name\":\"Special Counsel for Immigration-Related Unfair Employment Practices\",\"url\":null,\"why\":\"May receive Forms I-9 for inspection (274a.2(b)(2)(iii)).\"},{\"name\":\"Department of Labor\",\"url\":null,\"why\":\"May inspect Forms I-9 (274a.2(b)(2)(iii)).\"}],\"notes\":\"The recurrence on the reverification record now uses {\\\"rule\\\":\\\"on_expiry\\\"}; what expires is explained in an interpretation note. Applicability predicates use the 'in' operator as [fact, [values]].\\n\\nNot drafted (lower risk or entity-level), for reviewer triage:\\n- FAR 52.222-54(b)(1)(i): enroll in E-Verify within 30 days of award.\\n- (b)(4): optional verification of all employees within 180 days.\\n- (b)(5): MOU compliance and re-enrollment.\\n- (e): subcontract flowdown for services or construction over $3,500 with U.S. work.\\n- 8 CFR 274a.2(e)-(i): electronic I-9 system standards (integrity, indexing, documentation, security, e-signatures). These are vendor and system obligations.\\n- (b)(2)(iii): microfilm standards.\\n- (b)(3): document copying is optional, and copying only for certain national origins or citizenship statuses should be avoided.\\n- (b)(4): a prohibition limiting use of I-9 information to INA and specified Title 18 enforcement.\\n- (b)(1)(viii)(A)(7): the successor employer must obtain and maintain the prior I-9s.\\n- (a)(1), (b)(1)(iv), (d): duties of agricultural recruiters and referrers for a fee.\\n- (b)(1)(v)(D): CNMI transitional documents.\\n\\nNo no_requirement record was drafted for a general (non-contractor) E-Verify mandate or for pre-offer document requests. The INA 274A/274B, 8 CFR 274a.1 (definitions) and 274a.10 (penalties) texts are not in the sources, so the absence of those rules cannot be confirmed. Penalty amounts are likewise absent.\"}\n```",
+    "json": {
+      "requirements": [
+        {
+          "key": "us.fed.work-authorization.i9-section1.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "New hire completes Form I-9 Section 1 at time of hire",
+          "summary": "The employer must ensure each new hire completes and signs Form I-9 Section 1 (Employee Information and Verification) at the time of hire. A preparer or translator may assist.",
+          "action_type": "complete_form",
+          "action_spec_json": "{\"form_ref\":\"Form I-9\",\"sections\":[{\"section\":\"Section 1 - Employee Information and Verification\",\"completed_by\":\"worker\"}],\"signature_rules\":\"Worker signs the attestation under penalty of perjury, by handwritten signature or by electronic signature meeting 8 CFR 274a.2(h). A preparer/translator may assist; they must read the form to the worker and the worker signs or marks it. For a minor under 18 who has no identity document, a parent or guardian completes Section 1 and writes 'minor under age 18' in the signature space.\"}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "worker",
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": {
+            "artifacts": [
+              "Form I-9 with Section 1 completed and signed by the worker"
+            ],
+            "retention_period": "Later of 3 years after hire or 1 year after termination"
+          },
+          "forms": [
+            {
+              "form_id": "I-9",
+              "title": "Employment Eligibility Verification",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/i/A]",
+              "quote": "on the Form I-9 at the time of hire and signs the attestation with a handwritten or electronic signature",
+              "locator": "8 CFR 274a.2(b)(1)(i)(A)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/i/A]",
+              "quote": "The preparer or translator must read the Form I-9 to the individual",
+              "locator": "8 CFR 274a.2(b)(1)(i)(A)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/3]",
+              "quote": "The employer or recruiter or referrer for a fee and the individual must each complete an attestation on the Form I-9 under penalty of perjury.",
+              "locator": "8 CFR 274a.2(a)(3)"
+            },
+            {
+              "field": "timing",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/i/A]",
+              "quote": "on the Form I-9 at the time of hire",
+              "locator": "8 CFR 274a.2(b)(1)(i)(A)"
+            },
+            {
+              "field": "phase",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/i/A]",
+              "quote": "on the Form I-9 at the time of hire",
+              "locator": "8 CFR 274a.2(b)(1)(i)(A)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/i]",
+              "quote": "must ensure that the individual properly",
+              "locator": "8 CFR 274a.2(b)(1)(i)"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a]",
+              "quote": "when continuing to employ individuals in the United States",
+              "locator": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/2]",
+              "quote": "Form I-9, Employment Eligibility Verification Form, is used in complying with the requirements",
+              "locator": "8 CFR 274a.2(a)(2)"
+            },
+            {
+              "field": "evidence",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/2/i/A]",
+              "quote": "In the case of an employer, three years after the date of the hire or one year after the date the individual",
+              "locator": "8 CFR 274a.2(b)(2)(i)(A)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "timing",
+              "note": "'At the time of hire' is read as no later than the first day of work. The sources do not define 'hire'; the definition is in 8 CFR 274a.1, which is not provided. From memory, USCIS allows Section 1 after offer acceptance and before start. This is not in the sources.",
+              "basis": "8 CFR 274a.2(b)(1)(i)(A)"
+            },
+            {
+              "field": "trigger",
+              "note": "Anchored to work.started because the hire date is the first day of work.",
+              "basis": "Inference from 'time of hire'"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "A new hire is a joiner.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "'In the United States' is read as the place where work is performed: the worksite, or the remote location for remote workers.",
+              "basis": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "applicability",
+              "note": "Contractors and volunteers are excluded because the rule covers hiring 'for employment'. Interns are kept in scope because paid interns are employees. The definitions are in 274a.1 (not provided).",
+              "basis": "Inference; definitions absent from sources"
+            },
+            {
+              "field": "responsible_party",
+              "note": "A staffing agency that employs the worker is the 'employer'. 'Recruiter or referrer for a fee' is limited to agricultural associations, agricultural employers and farm labor contractors (274a.2(a)(1)).",
+              "basis": "8 CFR 274a.2(a)(1)"
+            },
+            {
+              "field": "effective_from",
+              "note": "The sources give only the CFR edition date of 2025-01-01. The original effective date is not in the sources.",
+              "basis": "Source edition metadata"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 3,
+            "enforcement": "high",
+            "blocks_start": true,
+            "litigation_exposure": "medium",
+            "rationale": "This is an I-9 paperwork duty under INA 274A and is audited by DHS. It is due by the first day of work. Penalty amounts are not in the sources."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-section2.joiner",
+              "rationale": "Section 2 completes the same Form I-9."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "timing",
+              "confidence": 0.75
+            },
+            {
+              "field": "attaches_to",
+              "confidence": 0.6
+            },
+            {
+              "field": "applicability",
+              "confidence": 0.7
+            }
+          ],
+          "open_questions": [
+            "For staffing agencies, should the I-9 attach to the agency hire rather than to each placement? Later placements by the same agency are continuing employment."
+          ]
+        },
+        {
+          "key": "us.fed.work-authorization.i9-document-examination.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "Examine identity and work authorization documents within 3 business days of hire",
+          "summary": "The worker presents original, unexpired List A, or List B plus List C, documents. The employer or its agent must examine them and confirm they appear genuine and relate to the worker within three business days of hire.",
+          "action_type": "collect_document",
+          "action_spec_json": "{\"acceptable_documents\":[{\"label\":\"List A (identity and employment authorization; one document)\",\"documents\":[\"U.S. passport\",\"Permanent Resident Card or Alien Registration Receipt Card (Form I-551)\",\"Foreign passport with temporary I-551 stamp or temporary I-551 printed notation on machine-readable immigrant visa\",\"Employment Authorization Document with photograph (Form I-766)\",\"Foreign passport with Form I-94/I-94A in same name bearing unexpired DHS endorsement of employer-specific employment-authorized status or parole\",\"FSM or RMI passport with Form I-94/I-94A showing Compact of Free Association admission\"]},{\"label\":\"List B (identity only, age 16+; present with a List C document)\",\"documents\":[\"State or outlying-possession driver's license or ID card (photo or identifying information)\",\"School ID card with photograph\",\"Voter's registration card\",\"U.S. military card or draft record\",\"Federal, state or local government ID card (photo or identifying information)\",\"Military dependent's ID card\",\"Native American tribal documents\",\"U.S. Coast Guard Merchant Mariner Card\",\"Canadian driver's license\"]},{\"label\":\"List B alternatives for under-18s unable to produce a List B document\",\"documents\":[\"School record or report card\",\"Clinic, doctor or hospital record\",\"Daycare or nursery school record\"]},{\"label\":\"List C (employment authorization only; present with a List B document)\",\"documents\":[\"Social Security card without employment restriction\",\"Department of State certification or report of birth (FS-545, DS-1350, FS-240)\",\"Original or certified birth certificate with official seal issued by a U.S. state, county, municipality or outlying possession\",\"Native American tribal document\",\"U.S. Citizen ID Card (Form I-197)\",\"Resident Citizen ID Card (Form I-179)\",\"DHS-issued employment authorization document\"]}],\"originals_required\":true,\"expiry_rules\":\"Only unexpired documents are acceptable. Record each document's ID number and expiration date. The employer must accept qualifying receipts (lost/stolen/damaged replacement receipt; I-94 with temporary I-551 stamp; refugee I-94) unless the worker indicates, or the employer knows, that the worker is unauthorized. Receipts are not accepted for employment under 3 business days. Minors and special-placement individuals without identity documents may use the 'minor under age 18' or 'special placement' procedure.\"}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "initial_period",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "employer",
+            "worker"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 3,
+            "unit": "business_days",
+            "bound": "within"
+          },
+          "recurrence_json": null,
+          "evidence": {
+            "artifacts": [
+              "Document title, ID number and expiration date recorded in Form I-9 Section 2",
+              "Optional document copies retained with the I-9 or the employee's records"
+            ],
+            "retention_period": "Later of 3 years after hire or 1 year after termination"
+          },
+          "forms": [
+            {
+              "form_id": "I-9",
+              "title": "Employment Eligibility Verification",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/3]",
+              "quote": "an employer or recruiter or referrer for a fee must examine documents that evidence the identity and employment authorization of the individual",
+              "locator": "8 CFR 274a.2(a)(3)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/ii/A]",
+              "quote": "ensure that the documents presented appear to be genuine and to relate to the individual",
+              "locator": "8 CFR 274a.2(b)(1)(ii)(A)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/v]",
+              "quote": "an original document which establishes both employment authorization and identity, or an original document which establishes employment authorization and a separate original document which establishes identity",
+              "locator": "8 CFR 274a.2(b)(1)(v)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/v]",
+              "quote": "Only unexpired documents are acceptable.",
+              "locator": "8 CFR 274a.2(b)(1)(v)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/v/A/1]",
+              "quote": "A United States passport;",
+              "locator": "8 CFR 274a.2(b)(1)(v)(A)(1)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vi]",
+              "quote": "must accept a receipt for the application for a replacement document",
+              "locator": "8 CFR 274a.2(b)(1)(vi)"
+            },
+            {
+              "field": "timing",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/ii]",
+              "quote": "must within three business days of the hire",
+              "locator": "8 CFR 274a.2(b)(1)(ii)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/ii]",
+              "quote": "an employer, his or her agent, or anyone acting directly or indirectly in the interest thereof",
+              "locator": "8 CFR 274a.2(b)(1)(ii)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/i/B]",
+              "quote": "Present to the employer or the recruiter or referrer for a fee documentation",
+              "locator": "8 CFR 274a.2(b)(1)(i)(B)"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a]",
+              "quote": "when continuing to employ individuals in the United States",
+              "locator": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "evidence",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/3]",
+              "quote": "may, but is not required to, copy or make an electronic image of a document",
+              "locator": "8 CFR 274a.2(b)(3)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/2]",
+              "quote": "Form I-9 can be in paper or electronic format.",
+              "locator": "8 CFR 274a.2(a)(2)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "action_spec",
+              "note": "Two groups are omitted: CNMI transitional documents ((v)(D), limited to a two-year transition window) and the military ID (Armed Forces only). Remote examination under (b)(1)(ix) exists only if DHS authorizes it by Federal Register notice; whether it is currently available is not in the sources.",
+              "basis": "8 CFR 274a.2(b)(1)(v)(A)(7), (v)(D), (ix)"
+            },
+            {
+              "field": "timing",
+              "note": "For employment under 3 business days, the deadline is at the time of hire; see the short-duration record. 'Hire' is not defined in the sources.",
+              "basis": "8 CFR 274a.2(b)(1)(iii)"
+            },
+            {
+              "field": "phase",
+              "note": "The 3-business-day window after the start date is treated as the initial period.",
+              "basis": "Inference from timing"
+            },
+            {
+              "field": "trigger",
+              "note": "Hire is equated with work starting.",
+              "basis": "Inference"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "Applies to new hires.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "'In the United States' is read as the place where work is performed.",
+              "basis": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "applicability",
+              "note": "Not encoded: continuing-employment cases ((b)(1)(viii)) and rehires relying on a prior I-9 ((c)) are exempt. See the related records. Contractors and volunteers are excluded, as in the Section 1 record.",
+              "basis": "8 CFR 274a.2(b)(1)(viii), (c)"
+            },
+            {
+              "field": "effective_from",
+              "note": "Only the CFR edition date (2025-01-01) is available.",
+              "basis": "Source edition metadata"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 3,
+            "enforcement": "high",
+            "blocks_start": false,
+            "litigation_exposure": "medium",
+            "rationale": "This is a core I-9 duty audited by DHS. Work may begin before the 3-day deadline. Over-documentation can also create INA 274B discrimination exposure (from memory; 274B is not in the sources)."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-section2.joiner",
+              "rationale": "(b)(1)(ii) sets the same 3-business-day deadline for examination (A) and Section 2 (B)."
+            },
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-short-duration-hire.joiner",
+              "rationale": "Alternative timing applies for employment under 3 business days."
+            },
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-receipt-replacement.joiner",
+              "rationale": "Follow-up applies when a receipt is accepted."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "action_spec",
+              "confidence": 0.85
+            },
+            {
+              "field": "timing",
+              "confidence": 0.85
+            }
+          ],
+          "open_questions": [
+            "Should the library model the DHS alternative (remote) examination procedure? Its current authorization is not in the sources."
+          ]
+        },
+        {
+          "key": "us.fed.work-authorization.i9-section2.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "Employer completes Form I-9 Section 2 within 3 business days of hire",
+          "summary": "The employer or its agent completes Form I-9 Section 2 (Employer Review and Verification), records each document's ID number and expiration date, and signs the attestation within three business days of hire.",
+          "action_type": "complete_form",
+          "action_spec_json": "{\"form_ref\":\"Form I-9\",\"sections\":[{\"section\":\"Section 2 - Employer Review and Verification\",\"completed_by\":\"employer\"}],\"signature_rules\":\"Employer or agent signs the attestation under penalty of perjury, by handwritten signature or by electronic signature per 8 CFR 274a.2(i). Record each document's ID number and expiration date. For the minor or special-placement procedure, write 'minor under age 18' or 'special placement' under List B.\"}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "initial_period",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 3,
+            "unit": "business_days",
+            "bound": "within"
+          },
+          "recurrence_json": null,
+          "evidence": {
+            "artifacts": [
+              "Form I-9 with Section 2 completed and signed"
+            ],
+            "retention_period": "Later of 3 years after hire or 1 year after termination"
+          },
+          "forms": [
+            {
+              "form_id": "I-9",
+              "title": "Employment Eligibility Verification",
+              "edition": null
+            }
+          ],
+          "penalty": {
+            "text": "Failing to present a properly completed Form I-9 at inspection, including one with noncompliant electronic signatures, violates INA 274A(a)(1)(B). Penalty amounts are not in the sources.",
+            "citation_locator": "8 CFR 274a.2(i)",
+            "severity": 3
+          },
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/ii/B]",
+              "quote": "on the Form I-9 within three business days of the hire and sign the attestation with a handwritten signature or electronic signature",
+              "locator": "8 CFR 274a.2(b)(1)(ii)(B)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/v]",
+              "quote": "The identification number and expiration date (if any) of all documents must be noted in the appropriate space provided on the Form I-9.",
+              "locator": "8 CFR 274a.2(b)(1)(v)"
+            },
+            {
+              "field": "timing",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/ii/B]",
+              "quote": "within three business days of the hire",
+              "locator": "8 CFR 274a.2(b)(1)(ii)(B)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/ii]",
+              "quote": "an employer, his or her agent, or anyone acting directly or indirectly in the interest thereof",
+              "locator": "8 CFR 274a.2(b)(1)(ii)"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a]",
+              "quote": "when continuing to employ individuals in the United States",
+              "locator": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/2]",
+              "quote": "Form I-9 can be in paper or electronic format.",
+              "locator": "8 CFR 274a.2(a)(2)"
+            },
+            {
+              "field": "evidence",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/2/i/A]",
+              "quote": "In the case of an employer, three years after the date of the hire or one year after the date the individual",
+              "locator": "8 CFR 274a.2(b)(2)(i)(A)"
+            },
+            {
+              "field": "penalty",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/i]",
+              "quote": "is in violation of section 274A(a)(1)(B) of the Act and 8 CFR 274a.2(b)(2)",
+              "locator": "8 CFR 274a.2(i)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "penalty",
+              "note": "The cited penalty text appears in the electronic-signature provision. It is the clearest statement in the sources that an improperly completed I-9 violates 274A(a)(1)(B). Fine amounts (8 CFR 274a.10) are not provided.",
+              "basis": "8 CFR 274a.2(i), (h)(2)"
+            },
+            {
+              "field": "phase",
+              "note": "Within 3 business days after start, so treated as the initial period.",
+              "basis": "Inference from timing"
+            },
+            {
+              "field": "trigger",
+              "note": "Hire is equated with work starting.",
+              "basis": "Inference"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "Applies to new hires.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "Place where work is performed in the U.S.",
+              "basis": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "effective_from",
+              "note": "Only the CFR edition date is available.",
+              "basis": "Source edition metadata"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 3,
+            "enforcement": "high",
+            "blocks_start": false,
+            "litigation_exposure": "medium",
+            "rationale": "Civil paperwork violations under INA 274A; DHS conducts audits. Work may start before the deadline."
+          },
+          "relations": [
+            {
+              "type": "depends_on",
+              "key": "us.fed.work-authorization.i9-section1.joiner",
+              "rationale": "Section 2 follows the worker's Section 1."
+            },
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-document-examination.joiner",
+              "rationale": "Same provision and same deadline."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "penalty",
+              "confidence": 0.6
+            }
+          ],
+          "open_questions": []
+        },
+        {
+          "key": "us.fed.work-authorization.i9-short-duration-hire.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "Employment under 3 business days: examine documents and complete Section 2 at time of hire, with no receipts",
+          "summary": "When employment lasts less than three business days, document examination and Section 2 must be done at the time of hire, and receipts may not be accepted in place of documents.",
+          "action_type": "complete_form",
+          "action_spec_json": "{\"form_ref\":\"Form I-9\",\"sections\":[{\"section\":\"Section 2 - Employer Review and Verification (after physical examination of original documents)\",\"completed_by\":\"employer\"}],\"signature_rules\":\"Same as the standard Section 2. Receipts may not be accepted in lieu of required documents.\"}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]},{\"lt\":[\"placement.expected_duration_days\",3]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": null,
+          "evidence": {
+            "artifacts": [
+              "Form I-9 with Section 2 completed on the hire date"
+            ],
+            "retention_period": "Later of 3 years after hire or 1 year after termination"
+          },
+          "forms": [
+            {
+              "form_id": "I-9",
+              "title": "Employment Eligibility Verification",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/iii]",
+              "quote": "An employer who hires an individual for employment for a duration of less than three business days must comply with paragraphs (b)(1)(ii)(A) and (b)(1)(ii)(B) of this section at the time of the hire.",
+              "locator": "8 CFR 274a.2(b)(1)(iii)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/iii]",
+              "quote": "An employer may not accept a receipt",
+              "locator": "8 CFR 274a.2(b)(1)(iii)"
+            },
+            {
+              "field": "timing",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/iii]",
+              "quote": "at the time of the hire",
+              "locator": "8 CFR 274a.2(b)(1)(iii)"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/iii]",
+              "quote": "for a duration of less than three business days",
+              "locator": "8 CFR 274a.2(b)(1)(iii)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/2]",
+              "quote": "Form I-9 can be in paper or electronic format.",
+              "locator": "8 CFR 274a.2(a)(2)"
+            },
+            {
+              "field": "evidence",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/2/i/A]",
+              "quote": "In the case of an employer, three years after the date of the hire or one year after the date the individual",
+              "locator": "8 CFR 274a.2(b)(2)(i)(A)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "applicability",
+              "note": "The source threshold is business days; the dictionary only has expected_duration_days (calendar). Using lt 3 calendar days under-captures, e.g. a 4-calendar-day stint spanning a weekend. placement.expected_duration_business_days is proposed.",
+              "basis": "Fact Dictionary gap"
+            },
+            {
+              "field": "action_spec",
+              "note": "(b)(1)(iii) imposes one combined at-hire duty covering examination and Section 2. It is bundled here because the deadline is shared; the reviewer may split it.",
+              "basis": "8 CFR 274a.2(b)(1)(iii)"
+            },
+            {
+              "field": "responsible_party",
+              "note": "The provision addresses 'an employer'. Agents may act per (b)(1)(ii).",
+              "basis": "8 CFR 274a.2(b)(1)(ii)"
+            },
+            {
+              "field": "phase",
+              "note": "Due at hire, i.e. day one.",
+              "basis": "Inference"
+            },
+            {
+              "field": "trigger",
+              "note": "Hire is equated with work starting.",
+              "basis": "Inference"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "Applies to new hires.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "Place where work is performed in the U.S.",
+              "basis": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "effective_from",
+              "note": "Only the CFR edition date is available.",
+              "basis": "Source edition metadata"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 3,
+            "enforcement": "high",
+            "blocks_start": true,
+            "litigation_exposure": "low",
+            "rationale": "Due at hire, so it gates the first shift for short gigs. It is an I-9 paperwork violation if missed."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-section2.joiner",
+              "rationale": "Overrides the 3-business-day timing for short engagements."
+            },
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-document-examination.joiner",
+              "rationale": "Same examination at an earlier deadline, with no receipts."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "applicability",
+              "confidence": 0.55
+            }
+          ],
+          "open_questions": [
+            "Should the standard Section 2 and examination records exclude short engagements once a business-day duration fact exists?"
+          ]
+        },
+        {
+          "key": "us.fed.work-authorization.i9-receipt-replacement.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "Obtain the actual document after accepting a Form I-9 receipt",
+          "summary": "Where a receipt was accepted, the worker must present the replacement document within 90 days of hire (lost, stolen or damaged documents, and refugees), or the Form I-551 by expiry of the temporary I-551 stamp. The employer examines it and updates the I-9.",
+          "action_type": "collect_document",
+          "action_spec_json": "{\"acceptable_documents\":[{\"label\":\"Receipt for replacement of lost, stolen or damaged document\",\"documents\":[\"The replacement document\"]},{\"label\":\"I-94/I-94A with unexpired temporary I-551 stamp (receipt for I-551)\",\"documents\":[\"Form I-551\"]},{\"label\":\"I-94/I-94A with refugee admission stamp (receipt for I-766)\",\"documents\":[\"Unexpired Form I-766\",\"Unrestricted Social Security card plus a List B identity document\"]}],\"originals_required\":true,\"expiry_rules\":\"Replacement or refugee document within 90 days of hire (in reverification, 90 days from the authorization expiry date). Form I-551 by the expiration of the temporary I-551 stamp, or within one year of I-94 issuance if the stamp has no expiration date.\"}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "initial_period",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "worker",
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 90,
+            "unit": "calendar_days",
+            "bound": "within"
+          },
+          "recurrence_json": null,
+          "evidence": {
+            "artifacts": [
+              "Form I-9 updated with the replacement document details"
+            ],
+            "retention_period": "Later of 3 years after hire or 1 year after termination"
+          },
+          "forms": [
+            {
+              "form_id": "I-9",
+              "title": "Employment Eligibility Verification",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vi/A/3]",
+              "quote": "Presents the replacement document within 90 days of the hire",
+              "locator": "8 CFR 274a.2(b)(1)(vi)(A)(3)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vi/B/2]",
+              "quote": "Presents the Form I-551 by the expiration date of the",
+              "locator": "8 CFR 274a.2(b)(1)(vi)(B)(2)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vi/C/2]",
+              "quote": "Presents, within 90 days of the hire or, in the case of reverification, the date employment authorization expires",
+              "locator": "8 CFR 274a.2(b)(1)(vi)(C)(2)"
+            },
+            {
+              "field": "timing",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vi/A/3]",
+              "quote": "within 90 days of the hire",
+              "locator": "8 CFR 274a.2(b)(1)(vi)(A)(3)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vi]",
+              "quote": "must accept a receipt for the application for a replacement document",
+              "locator": "8 CFR 274a.2(b)(1)(vi)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/2]",
+              "quote": "Form I-9 can be in paper or electronic format.",
+              "locator": "8 CFR 274a.2(a)(2)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "applicability",
+              "note": "This only applies when a receipt was accepted, and the dictionary lacks that fact. The broad predicate over-applies; worker.i9_receipt_type is proposed.",
+              "basis": "Fact Dictionary gap"
+            },
+            {
+              "field": "timing",
+              "note": "90 days is the deadline for replacement and refugee receipts. The temporary I-551 case uses the stamp expiry (or one year from I-94 issuance) and is captured in action_spec only.",
+              "basis": "8 CFR 274a.2(b)(1)(vi)(B)(2)"
+            },
+            {
+              "field": "evidence",
+              "note": "Updating the I-9 with the new document is inferred from the examination and recording duties in (b)(1)(ii) and (v).",
+              "basis": "Inference"
+            },
+            {
+              "field": "phase",
+              "note": "Follow-up falls within the first 90 days.",
+              "basis": "Inference"
+            },
+            {
+              "field": "trigger",
+              "note": "The 90 days run from hire, equated with work starting.",
+              "basis": "Inference"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "The joiner variant only; the reverification variant is covered in the reverification record.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "Place where work is performed in the U.S.",
+              "basis": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "effective_from",
+              "note": "Only the CFR edition date is available.",
+              "basis": "Source edition metadata"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 3,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "An incomplete I-9 is a paperwork violation. The worker is already working on the receipt."
+          },
+          "relations": [
+            {
+              "type": "depends_on",
+              "key": "us.fed.work-authorization.i9-document-examination.joiner",
+              "rationale": "Arises only from a receipt accepted at examination."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "applicability",
+              "confidence": 0.5
+            },
+            {
+              "field": "timing",
+              "confidence": 0.7
+            }
+          ],
+          "open_questions": [
+            "Should the temporary I-551 stamp variant, which has a different deadline, be split into its own record?"
+          ]
+        },
+        {
+          "key": "us.fed.work-authorization.i9-reverification.mover",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "Reverify on Form I-9 no later than the date work authorization expires",
+          "summary": "When a worker's employment authorization expires, the employer must reverify on Form I-9 by the expiry date using a document showing continuing eligibility or a new grant. Otherwise the worker may no longer be employed. For EADs auto-extended via Form I-797C, reverify at the end of the extension.",
+          "action_type": "complete_form",
+          "action_spec_json": "{\"form_ref\":\"Form I-9 (reverification)\",\"sections\":[{\"section\":\"Reverification (Supplement B on the current edition per USCIS form instructions; not named in sources)\",\"completed_by\":\"employer\"}],\"signature_rules\":\"Worker presents a document showing continuing eligibility or a new grant of work authorization. Employer examines it per (b)(1)(ii)(A)/(ix), records the document ID number and expiration date, and signs by handwritten signature or by electronic signature per 8 CFR 274a.2(i). For a Form I-766 presented with a Form I-797C auto-extension notice, reverify at the end of the automatically extended period, not on the card date.\"}",
+          "lifecycle_stage": [
+            "mover"
+          ],
+          "phase": "ongoing",
+          "trigger_event": "document.expiring",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]},{\"eq\":[\"worker.work_authorization_category\",\"authorized_alien\"]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "employer",
+            "worker"
+          ],
+          "timing": {
+            "anchor": "employment_authorization.expiration_date",
+            "offset": 0,
+            "unit": "calendar_days",
+            "bound": "on_or_before"
+          },
+          "recurrence_json": "{\"rule\":\"on_expiry\"}",
+          "evidence": {
+            "artifacts": [
+              "Form I-9 reverification entry with new document details and signature"
+            ],
+            "retention_period": "Later of 3 years after hire or 1 year after termination"
+          },
+          "forms": [
+            {
+              "form_id": "I-9",
+              "title": "Employment Eligibility Verification",
+              "edition": null
+            }
+          ],
+          "penalty": {
+            "text": "If the worker is not reverified, the individual may no longer be employed.",
+            "citation_locator": "8 CFR 274a.2(b)(1)(vii)",
+            "severity": 4
+          },
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vii]",
+              "quote": "must reverify on the Form I-9 to reflect that the individual is still authorized to work in the United States",
+              "locator": "8 CFR 274a.2(b)(1)(vii)"
+            },
+            {
+              "field": "timing",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vii]",
+              "quote": "Reverification on the Form I-9 must occur not later than the date work authorization expires",
+              "locator": "8 CFR 274a.2(b)(1)(vii)"
+            },
+            {
+              "field": "recurrence",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vii]",
+              "quote": "Reverification on the Form I-9 must occur not later than the date work authorization expires",
+              "locator": "8 CFR 274a.2(b)(1)(vii)"
+            },
+            {
+              "field": "trigger",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vii]",
+              "quote": "Reverification on the Form I-9 must occur not later than the date work authorization expires",
+              "locator": "8 CFR 274a.2(b)(1)(vii)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vii]",
+              "quote": "the employee or referred individual must present a document that either shows continuing employment eligibility or is a new grant of work authorization",
+              "locator": "8 CFR 274a.2(b)(1)(vii)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vii~2]",
+              "quote": "reverification applies upon the expiration of the automatically extended validity period",
+              "locator": "8 CFR 274a.2(b)(1)(vii) as amended by 89 FR 101267"
+            },
+            {
+              "field": "penalty",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/vii]",
+              "quote": "otherwise, the individual may no longer be employed, recruited, or referred",
+              "locator": "8 CFR 274a.2(b)(1)(vii)"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/i~3]",
+              "quote": "effective Jan. 13, 2025",
+              "locator": "89 FR 101267 (Dec. 13, 2024)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/2]",
+              "quote": "Form I-9 can be in paper or electronic format.",
+              "locator": "8 CFR 274a.2(a)(2)"
+            },
+            {
+              "field": "evidence",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/2/i/A]",
+              "quote": "In the case of an employer, three years after the date of the hire or one year after the date the individual",
+              "locator": "8 CFR 274a.2(b)(1)(i)(A)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "applicability",
+              "note": "Limited to authorized_alien. Citizens and noncitizen nationals have no expiring authorization. Excluding lawful permanent residents rests on USCIS guidance from memory (an expiring I-551 does not trigger reverification); this is not in the sources.",
+              "basis": "Inference plus memory"
+            },
+            {
+              "field": "recurrence",
+              "note": "Recurs on each expiry of the worker's current employment authorization, i.e. the expiry of the List A or List C document used. For auto-extended EADs, the expiry is the end of the extension.",
+              "basis": "8 CFR 274a.2(b)(1)(vii)"
+            },
+            {
+              "field": "action_spec",
+              "note": "The reverification section name (Supplement B) comes from USCIS form instructions, from memory.",
+              "basis": "Memory"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "A status change for an existing worker is treated as mover. Rehire reverification under (c)(1)(ii) is covered via the rehire record.",
+              "basis": "Inference"
+            },
+            {
+              "field": "phase",
+              "note": "An ongoing duty during employment.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "Place where work is performed in the U.S.",
+              "basis": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "effective_from",
+              "note": "Core duty: the CFR edition date of 2025-01-01. The amended auto-extension sentence took effect 2025-01-13.",
+              "basis": "Source edition plus 89 FR 101267 note"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 4,
+            "enforcement": "high",
+            "blocks_start": false,
+            "litigation_exposure": "medium",
+            "rationale": "Without reverification the worker may no longer be employed. Reverifying too broadly risks 274B claims (from memory)."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-rehire.joiner",
+              "rationale": "A rehire with expired authorization requires reverification under (c)(1)(ii)."
+            },
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-receipt-replacement.joiner",
+              "rationale": "Receipt rules also apply in reverification."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "applicability",
+              "confidence": 0.7
+            },
+            {
+              "field": "action_spec",
+              "confidence": 0.75
+            }
+          ],
+          "open_questions": [
+            "Confirm the exclusion of LPRs and List B identity-document expiry from reverification.",
+            "Should 'lifecycle_stage' also include joiner for the rehire case?"
+          ]
+        },
+        {
+          "key": "us.fed.work-authorization.i9-rehire.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "Rehire on a prior Form I-9: update with rehire date",
+          "summary": "An employer that rehires a worker within three years of the prior I-9's initial execution may rely on that I-9, but only if it relates to the worker, the worker is still eligible, and the employer updates it with the rehire date. If authorization has expired, the employer must reverify.",
+          "action_type": "complete_form",
+          "action_spec_json": "{\"form_ref\":\"Form I-9 (previously executed)\",\"sections\":[{\"section\":\"Rehire date update (Supplement B on current edition per form instructions; not named in sources)\",\"completed_by\":\"employer\"}],\"signature_rules\":\"This is an alternative to a new I-9. It is available only if the employer previously completed a compliant I-9 for the worker, the I-9 relates to the worker, the worker is still eligible, and the rehire is within 3 years of the I-9's initial execution. If authorization has expired, reverify per (b)(1)(vii).\"}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "day_one",
+          "trigger_event": "placement.created",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]},{\"eq\":[\"worker.is_rehire\",true]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": null,
+          "recurrence_json": null,
+          "evidence": {
+            "artifacts": [
+              "Prior Form I-9 updated with the rehire date"
+            ],
+            "retention_period": "Later of 3 years from initial I-9 execution or 1 year after termination"
+          },
+          "forms": [
+            {
+              "form_id": "I-9",
+              "title": "Employment Eligibility Verification",
+              "edition": null
+            }
+          ],
+          "penalty": null,
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/c/1/i]",
+              "quote": "if the individual is hired within three years of the date of the initial execution of the Form I-9 and the employer updates the Form I-9 to reflect the date of rehire",
+              "locator": "8 CFR 274a.2(c)(1)(i)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/c/1/ii]",
+              "quote": "the employer must reverify such employment authorization on the Form I-9",
+              "locator": "8 CFR 274a.2(c)(1)(ii)"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/c/1]",
+              "quote": "When an employer hires an individual whom that person or entity has previously employed",
+              "locator": "8 CFR 274a.2(c)(1)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/c/1]",
+              "quote": "When an employer hires an individual whom that person or entity has previously employed",
+              "locator": "8 CFR 274a.2(c)(1)"
+            },
+            {
+              "field": "evidence",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/c/2]",
+              "quote": "the employer shall retain the Form I-9 for a period of three years commencing from the date of the initial execution of the Form I-9 or one year after the individual",
+              "locator": "8 CFR 274a.2(c)(2)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/2]",
+              "quote": "Form I-9 can be in paper or electronic format.",
+              "locator": "8 CFR 274a.2(a)(2)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "kind",
+              "note": "This is an elective alternative to a new I-9; it becomes an obligation once the employer relies on the prior form.",
+              "basis": "8 CFR 274a.2(c)(1) 'may (in lieu of completing a new Form I-9)'"
+            },
+            {
+              "field": "applicability",
+              "note": "The 3-year window runs from the prior I-9's execution date, which the dictionary lacks. worker.days_since_last_employment is not equivalent, so worker.prior_i9_execution_date is proposed.",
+              "basis": "Fact Dictionary gap"
+            },
+            {
+              "field": "timing",
+              "note": "The sources set no deadline for the rehire update. Null; the reviewer should decide whether to align it with the Section 2 window.",
+              "basis": "Silence in sources"
+            },
+            {
+              "field": "phase",
+              "note": "The update is assumed to occur at rehire.",
+              "basis": "Inference"
+            },
+            {
+              "field": "trigger",
+              "note": "A new placement for a rehired worker.",
+              "basis": "Inference"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "A rehire is a joiner.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "Place where work is performed in the U.S.",
+              "basis": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "effective_from",
+              "note": "Only the CFR edition date is available.",
+              "basis": "Source edition metadata"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 3,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "Paperwork risk. The expired-authorization branch (no employment) is handled by the reverification record."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-reverification.mover",
+              "rationale": "Reverify if authorization has expired at rehire."
+            },
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-section1.joiner",
+              "rationale": "Without this option, a new I-9 is required."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "applicability",
+              "confidence": 0.55
+            },
+            {
+              "field": "kind",
+              "confidence": 0.65
+            }
+          ],
+          "open_questions": [
+            "What deadline applies to the rehire-date update?"
+          ]
+        },
+        {
+          "key": "us.fed.work-authorization.i9-retention.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "Retain Form I-9 and produce it for inspection",
+          "summary": "Retain each Form I-9 until 3 years after hire or 1 year after termination, whichever is later. Electronic storage must meet the 274a.2(e)-(i) standards. Forms must be produced for government inspection on at least 3 business days' notice.",
+          "action_type": "retain_record",
+          "action_spec_json": "{\"what\":\"Form I-9 (paper, electronic, or microfilm/microfiche) and any document copies made\",\"period\":\"Later of 3 years after hire or 1 year after termination; for rehires on a prior I-9, later of 3 years from initial execution or 1 year after termination\",\"anchor\":\"Date of hire and date employment terminated\",\"storage_rules\":\"Electronic systems need integrity controls, indexing, legible reproduction, a security program and audit trails (274a.2(e)-(i)). Document copies are kept with the I-9 or in employee records. Produce forms for inspection on at least 3 business days' notice.\"}",
+          "lifecycle_stage": [
+            "joiner",
+            "leaver"
+          ],
+          "phase": "ongoing",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": null,
+          "recurrence_json": null,
+          "evidence": {
+            "artifacts": [
+              "Retained Form I-9 and supporting copies",
+              "System descriptions, indexing and audit trails if retained electronically"
+            ],
+            "retention_period": "Later of 3 years after hire or 1 year after termination"
+          },
+          "forms": [
+            {
+              "form_id": "I-9",
+              "title": "Employment Eligibility Verification",
+              "edition": null
+            }
+          ],
+          "penalty": {
+            "text": "Any refusal or delay in presenting Forms I-9 for inspection violates the INA 274A(b)(3) retention requirements. Amounts are not in the sources.",
+            "citation_locator": "8 CFR 274a.2(b)(2)(ii)",
+            "severity": 3
+          },
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/2/i]",
+              "quote": "must be retained by an employer or a recruiter or referrer for a fee for the following time periods",
+              "locator": "8 CFR 274a.2(b)(2)(i)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/2/i/A]",
+              "quote": "In the case of an employer, three years after the date of the hire or one year after the date the individual",
+              "locator": "8 CFR 274a.2(b)(2)(i)(A)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/2/ii]",
+              "quote": "shall be provided with at least three business days notice prior to an inspection of Forms I-9",
+              "locator": "8 CFR 274a.2(b)(2)(ii)"
+            },
+            {
+              "field": "evidence",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/3]",
+              "quote": "it must either be retained with the Form I-9 or stored with the employee",
+              "locator": "8 CFR 274a.2(b)(3)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/2/i]",
+              "quote": "must be retained by an employer or a recruiter or referrer for a fee for the following time periods",
+              "locator": "8 CFR 274a.2(b)(2)(i)"
+            },
+            {
+              "field": "penalty",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/2/ii]",
+              "quote": "Any refusal or delay in presentation of the Forms I-9 for inspection is a violation of the retention requirements",
+              "locator": "8 CFR 274a.2(b)(2)(ii)"
+            },
+            {
+              "field": "forms",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/a/2]",
+              "quote": "Form I-9 can be in paper or electronic format.",
+              "locator": "8 CFR 274a.2(a)(2)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "lifecycle_stage",
+              "note": "Retention starts at hire and runs past separation, so the record spans joiner and leaver.",
+              "basis": "8 CFR 274a.2(b)(2)(i)(A)"
+            },
+            {
+              "field": "phase",
+              "note": "A continuing duty.",
+              "basis": "Inference"
+            },
+            {
+              "field": "trigger",
+              "note": "The record exists from hire.",
+              "basis": "Inference"
+            },
+            {
+              "field": "timing",
+              "note": "No action deadline; the period is expressed in evidence and action_spec.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "Follows the I-9 duty: place of U.S. work.",
+              "basis": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "applicability",
+              "note": "Same scope as the I-9 completion records.",
+              "basis": "Inference"
+            },
+            {
+              "field": "effective_from",
+              "note": "Only the CFR edition date is available.",
+              "basis": "Source edition metadata"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 3,
+            "enforcement": "high",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "Audit production failures are violations. Lost electronic records also violate 274A(b)(3) (274a.2(g)(2))."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-section1.joiner",
+              "rationale": "Retains the form created at hire."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "lifecycle_stage",
+              "confidence": 0.7
+            }
+          ],
+          "open_questions": []
+        },
+        {
+          "key": "us.fed.work-authorization.i9-continuing-employment.mover",
+          "change_action": "new",
+          "kind": "no_requirement",
+          "obligation_domain": "work_authorization",
+          "title": "No new Form I-9 for continuing-employment changes",
+          "summary": "No new I-9 is required for an existing worker who continues in employment with a reasonable expectation of employment. This covers promotion, demotion, a raise, transfer between units, approved leave, temporary layoff, strikes, reinstatement, related or successor employers, and seasonal work.",
+          "action_type": "other",
+          "action_spec_json": "{\"description\":\"Looked for any requirement to complete a new Form I-9 on mover events. Under 274a.2(b)(1)(viii), the employer is not deemed to hire an individual continuing in employment with a reasonable expectation of employment. The employer must be able to establish that expectation, and a successor employer must obtain and maintain the prior employer's I-9s.\"}",
+          "lifecycle_stage": [
+            "mover"
+          ],
+          "phase": "change_event",
+          "trigger_event": "role.changed",
+          "trigger_changed_facts": [
+            "role.pay_rate",
+            "role.occupation_codes",
+            "role.is_supervisor",
+            "employer.entity_id"
+          ],
+          "applicability_json": "{\"and\":[{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": null,
+          "recurrence_json": null,
+          "evidence": null,
+          "forms": [],
+          "penalty": null,
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/viii]",
+              "quote": "An employer will not be deemed to have hired an individual for employment if the individual is continuing in his or her employment and has a reasonable expectation of employment at all times.",
+              "locator": "8 CFR 274a.2(b)(1)(viii)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/viii/A/2]",
+              "quote": "An individual is promoted, demoted, or gets a pay raise;",
+              "locator": "8 CFR 274a.2(b)(1)(viii)(A)(2)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/viii/A/6]",
+              "quote": "An individual transfers from one distinct unit of an employer to another distinct unit of the same employer",
+              "locator": "8 CFR 274a.2(b)(1)(viii)(A)(6)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/viii/B]",
+              "quote": "must also establish that the individual expected to resume employment at all times",
+              "locator": "8 CFR 274a.2(b)(1)(viii)(B)"
+            },
+            {
+              "field": "trigger",
+              "source_id": "src_us_cfr_8_274a_2",
+              "node_path": "[274a.2/b/1/viii/A/2]",
+              "quote": "An individual is promoted, demoted, or gets a pay raise;",
+              "locator": "8 CFR 274a.2(b)(1)(viii)(A)(2)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "trigger",
+              "note": "role.changed is the primary trigger. The same rule covers placement.changed and entity.changed (successor or related employer).",
+              "basis": "8 CFR 274a.2(b)(1)(viii)(A)"
+            },
+            {
+              "field": "applicability",
+              "note": "Same scope as the I-9 records. The reasonable-expectation test is case by case and is not encoded.",
+              "basis": "8 CFR 274a.2(b)(1)(viii)(B)"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "Mover events for existing workers.",
+              "basis": "Inference"
+            },
+            {
+              "field": "phase",
+              "note": "Change event.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "Place of U.S. work.",
+              "basis": "8 CFR 274a.2(a)"
+            },
+            {
+              "field": "effective_from",
+              "note": "Only the CFR edition date is available.",
+              "basis": "Source edition metadata"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 1,
+            "enforcement": "low",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "An assertion of no requirement. The risk lies only in misapplying it to a break in employment."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.i9-reverification.mover",
+              "rationale": "Reverification still applies on expiry during continuing employment."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "trigger_changed_facts",
+              "confidence": 0.6
+            }
+          ],
+          "open_questions": [
+            "Should the successor-employer condition (obtain and maintain the prior I-9s on entity.changed) be its own obligation record?"
+          ]
+        },
+        {
+          "key": "us.fed.work-authorization.everify-federal-contractor-new-hire.joiner",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "Federal contractor: E-Verify every new U.S. hire within 3 business days",
+          "summary": "A contractor whose contract includes FAR 52.222-54 must initiate E-Verify for all new hires working in the U.S., whether or not they are assigned to the contract, within 3 business days after the date of hire. If enrolled for less than 90 days, this starts within 90 days of enrollment.",
+          "action_type": "verify",
+          "action_spec_json": "{\"what\":\"Employment eligibility of each new hire working in the United States, whether or not assigned to the contract\",\"system_or_vendor_category\":\"E-Verify (DHS/SSA)\",\"acceptable_outcomes\":[\"Employment authorized\"],\"non_confirmation_handling\":\"Follow the E-Verify MOU; MOU terms are not in the sources.\"}",
+          "lifecycle_stage": [
+            "joiner"
+          ],
+          "phase": "initial_period",
+          "trigger_event": "work.started",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"eq\":[\"employer.is_federal_contractor\",true]},{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "work.started",
+            "offset": 3,
+            "unit": "business_days",
+            "bound": "within"
+          },
+          "recurrence_json": null,
+          "evidence": {
+            "artifacts": [
+              "E-Verify case number and result for each new hire"
+            ],
+            "retention_period": null
+          },
+          "forms": [],
+          "penalty": {
+            "text": "DHS or SSA may terminate the MOU and deny E-Verify access. The contractor is then referred to a suspending and debarring official.",
+            "citation_locator": "48 CFR 52.222-54(b)(5)(i)",
+            "severity": 3
+          },
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "The Contractor shall initiate verification of all new hires of the Contractor, who are working in the United States, whether or not assigned to the contract, within 3 business days after the date of hire",
+              "locator": "48 CFR 52.222-54(b)(2)(i)(A)"
+            },
+            {
+              "field": "timing",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "within 3 business days after the date of hire",
+              "locator": "48 CFR 52.222-54(b)(2)(i)(A)"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro]",
+              "quote": "As prescribed in 22.1803, insert the following clause:",
+              "locator": "48 CFR 52.222-54"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "the Contractor may choose to verify only employees assigned to the contract, whether existing employees or new hires",
+              "locator": "48 CFR 52.222-54(b)(3)"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "The Contractor is not required by this clause to perform additional employment verification using E-Verify for any employee",
+              "locator": "48 CFR 52.222-54(d)"
+            },
+            {
+              "field": "action_spec",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "The Contractor shall comply, for the period of performance of this contract, with the requirements of the E-Verify program MOU.",
+              "locator": "48 CFR 52.222-54(b)(5)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "Has a value of more than $3,500",
+              "locator": "48 CFR 52.222-54(e)(2)"
+            },
+            {
+              "field": "penalty",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "the Contractor will be referred to a suspending and debarring official",
+              "locator": "48 CFR 52.222-54(b)(5)(i)"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "Employment Eligibility Verification (JAN 2025)",
+              "locator": "48 CFR 52.222-54 (clause date)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "applicability",
+              "note": "employer.is_federal_contractor is broader than 'holds a contract containing 52.222-54'; employer.has_far_everify_clause is proposed. Not encoded: optional assigned-only verification for higher-education institutions, state/local/tribal governments and sureties ((b)(3)), and the (d) exemptions (previously E-Verified, active clearance, HSPD-12 credential).",
+              "basis": "48 CFR 52.222-54(b)(3), (d)"
+            },
+            {
+              "field": "timing",
+              "note": "If not enrolled at award, or enrolled for less than 90 days, new-hire verification begins within 90 days of enrollment. 'Date of hire' is assumed to be the I-9 hire date.",
+              "basis": "48 CFR 52.222-54(b)(1)(ii), (b)(2)(i)(B)"
+            },
+            {
+              "field": "responsible_party",
+              "note": "The cited (e)(2) span supports subcontractor flowdown. Staffing agencies furnishing services to a covered contractor receive the clause through that flowdown when the subcontract exceeds $3,500 and includes U.S. work.",
+              "basis": "48 CFR 52.222-54(e)"
+            },
+            {
+              "field": "evidence",
+              "note": "Keeping the case number and result is assumed from MOU practice (memory); not stated in the sources.",
+              "basis": "Memory"
+            },
+            {
+              "field": "phase",
+              "note": "Within 3 business days after start.",
+              "basis": "Inference"
+            },
+            {
+              "field": "trigger",
+              "note": "Hire is equated with work starting.",
+              "basis": "Inference"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "New hires.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "'Working in the United States' is read as the place of work.",
+              "basis": "48 CFR 52.222-54(b)(2)(i)"
+            },
+            {
+              "field": "effective_from",
+              "note": "The source gives only the clause month (JAN 2025), so the first of the month is used. In practice the duty runs from award of a contract containing the clause.",
+              "basis": "Clause date"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 3,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "Breach risks MOU termination and debarment referral (loss of federal contracts). Verification follows hire, so it does not block the start."
+          },
+          "relations": [
+            {
+              "type": "depends_on",
+              "key": "us.fed.work-authorization.i9-section2.joiner",
+              "rationale": "E-Verify cases are created from completed I-9 data (from memory)."
+            },
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.everify-federal-contractor-assignment.mover",
+              "rationale": "Companion duty for existing employees assigned to the contract."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "applicability",
+              "confidence": 0.55
+            },
+            {
+              "field": "effective_from",
+              "confidence": 0.5
+            }
+          ],
+          "open_questions": [
+            "Encode the (d) exemptions once a fact exists (worker.everify_exempt_basis)?",
+            "Is employer.is_federal_contractor acceptable as a proxy until has_far_everify_clause is added?"
+          ]
+        },
+        {
+          "key": "us.fed.work-authorization.everify-federal-contractor-assignment.mover",
+          "change_action": "new",
+          "kind": "obligation",
+          "obligation_domain": "work_authorization",
+          "title": "Federal contractor: E-Verify existing employees assigned to the contract",
+          "summary": "For each employee assigned to a contract with FAR 52.222-54, the contractor initiates E-Verify by the later of 90 days after contract award (or enrollment) or 30 days after assignment.",
+          "action_type": "verify",
+          "action_spec_json": "{\"what\":\"Employment eligibility of each employee assigned to the contract who directly performs work under it in the U.S. and was hired after Nov 6, 1986 (after Nov 27, 2009 in CNMI); excludes support and overhead staff with no substantial contract duties\",\"system_or_vendor_category\":\"E-Verify (DHS/SSA)\",\"acceptable_outcomes\":[\"Employment authorized\"],\"non_confirmation_handling\":\"Follow the E-Verify MOU; terms are not in the sources.\"}",
+          "lifecycle_stage": [
+            "mover"
+          ],
+          "phase": "change_event",
+          "trigger_event": "placement.changed",
+          "trigger_changed_facts": [],
+          "applicability_json": "{\"and\":[{\"eq\":[\"employer.is_federal_contractor\",true]},{\"not\":{\"in\":[\"worker.classification\",[\"contractor\",\"volunteer\"]]}},{\"or\":[{\"within_authority\":[\"worksite.authorities\",\"auth_us\"]},{\"within_authority\":[\"remote_location.authorities\",\"auth_us\"]}]}]}",
+          "location_basis": [
+            "worksite",
+            "remote_location"
+          ],
+          "attaches_to": "placement",
+          "responsible_party": [
+            "employer"
+          ],
+          "timing": {
+            "anchor": "contract_assignment",
+            "offset": 30,
+            "unit": "calendar_days",
+            "bound": "within"
+          },
+          "recurrence_json": null,
+          "evidence": {
+            "artifacts": [
+              "E-Verify case number and result for each assigned employee"
+            ],
+            "retention_period": null
+          },
+          "forms": [],
+          "penalty": {
+            "text": "DHS or SSA may terminate the MOU and deny E-Verify access. The contractor is then referred to a suspending and debarring official.",
+            "citation_locator": "48 CFR 52.222-54(b)(5)(i)",
+            "severity": 3
+          },
+          "effective_from": "2025-01-01",
+          "effective_to": null,
+          "citations": [
+            {
+              "field": "kind",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "For each employee assigned to the contract, the Contractor shall initiate verification within 90 calendar days after date of contract award or within 30 days after assignment to the contract, whichever date is later",
+              "locator": "48 CFR 52.222-54(b)(2)(ii)"
+            },
+            {
+              "field": "timing",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "or within 30 calendar days of the employee",
+              "locator": "48 CFR 52.222-54(b)(1)(iii)"
+            },
+            {
+              "field": "applicability",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "who is directly performing work, in the United States, under a contract that is required to include the clause prescribed at 22.1803",
+              "locator": "48 CFR 52.222-54(a)"
+            },
+            {
+              "field": "trigger",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "within 30 days after assignment to the contract",
+              "locator": "48 CFR 52.222-54(b)(2)(ii)"
+            },
+            {
+              "field": "responsible_party",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "For each employee assigned to the contract, the Contractor shall initiate verification",
+              "locator": "48 CFR 52.222-54(b)(2)(ii)"
+            },
+            {
+              "field": "penalty",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "the Contractor will be referred to a suspending and debarring official",
+              "locator": "48 CFR 52.222-54(b)(5)(i)"
+            },
+            {
+              "field": "effective_from",
+              "source_id": "src_us_cfr_48_52_222_54",
+              "node_path": "[52.222-54/intro~2]",
+              "quote": "Employment Eligibility Verification (JAN 2025)",
+              "locator": "48 CFR 52.222-54 (clause date)"
+            }
+          ],
+          "interpretation_notes": [
+            {
+              "field": "timing",
+              "note": "The actual deadline is the later of 90 days after award (or after enrollment, if not enrolled at award) and 30 days after assignment. The timing object captures only the 30-day leg. (b)(2)(ii) says '30 days' without 'calendar'; (b)(1)(iii) says calendar days.",
+              "basis": "48 CFR 52.222-54(b)(1)(iii), (b)(2)(ii)"
+            },
+            {
+              "field": "applicability",
+              "note": "The dictionary cannot express assignment to a covered contract, so placement.assigned_to_everify_contract is proposed. The pre-1986 hire and support-staff exclusions and the (d) exemptions are not encoded. New hires are already covered by the new-hire record.",
+              "basis": "Fact Dictionary gap; 48 CFR 52.222-54(a), (d)"
+            },
+            {
+              "field": "evidence",
+              "note": "Retention of case records comes from memory (MOU); not in the sources.",
+              "basis": "Memory"
+            },
+            {
+              "field": "lifecycle_stage",
+              "note": "Assignment of an existing employee is a mover event.",
+              "basis": "Inference"
+            },
+            {
+              "field": "phase",
+              "note": "Change event.",
+              "basis": "Inference"
+            },
+            {
+              "field": "location_basis",
+              "note": "Work performed in the U.S.",
+              "basis": "48 CFR 52.222-54(a)"
+            },
+            {
+              "field": "effective_from",
+              "note": "Only the clause month is available.",
+              "basis": "Clause date"
+            }
+          ],
+          "risk_rubric": {
+            "penalty_severity": 3,
+            "enforcement": "medium",
+            "blocks_start": false,
+            "litigation_exposure": "low",
+            "rationale": "Contract compliance with debarment-referral exposure. It does not block work on the assignment."
+          },
+          "relations": [
+            {
+              "type": "related",
+              "key": "us.fed.work-authorization.everify-federal-contractor-new-hire.joiner",
+              "rationale": "Same clause; new-hire versus assigned-employee duties."
+            }
+          ],
+          "field_confidence": [
+            {
+              "field": "timing",
+              "confidence": 0.6
+            },
+            {
+              "field": "applicability",
+              "confidence": 0.5
+            }
+          ],
+          "open_questions": [
+            "How should the 'whichever is later' deadline be modeled in timing?"
+          ]
+        }
+      ],
+      "proposed_facts": [
+        {
+          "fact_key": "placement.expected_duration_business_days",
+          "family": "placement",
+          "type": "number",
+          "description": "Expected duration of employment in business days.",
+          "allowed_values": [],
+          "rationale": "8 CFR 274a.2(b)(1)(iii) uses a threshold of less than 3 business days."
+        },
+        {
+          "fact_key": "worker.i9_receipt_type",
+          "family": "worker",
+          "type": "enum",
+          "description": "Type of receipt accepted for Form I-9, if any.",
+          "allowed_values": [
+            "none",
+            "replacement_document",
+            "temporary_i551",
+            "refugee_i94"
+          ],
+          "rationale": "Receipt follow-up deadlines under 274a.2(b)(1)(vi)."
+        },
+        {
+          "fact_key": "worker.prior_i9_execution_date",
+          "family": "worker",
+          "type": "date",
+          "description": "Initial execution date of the worker's prior Form I-9 with this employer.",
+          "allowed_values": [],
+          "rationale": "The rehire 3-year window under 274a.2(c)(1)(i)."
+        },
+        {
+          "fact_key": "worker.employment_authorization_expiration_date",
+          "family": "worker",
+          "type": "date",
+          "description": "Expiry of the worker's current employment authorization, including any automatic EAD extension.",
+          "allowed_values": [],
+          "rationale": "Reverification anchor under 274a.2(b)(1)(vii)."
+        },
+        {
+          "fact_key": "employer.has_far_everify_clause",
+          "family": "employer",
+          "type": "boolean",
+          "description": "Employer holds a contract or subcontract that includes FAR 52.222-54.",
+          "allowed_values": [],
+          "rationale": "is_federal_contractor is broader than the clause trigger."
+        },
+        {
+          "fact_key": "placement.assigned_to_everify_contract",
+          "family": "placement",
+          "type": "boolean",
+          "description": "Worker directly performs work under a contract containing FAR 52.222-54.",
+          "allowed_values": [],
+          "rationale": "Defines 'employee assigned to the contract' in 52.222-54(a)."
+        },
+        {
+          "fact_key": "worker.everify_exempt_basis",
+          "family": "worker",
+          "type": "enum",
+          "description": "Basis for exemption from FAR E-Verify verification.",
+          "allowed_values": [
+            "none",
+            "previously_verified_by_employer",
+            "active_security_clearance",
+            "hspd12_credential"
+          ],
+          "rationale": "FAR 52.222-54(d) exemptions."
+        }
+      ],
+      "agencies_named": [
+        {
+          "name": "U.S. Citizenship and Immigration Services",
+          "url": "http://www.uscis.gov",
+          "why": "Issues Form I-9 (274a.2(a)(2))."
+        },
+        {
+          "name": "Department of Homeland Security (E-Verify)",
+          "url": "https://www.e-Verify.gov",
+          "why": "Operates E-Verify, may terminate the MOU, and inspects Forms I-9."
+        },
+        {
+          "name": "Social Security Administration",
+          "url": null,
+          "why": "May terminate the E-Verify MOU (52.222-54(b)(5))."
+        },
+        {
+          "name": "Special Counsel for Immigration-Related Unfair Employment Practices",
+          "url": null,
+          "why": "May receive Forms I-9 for inspection (274a.2(b)(2)(iii))."
+        },
+        {
+          "name": "Department of Labor",
+          "url": null,
+          "why": "May inspect Forms I-9 (274a.2(b)(2)(iii))."
+        }
+      ],
+      "notes": "The recurrence on the reverification record now uses {\"rule\":\"on_expiry\"}; what expires is explained in an interpretation note. Applicability predicates use the 'in' operator as [fact, [values]].\n\nNot drafted (lower risk or entity-level), for reviewer triage:\n- FAR 52.222-54(b)(1)(i): enroll in E-Verify within 30 days of award.\n- (b)(4): optional verification of all employees within 180 days.\n- (b)(5): MOU compliance and re-enrollment.\n- (e): subcontract flowdown for services or construction over $3,500 with U.S. work.\n- 8 CFR 274a.2(e)-(i): electronic I-9 system standards (integrity, indexing, documentation, security, e-signatures). These are vendor and system obligations.\n- (b)(2)(iii): microfilm standards.\n- (b)(3): document copying is optional, and copying only for certain national origins or citizenship statuses should be avoided.\n- (b)(4): a prohibition limiting use of I-9 information to INA and specified Title 18 enforcement.\n- (b)(1)(viii)(A)(7): the successor employer must obtain and maintain the prior I-9s.\n- (a)(1), (b)(1)(iv), (d): duties of agricultural recruiters and referrers for a fee.\n- (b)(1)(v)(D): CNMI transitional documents.\n\nNo no_requirement record was drafted for a general (non-contractor) E-Verify mandate or for pre-offer document requests. The INA 274A/274B, 8 CFR 274a.1 (definitions) and 274a.10 (penalties) texts are not in the sources, so the absence of those rules cannot be confirmed. Penalty amounts are likewise absent."
+    },
+    "model": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "input_tokens": 25000,
+    "output_tokens": 52962,
+    "cost_usd": 1.15924,
+    "latency_ms": 412377,
+    "request_hash": "3cd92871a49d6a6117ad5b55a77bfcdbd8fffcbd4eac19fec6f8330a46c21583",
+    "replayed": false
+  }
+}

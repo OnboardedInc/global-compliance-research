@@ -365,6 +365,48 @@ const renderDiffs = (c: ChangeRecord) =>
     .join("\n");
 
 /** Coverage mode: draft an authority x domain from its registered sources. */
+/**
+ * Re-run conversion, citation checks and reconciliation on a job's saved model
+ * output, without calling a model. Use it when those checks improve: the new
+ * results land as new versions and go to review like any draft.
+ */
+export const rederiveJob = (job_id: string) =>
+  Effect.gen(function* () {
+    const engine = yield* Engine;
+    const job = engine.jobs.get(job_id);
+    if (!job) return yield* Effect.fail(new Error(`Unknown job ${job_id}`));
+    const runs = job.run_ids.map((id) => engine.runs.get(id)).filter((r): r is ExtractionRun => !!r);
+    const outputs = runs.map((r) => r.output as RawExtraction | undefined);
+    if (outputs.every((o) => !o?.requirements)) return yield* Effect.fail(new Error(`Job ${job_id} has no saved model output to re-derive`));
+    const byId = new Map(engine.authorities.list().map((a) => [a.authority_id, a]));
+    const snapshotIds = [...new Set(runs.flatMap((r) => r.input_ref.snapshot_ids))];
+    const snapshots = new Map(
+      snapshotIds.flatMap((sid) => {
+        const snap = engine.snapshot(sid);
+        const doc = snap && engine.normalized(snap.normalized_hash);
+        const src = snap && engine.sources.get(snap.source_id);
+        return snap && doc && src
+          ? [[src.source_id, { snapshot_id: sid, doc, can_display_text: src.license_terms.can_display_text, can_redistribute: src.license_terms.can_redistribute, attribution: src.license_terms.attribution }] as const]
+          : [];
+      }),
+    );
+    const ctx: DraftContext = {
+      authority_id: job.authority_id,
+      layer: "public",
+      dictionary: engine.dictionary,
+      domains: engine.domains,
+      snapshots,
+      knownAuthorities: (id) => byId.has(id),
+    };
+    const converted = outputs.map((o) => (o?.requirements ?? []).map((raw) => convertDraft(raw, ctx)));
+    const reconciled = reconcile(converted[0] ?? [], converted[1] ?? []);
+    const stored = engine.db.tx(() => storeReconciled(engine, reconciled, runs, job.mode, outputs));
+    const rederived: ExtractionJob = { ...job, job_id: newId("run").replace("run_", "job_"), drafts: stored.drafts, dropped: stored.dropped, created_at: engine.now(), cost_usd: 0 };
+    engine.jobs.put(rederived);
+    engine.ledger.append({ actor: { kind: "service", id: "extractor" }, action: "extraction.rederived", object_type: "job", object_id: rederived.job_id, after: { from_job: job_id, drafts: stored.drafts.length }, reason: "conversion or checks changed; no model call" });
+    return { job: rederived, runs };
+  });
+
 export const extractCoverage = (authority_id: string, domain_keys: ReadonlyArray<string>, opts: { configs?: readonly [ModelConfig, ModelConfig]; source_ids?: ReadonlyArray<string> } = {}) =>
   Effect.gen(function* () {
     const engine = yield* Engine;

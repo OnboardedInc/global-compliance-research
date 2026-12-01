@@ -13,7 +13,7 @@ import { isPilotAuthority } from "../registry/authorities.ts";
 import { computeCoverage, summarize } from "../coverage/coverage.ts";
 import type { Reviewer } from "../domain/Review.ts";
 import { exportLabels, gate, loadGolden, runEval, writeReport } from "../eval/harness.ts";
-import { extractChange, extractCoverage } from "../extract/Extractor.ts";
+import { extractChange, extractCoverage, rederiveJob } from "../extract/Extractor.ts";
 import { researchSources, triageOpenChanges } from "../extract/research.ts";
 import { Engine } from "../store/Engine.ts";
 import { startWorkbench } from "../server/workbench.ts";
@@ -276,6 +276,17 @@ export const COMMANDS: Record<string, Command> = {
         const source_ids = typeof args.flags.sources === "string" ? args.flags.sources.split(",") : undefined;
         const { job, runs } = yield* extractCoverage(authority, domains.split(","), { source_ids });
         out(args, { job, runs }, () => printJob(job, runs));
+      }),
+  },
+
+  "extract rederive": {
+    help: "Re-run checks on a job's saved model output without a model call: extract rederive <job_id>",
+    run: (args) =>
+      Effect.gen(function* () {
+        const id = args.positional[0];
+        if (!id) return yield* Effect.fail(new Error("usage: extract rederive <job_id>"));
+        const { job, runs } = yield* rederiveJob(id);
+        out(args, { job }, () => printJob(job, runs));
       }),
   },
 

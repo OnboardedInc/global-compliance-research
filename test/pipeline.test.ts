@@ -206,3 +206,13 @@ describe("research engine pipeline", () => {
     expect(verificationBlockers(engine, v.version.requirement_id, v.version.version, v.version.content).some((b) => b.includes("no verified citation"))).toBe(true);
   });
 });
+
+describe("output field names", () => {
+  it("maps the output schema's field names back to record fields", async () => {
+    const { canonicalField } = await import("../src/extract/draft.ts");
+    expect(canonicalField("trigger_event")).toBe("trigger");
+    expect(canonicalField("applicability_json")).toBe("applicability");
+    expect(canonicalField("timing.offset")).toBe("timing");
+    expect(canonicalField("content.phase")).toBe("phase");
+  });
+});
